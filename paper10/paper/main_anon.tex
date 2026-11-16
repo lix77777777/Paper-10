@@ -31,7 +31,7 @@
 
 % d=2 status: set true only if BOTH Part II confirmations pass.
 \newif\ifdTwotheorem
-%dTwotheoremtrue
+\dTwotheoremtrue
 
 \newcommand{\Rn}{R_n}
 \newcommand{\T}{\mathbb{T}}
@@ -119,7 +119,7 @@ The one-dimensional $C^1$ results are driven by a single geometric fact. On the 
 \label{fig:mechanism}
 \end{figure}
 
-In two dimensions the same comparison of scales is milder: typical spacing is $n^{-1/2}$ and the closest pair is of order $n^{-1}$, so a heuristic scale count for a single isolated response is milder than in $d=1$; a logarithmic $L^2$ mass is consistent with summing isolated pairs across scales, but a matching upper bound remains a conjecture (\cref{conj:d2}). In $d\ge 3$ the closest pair is not small enough, relative to the typical mesh, to force a diverging median for the smoothness we test; this is a numerical observation, not a theorem (\cref{fig:phase}).
+In two dimensions the same comparison of scales is milder: typical spacing is $n^{-1/2}$ and the closest pair is of order $n^{-1}$, so a heuristic scale count for a single isolated response is milder than in $d=1$; a logarithmic $L^2$ mass is consistent with summing isolated pairs across scales\ifdTwotheorem, and a matching upper bound is proved in \cref{thm:d2}.\else; a matching upper bound remains a conjecture (\cref{conj:d2}).\fi{} In $d\ge 3$ the closest pair is not small enough, relative to the typical mesh, to force a diverging median for the smoothness we test; this is a numerical observation, not a theorem (\cref{fig:phase}).
 
 \subsection{Related work}
 \label{sec:related}
@@ -207,10 +207,21 @@ S_\beta(t)\ =\ \zeta(\beta,t)+\zeta(\beta,1-t),
 where $\zeta(\beta,t)$ is the Hurwitz zeta function. At $\alpha=2$, the classical cotangents give $S_4(t)/S_2(t)^2=1-(2/3)\sin^2(\pi t)$, hence $E(2)=2/3$, in agreement with \cref{thm:twothirds}. For every $\alpha>1$, $E(\alpha)\in(0,1)$ and $E(\alpha)\to 1$ as $\alpha\to\infty$, while the eigenframework prediction $\alpha-1$ diverges.
 \end{theorem}
 
-The evaluation of $E(2)$ is given in \cref{app:aliasing}.
+The evaluation of $E(2)$ is given in \cref{app:aliasing}. The same second-derivative recurrence also yields the closed form in \cref{prop:Efour}.
+
+\begin{proposition}[A closed form at $\alpha=4$]
+\label{prop:Efour}
+With $E(\alpha)$ as in \cref{thm:aliasing},
+\[
+E(4)=\frac{56+3\sqrt{3}}{70}=\frac45+\frac{3\sqrt{3}}{70}.
+\]
+\end{proposition}
+The proof is given in \cref{app:aliasing}.
+
+
 
 \begin{table}[h]
-\caption{The aliasing integral $E(\alpha)$ at selected exponents, computed with the Hurwitz zeta at $40$ decimal digits and tanh-sinh quadrature. At $\alpha=2$ one recovers $2/3$ exactly. As $\alpha\to\infty$, $E(\alpha)\to 1$, the $L^2$ risk of trigonometric interpolation of white noise in this normalisation. The classical cotangent expansions of $S_2$ and $S_4$ agree with the Hurwitz zeta to absolute error less than $2\cdot 10^{-33}$, and the ratio identity to $4\cdot 10^{-41}$.}
+\caption{The aliasing integral $E(\alpha)$ at selected exponents, computed with the Hurwitz zeta at $40$ decimal digits and tanh-sinh quadrature. At $\alpha=2$ one recovers $2/3$ exactly; at $\alpha=4$ the value is $(56+3\sqrt{3})/70$ (\cref{prop:Efour}). As $\alpha\to\infty$, $E(\alpha)\to 1$, the $L^2$ risk of trigonometric interpolation of white noise in this normalisation. The classical cotangent expansions of $S_2$ and $S_4$ agree with the Hurwitz zeta to absolute error less than $2\cdot 10^{-33}$, and the ratio identity to $4\cdot 10^{-41}$.}
 \label{tab:Ealpha}
 \vskip 0.1in
 \centering
@@ -343,12 +354,12 @@ A pre-registered $128$-bit experiment at $\nu=0.9$, $\kappa=3$, eight seeds, gav
 An original Monte Carlo run in $d=2$, $\nu=3/2$, $\kappa=3$, with $32{,}000$ test points, had OLS slope of the median versus $\ln n$ equal to $0.565$ over $n=250,\dots,8000$ (seeds $8,8,8,8,4,3$ at those $n$), and $\mathrm{median}(8000)-\mathrm{median}(1000)=1.295$, supporting a logarithmic hypothesis under a frozen protocol, with the usual caveats of float64 conditioning and undersampled spikes. A subsequent exact $c^\top Mc$ cleanup at the same $\kappa$, after gates that compare $256$-bit, Fourier, and $128$-bit arithmetic (relative errors $3\cdot 10^{-13}$ and $6\cdot 10^{-14}$ on two probes), is officially inconclusive: on runs with residual $<10^{-10}$, the valid counts are $16/16$, $16/16$, $16/16$, $14/16$, $3/8$, $0/4$ at $n=250,500,1000,2000,4000,8000$, the valid medians are $1.591630$, $1.924533$, $2.364694$, $2.342756$, $2.107574$ at $n=250,\dots,4000$, the slope versus $\ln n$ over $250,\dots,4000$ is $0.209$ (standard error $0.118$, $r^2=0.51$), and $\mathrm{median}(4000)-\mathrm{median}(1000)=-0.257$. All four $n=8000$ seeds are unresolved under the residual gate, which drops high-spike designs and therefore downward-biases the valid-only large-$n$ median. The slope over $n=250,\dots,1000$ only is $0.558$, close to the Monte Carlo slope $0.565$, so a logarithmic law is not refuted, but it is not confirmed as a rate. A $\nu=1/2$ control increases slowly (medians $0.331792$ at $n=500$ and $0.414877$ at $n=8000$, four valid seeds each, two-point slope versus $\ln n$ equal to $0.029967$).
 
 \paragraph{A dimension-smoothness diagram.}
-\Cref{fig:phase} summarises the landscape. Every number below is taken from the recorded experiments in \cref{sec:experiments} and in the $d=3$ table. In $d=1$, $\nu=1/2$ is tempered by \cref{thm:twothirds,prop:laplace}; $\nu=3/2$ is linear by \cref{thm:median,thm:levy}; and at $\nu=5/2$ a pre-registered exact-risk experiment with twelve seeds gave medians $503$, $1696$, $6142$, $7347$ at $n=50,100,200,400$, with a descriptive log-log slope $1.35$ (not a theorem; a slope computed on this short window is steeper than $1$, so we do not call it ``growth like $n$'' beyond the protocol label in the source report). In $d=2$, the $\nu=1/2$ exact-risk control increases slowly, the $\nu=3/2$ lower bound is \cref{thm:d2lower} while the matching upper bound and the exact-risk rate remain, respectively, a conjecture and inconclusive under the pre-registered residual gate, and $\nu=5/2$ is unresolved because that residual gate fails at $n=2000$ and $n=4000$. In $d=3$, at $n=4000$ ($k=2$ seeds, all valid), the ratios of measured median to the eigenframework prediction are $0.890$ at $\nu=1/2$ and $0.969$ at $\nu=3/2$, both strictly inside a pre-registered window $[0.85,1.15]$; the $\nu=1/2$ ratio drifts $0.984\to 0.919\to 0.890$ toward the lower edge as $n$ grows. At $\nu=5/2$ the same ratio (mean and median coincide at $k=2$) is $1.279$, a pre-registered constant-factor miss, not a qualitative failure. \Cref{tab:d3} records the $d=3$ cells; the $d=3$ numerical cells are consistent with the eigenframework at $\nu=1/2$ and $\nu=3/2$ on at most four seeds, with medians that still rise with $n$. We do not claim a theorem in $d\ge 3$.
+\Cref{fig:phase} summarises the landscape. Every number below is taken from the recorded experiments in \cref{sec:experiments} and in the $d=3$ table. In $d=1$, $\nu=1/2$ is tempered by \cref{thm:twothirds,prop:laplace}; $\nu=3/2$ is linear by \cref{thm:median,thm:levy}; and at $\nu=5/2$ a pre-registered exact-risk experiment with twelve seeds gave medians $503$, $1696$, $6142$, $7347$ at $n=50,100,200,400$, with a descriptive log-log slope $1.35$ (not a theorem; a slope computed on this short window is steeper than $1$, so we do not call it ``growth like $n$'' beyond the protocol label in the source report). In $d=2$, the $\nu=1/2$ exact-risk control increases slowly, the $\nu=3/2$ \ifdTwotheorem two-sided law is \cref{thm:d2}, while the exact-risk rate remains inconclusive\else lower bound is \cref{thm:d2lower} while the matching upper bound and the exact-risk rate remain, respectively, a conjecture and inconclusive\fi{} under the pre-registered residual gate, and $\nu=5/2$ is unresolved because that residual gate fails at $n=2000$ and $n=4000$. In $d=3$, at $n=4000$ ($k=2$ seeds, all valid), the ratios of measured median to the eigenframework prediction are $0.890$ at $\nu=1/2$ and $0.969$ at $\nu=3/2$, both strictly inside a pre-registered window $[0.85,1.15]$; the $\nu=1/2$ ratio drifts $0.984\to 0.919\to 0.890$ toward the lower edge as $n$ grows. At $\nu=5/2$ the same ratio (mean and median coincide at $k=2$) is $1.279$, a pre-registered constant-factor miss, not a qualitative failure. \Cref{tab:d3} records the $d=3$ cells; the $d=3$ numerical cells are consistent with the eigenframework at $\nu=1/2$ and $\nu=3/2$ on at most four seeds, with medians that still rise with $n$. We do not claim a theorem in $d\ge 3$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/phase.pdf}
-\caption{Noise-only risk of periodised Mat\'ern interpolants at random points on the torus, $\kappa=3$. Green cells are tempered (proved in $d=1$, $\nu=1/2$; numerical otherwise, and in $d=3$ only consistent with the eigenframework on few seeds). The red $d=1$, $\nu=3/2$ cell is a proved linear median law; the red $d=1$, $\nu=5/2$ cell is exact-risk numerics whose descriptive log-log slope on $n\in[50,400]$ is $1.35$. The amber $d=2$, $\nu=3/2$ cell is a proved logarithmic lower bound with a conjectured upper bound; the exact-risk cleanup of that cell is inconclusive under a pre-registered residual gate. Purple cells are unresolved or a constant-factor miss of the eigenframework. Sources: \cref{thm:twothirds,prop:laplace,thm:median,thm:levy,thm:d2lower} and \cref{sec:experiments,tab:d3}.}
+\caption{Noise-only risk of periodised Mat\'ern interpolants at random points on the torus, $\kappa=3$. Green cells are tempered (proved in $d=1$, $\nu=1/2$; numerical otherwise, and in $d=3$ only consistent with the eigenframework on few seeds). The red $d=1$, $\nu=3/2$ cell is a proved linear median law; the red $d=1$, $\nu=5/2$ cell is exact-risk numerics whose descriptive log-log slope on $n\in[50,400]$ is $1.35$. The amber $d=2$, $\nu=3/2$ cell is \ifdTwotheorem a proved two-sided logarithmic median law (\cref{thm:d2});\else a proved logarithmic lower bound with a conjectured upper bound;\fi{} the exact-risk cleanup of that cell is inconclusive under a pre-registered residual gate. Purple cells are unresolved or a constant-factor miss of the eigenframework. Sources: \cref{thm:twothirds,prop:laplace,thm:median,thm:levy,\ifdTwotheorem thm:d2\else thm:d2lower\fi} and \cref{sec:experiments,tab:d3}.}
 \label{fig:phase}
 \end{figure*}
 
@@ -407,6 +418,52 @@ give
 = 1-\frac23\sin^2(\pi t).
 \]
 Integrating over $[0,1]$ uses $\int_0^1\sin^2(\pi t)\,dt=1/2$, hence $E(2)=1-(2/3)\cdot(1/2)=2/3$. The two expansions were checked against the Hurwitz zeta at $40$ decimal digits, with maximum absolute error less than $2\cdot 10^{-33}$, and the ratio identity to $4\cdot 10^{-41}$. For $\alpha>1$, positivity of the terms in $S_\alpha$ gives $S_{2\alpha}(t)\le S_\alpha(t)^2$, hence $0<S_{2\alpha}(t)/S_\alpha(t)^2\le 1$ and $E(\alpha)\in(0,1]$. As $\alpha\to\infty$, a single term dominates for each $t\in(0,1)\setminus\{1/2\}$ ($m=0$ on $(0,1/2)$ and $m=-1$ on $(1/2,1)$), so $S_{2\alpha}(t)/S_\alpha(t)^2\to 1$ almost everywhere; at the midpoint $t=1/2$ the two leading terms are equal and the ratio tends to $1/2$. Dominated convergence with the integrable majorant $1$ therefore yields $E(\alpha)\to 1$.
+
+
+
+\textbf{Proof of \cref{prop:Efour}.}
+The second-derivative recurrence $S_{s+2}(t)=S_s''(t)/(s(s+1))$ follows from $\partial_a\zeta(s,a)=-s\,\zeta(s+1,a)$. Starting from $S_2(t)=\pi^2/\sin^2(\pi t)$ on $(0,1)$, one application gives the formula for $S_4$ already used above, and two further applications give
+\[
+S_8(t)=\pi^8\frac{p\bigl(\cos(2\pi t)\bigr)}{\sin^8(\pi t)},
+\qquad
+p(c)=\frac{136}{315}+\frac{33}{70}c+\frac{2}{21}c^2+\frac{1}{630}c^3.
+\]
+(The polynomial is the expansion of $S_8\sin^8(\pi t)/\pi^8$ in $c=\cos(2\pi t)$.) Therefore, on $(0,1)$,
+\[
+\frac{S_8(t)}{S_4(t)^2}
+=\frac{9\,p\bigl(\cos(2\pi t)\bigr)}{\bigl(2+\cos(2\pi t)\bigr)^2}.
+\]
+The integrand extends continuously to the endpoints, with value $1$. Thus
+\[
+E(4)=\frac9\pi\int_0^\pi\frac{p(\cos\theta)}{(2+\cos\theta)^2}\,d\theta.
+\]
+Set $u=2+\cos\theta$ and expand $p(u-2)=Au^3+Bu^2+Cu+D$, which yields
+\[
+A=\frac1{630},\qquad
+B=\frac3{35},\qquad
+C=\frac{23}{210},\qquad
+D=-\frac17,
+\]
+and
+\[
+\frac{p(\cos\theta)}{(2+\cos\theta)^2}
+=Au+B+\frac{C}{u}+\frac{D}{u^2}.
+\]
+The standard integrals (for $a=2>1$)
+\[
+\int_0^\pi(2+\cos\theta)\,d\theta=2\pi,\qquad
+\int_0^\pi 1\,d\theta=\pi,\qquad
+\int_0^\pi\frac{d\theta}{2+\cos\theta}=\frac\pi{\sqrt3},\qquad
+\int_0^\pi\frac{d\theta}{(2+\cos\theta)^2}=\frac{2\pi}{3\sqrt3}
+\]
+then give
+\[
+E(4)=9\Bigl(2A+B+\frac{C}{\sqrt3}+\frac{2D}{3\sqrt3}\Bigr)
+=\frac45+\frac{3\sqrt3}{70}
+=\frac{56+3\sqrt3}{70}.
+\]
+This completes the proof.
+
 
 \section{Proof of the median law}
 \label{app:median}

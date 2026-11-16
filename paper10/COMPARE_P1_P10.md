@@ -1,5 +1,7 @@
 # Paper 1 vs Paper 10 for one ICML 2027 slot
 
+**Firm recommendation as of 12:19 KST, 16 Nov 2026 (Asia/Seoul): submit Paper 10.** The two-sided \(d=2\) law is a confirmation-passed theorem; the post-upgrade TeX transcription and \(E(4)\) proposition were judged PROVED / YES by Codex xhigh and Hydrogen xhigh; the one leftover contradiction (Appendix B still calling the \(d=2\) law a conjecture) was found and fixed. Residual caveat: the requested Opus max main-text pass hit a 64k output cap and returned no verdict; a compact retry is running and has not been collected.
+
 Date: 2026-11-16, 10:21 KST (UTC+9). Written from files under `/workspace/p1final` (Paper 1 v13) and `/workspace/paper10` (Paper 10). Updated after a fresh Opus max + Codex xhigh re-confirmation of the fully patched d=2 Part II. No number or citation is invented here. This is a decision note, not a claim that either paper has been accepted.
 
 Context, from Paper 1's materials list (`p1final/src/00_材料清单.md`, checked against the ICML 2027 CFP on 2026-11-15): abstract registration 2027-01-14 AoE, full paper 2027-01-22 AoE, 8-page main text, required AI Use Statement. If no co-author has a qualifying prior publication (listed venues include TMLR), an author may submit only one paper to ICML 2027. This note assumes that one-slot constraint.
@@ -54,3 +56,29 @@ If the aim is the paper more likely to be read by a typical ICML theory reviewer
 
 Do not wait on a hoped-for d=2 upgrade to make the slot decision. Do not submit both under the one-paper quota described above.
 
+
+
+## Update 11:15 KST, 16 Nov 2026
+
+The \(d=2\) upper bound was rewritten as `PROOF_D2_UPPER_v4.md` and then `PROOF_D2_UPPER_v5.md`, and re-confirmed. Codex xhigh returned a clean PROVED / YES on both frozen texts. Opus max returned PROVED / YES with residual collisions on v4, and PROVED-WITH-MINOR-GAPS / NO on v5 (writing order in the proof of (3), and remaining letter overloads). The switch `\ifdTwotheorem` remains off. The recommendation is unchanged: give the single ICML 2027 slot to **Paper 1**; keep Paper 10 as a preprint / later-venue candidate until a frozen upper-bound text receives a clean dual PROVED / YES and a subsequent full-paper pass is clean.
+
+
+## Update 11:35 KST, 16 Nov 2026
+
+The \(d=2\) upper bound on the frozen text `PROOF_D2_UPPER_v6.md` received a clean dual confirmation: Opus max and Codex xhigh both returned D2 UPPER **PROVED**, notation **CLEAN**, Overall **YES** (`review/confirm_d2_upper_opus_v6.md`, 11:31 KST; `review/confirm_d2_upper_codex_v6.md`, 11:23 KST). `\ifdTwotheorem` is now on. The two-sided logarithmic median law is recorded as Theorem 5.1, and the v6 proof is in the appendix.
+
+A subsequent hostile full-paper pass has **not** yet been run on the upgraded sources (including the TeX transcription of v6 and the new \(E(4)\) proposition). Paper 10 is now the stronger scientific story for ICML 2027. The previous recommendation (give the single slot to Paper 1 on readiness/risk) should be revisited, but is not automatically flipped until that full-paper pass is clean.
+
+
+## Update 12:19 KST, 16 Nov 2026 — firm slot recommendation
+
+Post-upgrade hostile pass (launched 11:39 KST):
+
+- Codex xhigh on the TeX of `PROOF_D2_UPPER_v6.md` plus Proposition 3.4 (`review/review_tex_v6_e4_codex.md`, exit 0, 11:49 KST): PROP E4 **PROVED**, D2 PART I **PROVED**, D2 PART II **PROVED**, transcription errors **none**, notation **CLEAN**, Overall **YES**. Minimal fixes: none.
+- Hydrogen xhigh, same package (`review/review_tex_v6_e4_hydrogen.md`, exit 0, 11:49 KST): all three **PROVED**, Overall **YES**. Two typographical nits, both verified against the TeX and fixed: \(f=\sum_i y_i\psi_i\) before (35) is now \(f_n\); \(\rho_k<D_{\mathbb T}/8\) before (26) is now \(\le\), with a parenthetical that equality can occur only on a measure-zero annulus. Remaining Hydrogen items were optional notation polish and were not applied, so as not to rewrite a confirmation-passed argument.
+- An independent read of the compiled 11:34 KST PDFs found a leftover sentence in Appendix B, §8 (“What is not claimed”) that still recorded “the \(d=2\) logarithmic law and the \(d=3\) tempered law as conjectures, not theorems,” contradicting Theorem 5.1. That sentence is now gated by `\ifdTwotheorem`: the \(d=2\) law is cited as `\cref{thm:d2,app:d2}`, and only the \(d=3\) tempered law remains a conjecture. The compiled 12:18 KST PDFs have **0** broken `??` and no leftover “\(d=2\) is a conjecture” wording.
+- Opus max on the upgraded main text (`review/review_main_postupgrade_opus.md`) hit Claude’s 64k output-token cap after 32 minutes and returned no review. A compact retry with a 128k cap (`review/review_main_postupgrade_opus_compact.md`) was launched at 12:18 KST and had not finished when this note was written. The pre-upgrade main text had already been reviewed (Opus: ACCEPT-WITH-NITS). No post-upgrade mathematical error was found in the new appendix material by the two models that completed.
+
+**Choice:** I would now give the single ICML 2027 slot to **Paper 10**, and keep Paper 1 as the backup / later-venue paper. This is no longer only a scientific-hook argument: the reserved confirmation condition on the two-sided \(d=2\) law has been met, the TeX transcription of that proof and the new \(E(4)\) proposition survived a hostile appendix pass, and the one serious consistency error found in the upgraded compilation was fixed. The residual risk is the uncollected Opus main-text verdict and the still-inconclusive official exact-risk cleanup in \(d=2\). That risk is real, but it is no longer large enough, in my judgement, to keep the scarce slot on Paper 1.
+
+Both PDFs were recompiled at 12:18 KST (35 pages). Official package value remains **130–150%** of a median ICML paper: the floor is the confirmed \(d=1\) Lévy limit plus the confirmation-passed two-sided \(d=2\) law; the cap is because the Opus main-text pass did not complete, \(E(4)\) was added after a typo fix rather than a second-round clean YES, and the exact-risk cleanup remains inconclusive.

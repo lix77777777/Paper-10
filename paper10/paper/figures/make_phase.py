@@ -29,8 +29,8 @@ CELLS = {
     (2, "1/2"): (GREEN, "tempered",
                  "exact-risk slope $0.030$\n"
                  r"versus $\ln n$ (slowly increasing)"),
-    (2, "3/2"): (AMBER, "log lower bound",
-                 "upper bound conjectured\nexact risk inconclusive"),
+    (2, "3/2"): (AMBER, "log median law",
+                 "two-sided law proved\nexact risk inconclusive"),
     (2, "5/2"): (PURPLE, "unresolved",
                  "MC large; residual gate\n"
                  r"fails at $n=2000$, $4000$"),

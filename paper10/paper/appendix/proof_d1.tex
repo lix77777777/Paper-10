@@ -330,5 +330,11 @@ This file proves only the one-dimensional median law of Theorem 1, for the kerne
 \item
   the law for \(\nu\in(1/2,1)\) or for \(\nu\ge 5/2\) (the frozen \(\nu=0.9\) experiment was inconclusive; smoother kernels can involve three-point clusters and a different exponent);
 \item
-  a theorem in dimension \(d=2\) or \(d=3\). The close-pair heuristic predicts a logarithmic median in \(d=2\) for \(\nu=3/2\) and a tempered (bounded, or slowly growing) median in \(d\ge 3\). The existing exact-risk experiment in \(d=2\) is officially inconclusive under the frozen residual gate, even though the \(n=250\ldots 1000\) slope matches the earlier Monte-Carlo run; we record the \(d=2\) logarithmic law and the \(d=3\) tempered law as \textbf{conjectures}, not theorems. A cheap extra-refinement probe showed that the unresolved \(d=2\) risks at \(n=2000\) and \(n=4000\) are numerically stable in float64 but do not meet a residual tolerance of \(10^{-10}\). High-precision linear algebra at \(n=8000\) in \(d=2\) is left open.
+  a theorem in this file in dimension \(d=2\) or \(d=3\). The close-pair heuristic predicts a logarithmic median in \(d=2\) for \(\nu=3/2\) and a tempered (bounded, or slowly growing) median in \(d\ge 3\). The existing exact-risk experiment in \(d=2\) is officially inconclusive under the frozen residual gate, even though the \(n=250\ldots 1000\) slope matches the earlier Monte-Carlo run.
+\ifdTwotheorem
+  A two-sided logarithmic median law in \(d=2\) is proved separately (\cref{thm:d2}, \cref{app:d2}); we still record the \(d=3\) tempered law as a \textbf{conjecture}, not a theorem.
+\else
+  We record the \(d=2\) logarithmic law and the \(d=3\) tempered law as \textbf{conjectures}, not theorems.
+\fi
+  A cheap extra-refinement probe showed that the unresolved \(d=2\) risks at \(n=2000\) and \(n=4000\) are numerically stable in float64 but do not meet a residual tolerance of \(10^{-10}\). High-precision linear algebra at \(n=8000\) in \(d=2\) is left open.
 \end{itemize}
