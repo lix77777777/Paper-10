@@ -1,0 +1,8 @@
+Codex functional a=E sqrt(A), K=40, m=200000, seed=20261116
+ahat=0.29991370  se=0.00058770  emp95 a in (0.298762, 0.301066)
+truncation bias bound 5.9e-12
+predicted median lambda=0.395432  emp95 (0.392400, 0.398475)
+analytic bounds a in [0.2238128872, 0.5520524475], lambda in [0.220216, 1.339800]
+pred P(Lambda>1)=0.32854
+pred q10=0.0665 q25=0.1359 q50=0.3954 q75=1.7718 q90=11.3925 q95=45.7503
+Var(sqrt(A)) emp=0.069078 <= 32/105=0.3048

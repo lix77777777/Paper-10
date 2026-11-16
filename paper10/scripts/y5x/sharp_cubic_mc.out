@@ -1,0 +1,9 @@
+n=   50 k=200  median(R/n)=0.4733  q25=0.1632 q75=1.9029  q90=14.4813 q95=57.6601  max=50590.229  med(phi)=23.31  med(R/n / phi)=0.01958  spearman(R/n,phi)=0.952  med(R / sum_avg)=0.01151  dt=4.9s
+n=  100 k=200  median(R/n)=0.3822  q25=0.1529 q75=1.9267  q90=21.5143 q95=265.9226  max=10885.242  med(phi)=22.39  med(R/n / phi)=0.01662  spearman(R/n,phi)=0.946  med(R / sum_avg)=0.01202  dt=4.8s
+n=  200 k=200  median(R/n)=0.4266  q25=0.1526 q75=1.9486  q90=14.3477 q95=50.1733  max=1580.494  med(phi)=21.47  med(R/n / phi)=0.01615  spearman(R/n,phi)=0.926  med(R / sum_avg)=0.01084  dt=5.4s
+n=  400 k=200  median(R/n)=0.3264  q25=0.1379 q75=1.0299  q90=6.1134 q95=15.6518  max=877.972  med(phi)=17.5  med(R/n / phi)=0.01602  spearman(R/n,phi)=0.948  med(R / sum_avg)=0.009651  dt=5.8s
+n=  800 k=200  median(R/n)=0.5487  q25=0.1440 q75=2.4440  q90=9.2213 q95=48.3789  max=10931.280  med(phi)=28.81  med(R/n / phi)=0.01479  spearman(R/n,phi)=0.948  med(R / sum_avg)=0.01093  dt=6.7s
+n= 1600 k=150  median(R/n)=0.2924  q25=0.1288 q75=1.2082  q90=6.4330 q95=35.3183  max=125763.188  med(phi)=15.81  med(R/n / phi)=0.01616  spearman(R/n,phi)=0.949  med(R / sum_avg)=0.01097  dt=6.9s
+n= 3200 k=100  median(R/n)=0.3975  q25=0.1306 q75=2.2299  q90=10.5331 q95=32.4205  max=18302.023  med(phi)=26.24  med(R/n / phi)=0.01566  spearman(R/n,phi)=0.960  med(R / sum_avg)=0.01003  dt=6.2s
+n= 6400 k= 80  median(R/n)=0.3101  q25=0.1322 q75=0.9456  q90=5.0699 q95=78.0759  max=716.362  med(phi)=19.45  med(R/n / phi)=0.01409  spearman(R/n,phi)=0.939  med(R / sum_avg)=0.009182  dt=8.0s
+total 48.7s  wrote /workspace/paper10/y5x/sharp_cubic_mc.jsonl

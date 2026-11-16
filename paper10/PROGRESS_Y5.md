@@ -234,3 +234,98 @@ Mon Nov 16 10:21 KST 2026
 - Recompiled both versions (10:21 KST): preprint `paper/paper_preprint.pdf` (427419 bytes, 34 pages, Xiang Li); anon `paper/paper_anon.pdf` (433280 bytes). Main+figures pp. 1–8, refs 8–9, appendix from p. 10. LaTeX zip: `/workspace/paper10/paper10_icml2027_latex.zip` (151337 bytes). GitHub tarball: `/workspace/paper10_push.tgz`.
 - No new email: d=2 was not upgraded. Official package value remains **100–120%**. `COMPARE_P1_P10.md` still recommends **Paper 1** for the single ICML 2027 slot.
 
+
+Mon Nov 16 10:40 KST 2026
+
+## Update 10:40 KST (start: anomaly mine + d=2 upper rewrite)
+
+- paper9 `run_d.py` (PID 501710, cwd `/workspace/paper9/c9/real`) left alone. No running Paper 10 referee jobs.
+- Starting a mine of saved Y5 / Y5X / B2 experiments for anomalies, and a clean self-contained rewrite `PROOF_D2_UPPER_v4.md` addressing the v3 nits (false 1/2 parenthetical; notation overloads ρ, Δ, a, b, p, ψ/Ψ; editorial residue). Confirmations will be launched after the rewrite. d=2 will be upgraded only if both Opus max and Codex xhigh return a clean PROVED / YES.
+
+
+
+
+Mon Nov 16 10:48 KST 2026
+
+## Update 10:48 KST (anomaly mine written; E(4) identity derived; v4 proof launched for confirmation)
+
+- paper9 `run_d.py` (PID 501710) left alone. A paper2 Codex job was running and was not touched. No Paper 10 referee was relaunched; the v4 confirmations are new jobs.
+- Saved-experiment mine written to `y5x/ANOMALY_MINE.md`. The six `main.jsonl` rows at \(n=4096\) are grid designs and must not be pooled with random-point slopes. Strongest new-result candidate: the aliasing identity \(E(4)=(56+3\sqrt{3})/70\), derived and machine-checked in `y5x/LEMMA_E4.md` (40-decimal difference \(0.0\) on the simplified integrand). Other candidates (configuration dependence at \(\alpha=1.5\); \(d=3\), \(\nu=5/2\) factor \(\approx 1.3\); a weak \(d=3\), \(\nu=1/2\) drift; heavy-tailed \(d=1\), \(\nu=5/2\) slopes) are recorded as phenomena, not theorems. None of these is used in the \(d=2\) upper bound.
+- Wrote a self-contained rewrite `/workspace/paper10/PROOF_D2_UPPER_v4.md` (clean notation: \(\rho_\star\), always \(\rho_k\), \(s_{ib}\), \(a_{\mathrm{fill}}\), \(w=Au\), \(b_\star\), commutators \(\Xi_t\), exponent \(3/2\) written in place, central half \([1/4,3/4]^2\), half-separation \(1/8\); no formerly / provenance residue; typographical braces fixed on \(\int_0^{\rho_k}\) and \(C/\rho_k\)). Mathematics of (15), localization, competitors, and the median is the patched Part II argument, not a new analytic path.
+- Fresh dual confirmation of the frozen v4 text launched in parallel at 10:43 KST, timeout 3000s, prompt on stdin for both (`review/prompt_confirm_D2_UPPER_v4.md`, no status paragraph): Opus max (PID wrap 536506) and Codex xhigh (PID wrap 536507, session `01a1e206-32cb-79f1-a09f-fb4d0452a338`). Outputs: `review/confirm_d2_upper_opus_v4.md` and `review/confirm_d2_upper_codex_v4.md`. Upgrade, recompile-as-theorem, and email only if both return a clean PROVED / YES.
+- `\ifdTwotheorem` remains off. No new email yet. Official package value remains **100–120%**. `COMPARE_P1_P10.md` still recommends Paper 1 for the single ICML 2027 slot unless and until d=2 is confirmed cleanly and a subsequent full-paper pass is clean.
+
+
+
+Mon Nov 16 10:59 KST 2026
+
+## Update 10:59 KST (v4 confirmations split; v5 launched; no upgrade)
+
+- Codex xhigh on frozen `PROOF_D2_UPPER_v4.md` (`review/confirm_d2_upper_codex_v4.md`, exit 0, 10:48 KST, session `01a1e206-32cb-79f1-a09f-fb4d0452a338`): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **CLEAN**, Overall **YES**. One terminology clarification, not a gap: \(s_{ib}\) is the nearest retained distance, equal to \(d_i\) when \(b\) is the nearest neighbour.
+- Opus max on the same frozen v4 text (`review/confirm_d2_upper_opus_v4.md`, exit 0, 10:58 KST): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **RESIDUAL COLLISIONS**, Overall **NO**. Opus found no mathematical error and wrote that the NO rests only on the "not as written" rule. Remaining minimal copy-edits: define \(\tilde v\) and replace the undefined side length \(\ell\) by \(\ell_Q:=a_{\mathrm{cov}}h\); rename integer nodes \(v_\ell\) to \(\theta_\ell\); relabel \(s_{ib}\) as the distance from \(X_i\) to the nearest sample other than \(X_b\).
+- Because both models did not return a clean PROVED / YES, **d=2 was not upgraded** from the v4 round. `\ifdTwotheorem` remains off. No email.
+- Those three notation repairs, together with moving the definitions of \(\mathcal A_j\) and \(U_j\) before (9), were written into `/workspace/paper10/PROOF_D2_UPPER_v5.md`. Fresh dual confirmation of the frozen v5 text launched in parallel at 10:59 KST, timeout 3000s, prompt on stdin (`review/prompt_confirm_D2_UPPER_v5.md`): Opus max (PID wrap 546279) and Codex xhigh (PID wrap 546280). Upgrade only if both return a clean PROVED / YES.
+- Fresh \(\alpha=1.5\) replay at \(n=500\), 16 seeds, one thread, 99 s: official four-seed means reproduced (grid \(0.4743\), random \(0.3678\)); 16-seed means are grid \(0.4549\) (se \(0.0076\), consistent with \(E(1.5)\)) and random \(0.3800\) (se \(0.0093\), still below). Official package value remains **100–120%**.
+
+
+
+Mon Nov 16 11:15 KST 2026
+
+## Update 11:15 KST (v5 confirmations split; d=2 not upgraded; no email)
+
+- Codex xhigh on frozen `PROOF_D2_UPPER_v5.md` (`review/confirm_d2_upper_codex_v5.md`, exit 0, 11:03 KST): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **CLEAN**, Overall **YES**. No remaining failing step.
+- Opus max on the same frozen v5 text (`review/confirm_d2_upper_opus_v5.md`, exit 0, 11:14 KST): D2 UPPER **PROVED-WITH-MINOR-GAPS**, (15) **PROVED**, sampling **PROVED-WITH-MINOR-GAPS**, competitors **PROVED**, notation **RESIDUAL COLLISIONS**, Overall **NO**. Opus found no mathematical error in (1)–(35). The NO is for the order of the \(\tilde v\) / unit-square clauses in the proof of (3), \(a_{\mathrm{cov}}\ge 1/\rho_\star\) versus a strict inequality or closed balls, and remaining letter overloads (\(H\), diameter \(D\), second-nearest index \(c\), plus lesser clashes of \(k,\xi,K,m,s,t\)).
+- Because both models did not return a clean PROVED / YES, **d=2 was not upgraded**. `\ifdTwotheorem` remains off. Both paper PDFs and the zip are left as the 10:21 KST conjecture versions. No new email (inbox not re-checked, because the upgrade condition was not met). The confirmed v5 proof body was left unaltered; only the status paragraph was updated to record the split verdict.
+- Official package value remains **100–120%**. Floor 100% from the confirmed \(d=1\) Lévy limit. Not a firm claim well above 100%: the two-sided \(d=2\) log-n law is still not a confirmation-passed theorem. `COMPARE_P1_P10.md` still recommends **Paper 1** for the single ICML 2027 slot.
+- Anomaly mine and the \(E(4)\) identity stand as recorded at 10:48–10:59 KST (`y5x/ANOMALY_MINE.md`, `y5x/LEMMA_E4.md`). paper9 `run_d.py` was left alone throughout.
+
+
+
+Mon Nov 16 11:18 KST 2026
+
+## Update 11:18 KST (v6 written; confirmations launched; E(4) sent to Codex)
+
+- paper9 `run_d.py` (PID 501710) and a paper2 Opus job left alone. No Paper 10 referee was relaunched.
+- Wrote `/workspace/paper10/PROOF_D2_UPPER_v6.md` addressing the v5 Opus presentation points: \(\tilde v\), \(\ell_Q\), and the lower-left corner \(x_Q\) are defined before the unit-square step, and the unit-square bound is stated explicitly; \(a_{\mathrm{cov}}>1/\rho_\star\) is a strict inequality (already \(>8\)), so zeros land in the open balls \(B(\xi_\ell,\rho_\star)\); energy is written \(\mathcal E(u)^{1/2}\) rather than \(H\); the torus diameter is \(D_{\mathbb T}\); the second-nearest index is \(b'\); a notation table sits at the top. The mathematics is unchanged.
+- Fresh dual confirmation of the frozen v6 text launched at 11:18 KST, timeout 3000s, prompt on stdin (`review/prompt_confirm_D2_UPPER_v6.md`): Opus max (PID wrap 558155) and Codex xhigh (PID wrap 558156). A Codex xhigh review of `y5x/LEMMA_E4.md` was launched in parallel (PID wrap 558157, `review/prompt_confirm_LEMMA_E4.md`). Upgrade, recompile-as-theorem, and email only if both d=2 confirmers return a clean PROVED / YES. If Opus raises only new cosmetic points, at most one v7 round is allowed. The E(4) identity will be added as a short proposition only if Codex confirms it.
+- `\ifdTwotheorem` remains off. Official package value remains **100–120%** pending the v6 outcome.
+
+
+
+Mon Nov 16 11:35 KST 2026
+
+## Update 11:35 KST (v6 confirmed; d=2 upgraded to a two-sided theorem; E(4) added; PDFs rebuilt)
+
+- Codex xhigh on frozen `PROOF_D2_UPPER_v6.md` (`review/confirm_d2_upper_codex_v6.md`, exit 0, 11:23 KST): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **CLEAN**, Overall **YES**.
+- Opus max on the same text (`review/confirm_d2_upper_opus_v6.md`, exit 0, 11:31 KST): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **CLEAN**, Overall **YES**. Optional editorial suggestions were explicitly not required for the verdict. Because both returned a clean PROVED / YES, **d=2 was upgraded**. `\dTwotheoremtrue` is on in both `paper/main.tex` and `paper/main_anon.tex`. The v6 proof is in `paper/appendix/proof_d2.tex` (Part II). Leftover main-text references to `\cref{conj:d2}` outside the `\else` branch were rewritten so the compiled PDFs have no `??`. The phase-diagram graphic was regenerated (`two-sided law proved / exact risk inconclusive`).
+- Codex xhigh on `y5x/LEMMA_E4.md` (`review/confirm_lemma_e4_codex.md`, exit 0, 11:20 KST): algebra correct; **PROVED-WITH-MINOR-GAPS** / Overall **NO** solely for the wording “two applications” produce \(S_4\) (the correct count is one). That typo was corrected, and the identity was added as `\cref{prop:Efour}` with the proof in Appendix A.
+- Recompiled both versions with tectonic (11:34 KST): named preprint `paper/paper_preprint.pdf` / `paper/main.pdf` (434734 bytes, 35 pages, Xiang Li); anonymized `paper/paper_anon.pdf` / `paper/main_anon.pdf` (440654 bytes, Anonymous Authors). No “Title Suppressed”, no broken `??`. LaTeX zip: `/workspace/paper10/paper10_icml2027_latex.zip` (426599 bytes). GitHub tarball: `/workspace/paper10_push.tgz` (3022099 bytes).
+- Official package value is revised to **130–150%**. The floor is no longer only the confirmed \(d=1\) Lévy limit: the two-sided \(d=2\) log-n law is now a confirmation-passed theorem. The range is not a firm claim well above 150%, because a hostile full-paper pass has not yet been re-run on the upgraded sources (TeX transcription of v6; the new \(E(4)\) proposition). `COMPARE_P1_P10.md` records that Paper 10 is now the stronger scientific story, but the single-slot recommendation is not automatically flipped until that pass is clean.
+- Inbox was checked before the self-mail draft. The previous Paper 10 package (subject “论文十 ICML 2027 初稿…”, msg `1a1e1c1e4e0979e1`, 09:29 KST) had already been sent by the author. A new Gmail draft with the updated PDFs+zip is to be created; the executor sends nothing.
+
+
+
+Mon Nov 16 11:39 KST 2026
+
+## Update 11:39 KST (post-upgrade full-paper hostile pass launched)
+
+- The author has sent the update email. paper9 `run_d.py` (PID 501710) and running paper2 Opus/Codex jobs were left alone.
+- Launched a post-upgrade hostile pass, nohup, timeout 3000s, prompts on stdin, no API keys:
+  - Opus max on the upgraded main text (`review/prompt_review_main_postupgrade.md` → `review/review_main_postupgrade_opus.md`, wrap PID 572781).
+  - Codex xhigh on the TeX transcription of v6 (`appendix/proof_d2.tex`) plus Proposition 3.4 (`review/prompt_review_tex_v6_e4.md` → `review/review_tex_v6_e4_codex.md`, wrap PID 572782).
+  - Hydrogen xhigh cross-check of the same TeX v6 + Prop 3.4 package (`review/review_tex_v6_e4_hydrogen.md`, wrap PID 572783).
+- Will verify claimed errors against the files, fix only real ones, recompile, rebuild zip/tgz, re-score, and write a firm ICML-slot recommendation into `COMPARE_P1_P10.md`. Email updated PDFs only if substantive fixes are made (draft, not send).
+
+
+
+Mon Nov 16 12:19 KST 2026
+
+## Update 12:19 KST (post-upgrade pass collected; leftover d=2-as-conjecture sentence fixed; PDFs rebuilt; firm slot rec is Paper 10)
+
+- Codex xhigh (`review/review_tex_v6_e4_codex.md`, exit 0, ~11:49 KST): E4 **PROVED**, D2 Part I **PROVED**, D2 Part II TeX **PROVED**, transcription errors none, notation CLEAN, Overall **YES**.
+- Hydrogen xhigh (`review/review_tex_v6_e4_hydrogen.md`, exit 0, ~11:49 KST): same PROVED / YES. Applied two typographical nits in `paper/appendix/proof_d2.tex`: `f_n=\sum_i y_i\psi_i` before (35); `\rho_k\le D_{\mathbb T}/8` before (26). Optional letter-renames were not applied.
+- Independent check of the 11:34 KST PDFs: Appendix B §8 still said the \(d=2\) logarithmic law was a conjecture, contradicting Theorem 5.1. Fixed in `paper/appendix/proof_d1.tex` with an `\ifdTwotheorem` branch. That is a substantive consistency fix.
+- Opus max on the upgraded main text (`review/review_main_postupgrade_opus.md`) failed at 12:18 KST with “response exceeded the 64000 output token maximum” (exit 1, no review text). A compact retry with `CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000` was launched at 12:18 KST (`review/review_main_postupgrade_opus_compact.*`, wrap PID 596297) and is left running; it was not collected in this window. paper9 `run_d.py` and paper2 jobs were left alone throughout.
+- Recompiled both versions with tectonic at 12:18 KST: `paper/paper_preprint.pdf` / `main.pdf` (435056 bytes, 35 pages, Xiang Li); `paper/paper_anon.pdf` / `main_anon.pdf` (440975 bytes, Anonymous Authors). No `??`, no leftover “\(d=2\) is a conjecture” sentence, no “Title Suppressed.” LaTeX zip rebuilt (`paper10_icml2027_latex.zip`). Tarball `/workspace/paper10_push.tgz` rebuilt after this note.
+- Official score remains **130–150%**. `COMPARE_P1_P10.md` now has a **firm recommendation: give the single ICML 2027 slot to Paper 10**, with the residual caveat that the Opus main-text verdict was not collected. Updated PDFs will be drafted to `kkwanan77@gmail.com` because the Appendix B contradiction was a substantive fix to the already-sent 11:34 package; the executor sends nothing.
+
