@@ -1,3 +1,7 @@
+# Paper 1 vs Paper 10 (addendum, 16 Nov 2026, 14:52 KST, Asia/Seoul)
+
+The firm single-slot recommendation remains Paper 10. The d=3, ν=3/2 tempered law is now a confirmation-passed theorem (mean and median O(1) for every n≥6). The official score stays in the 130–150% band, now more firmly toward the upper end of that band: the floor is still the confirmed d=1 Lévy limit, and the two-sided d=2 log-n law plus this d=3 O(1) law sit on top of it. Residual risks are unchanged (E(4) has not had a second-round clean YES; the official d=2 exact-risk cleanup is still inconclusive; no sharp constants; no claim in d>3 or at other smoothness). This note does not invent a score above 150%.
+
 # Paper 1 vs Paper 10 for one ICML 2027 slot
 
 **Firm recommendation as of 12:19 KST, 16 Nov 2026 (Asia/Seoul): submit Paper 10.** The two-sided \(d=2\) law is a confirmation-passed theorem; the post-upgrade TeX transcription and \(E(4)\) proposition were judged PROVED / YES by Codex xhigh and Hydrogen xhigh; the one leftover contradiction (Appendix B still calling the \(d=2\) law a conjecture) was found and fixed. Residual caveat: the requested Opus max main-text pass hit a 64k output cap and returned no verdict; a compact retry is running and has not been collected.

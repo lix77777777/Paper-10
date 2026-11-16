@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,xeCJK,parskip,microtype,hyperref}
+\setmainfont{DejaVu Serif}
+\setCJKmainfont{Noto Serif CJK SC}
+\hypersetup{pdftitle={论文十进展：三维有界均值与中位数定律已证明},hidelinks}
+\title{论文十进展报告：三维 $\nu=3/2$ 的有界均值与中位数定律已证明}
+\author{李响}
+\date{2026年11月16日，韩国时间}
+\begin{document}
+\maketitle
+
+\textbf{先看这一段（白话）。}
+今天把论文十里三维、周期 Mat\'ern $\nu=3/2$ 插值噪声的风险，从猜想升级成了定理。结论是：对每个 $n\ge 6$，期望风险和中位数风险都被一个只依赖于 $\kappa$ 的常数控制住。这不是尖锐常数，也不覆盖别的光滑度，更不是 $d>3$。二维两边对数定律、一维 $2/3$ 定律和 L\'evy 极限都还在，没有改动。正文仍在 8 页主文限制内；附录补上了完整证明。请你自己推送到 GitHub——这次没有代为推送。
+
+\section*{定理说了什么}
+设 $X_1,\dots,X_n$ 是环面 $\mathbb T^3$ 上的独立均匀点，$y_i$ 是独立标准正态标签，与设计独立。$f_n$ 是周期 Mat\'ern $\nu=3/2$ 核（Fourier 权重与 $(\kappa^2+|k|^2)^{-3}$ 成比例）的无脊插值，风险为
+\[
+R_n=(2\pi)^{-3}\int_{\mathbb T^3}f_n^2.
+\]
+存在只依赖于 $\kappa$ 的有限常数 $C_\kappa$，使得对每个 $n\ge 6$，
+\[
+\mathbb E[R_n]\le C_\kappa,\qquad \operatorname{Median}(R_n)\le C_\kappa.
+\]
+这是论文中的 Theorem~5.2。常数不尖锐。$\nu=1/2$、$5/2$ 以及 $d>3$ 仍然不是定理。
+
+\section*{证明是怎么过关的}
+论证分三步，每一步都先写成可独立核对的文本，再由两个独立的新会话做对抗式确认，都给出完整证明、可以接受的结论之后才写入论文。
+\begin{itemize}
+\item 第一步：十个点的二次 unisolvent 阵列，以及扰动下的 Lebesgue 常数（推荐常数 $\rho_\star=1/128$，$\Lambda=254$）。
+\item 第二步：局部 $H^3$ 平方截断恒等式。在原来的填充阈值下，截断能量多出来的因子是 $(r/\rho)^2$，幂次是 $q=2$。
+\item 第三步：用带指数尾的填充参数把基函数局部化，再对三类指标取期望。第三类在原点附近的积分是有限的（没有对数），因此期望本身有界，再用 Markov 不等式得到中位数界。
+\end{itemize}
+冻结的第三步文本在今天 14:37 和 14:44（韩国时间）分别由两个独立的全新会话确认。确认时专门检查了是否错误地把数据相关的近邻当作排除条件后再把剩余点当成独立均匀样本——这是另一份草稿里出现过的漏洞。冻结文本用的是固定下标的有序对/三元组展开，再丢掉类的限制，没有这个问题。
+
+\section*{论文和附件}
+预印本与匿名投稿版均已重编译（各 41 页；正文与结论在第 8 页以内，参考文献从第 8--9 页起，三维证明在附录）。相图里 $d=3$、$\nu=3/2$ 的格子改为已证明的有界均值与中位数。文中除标准的 AI 使用声明脚注外，没有出现具体模型名称。源码压缩包与仓库打包已更新。本邮件附件按优先级为：本说明 PDF，预印本，匿名版，LaTeX 源码包。
+
+仍然没有推送到 GitHub，请你过目后自己推送。
+
+\end{document}

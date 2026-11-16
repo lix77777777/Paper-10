@@ -1,0 +1,94 @@
+{
+  "points": [
+    [
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.75,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.75,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.75
+    ],
+    [
+      0.5,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.5,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.5
+    ],
+    [
+      0.5,
+      0.5,
+      0.25
+    ],
+    [
+      0.5,
+      0.25,
+      0.5
+    ],
+    [
+      0.25,
+      0.5,
+      0.5
+    ]
+  ],
+  "min_sep": 0.25,
+  "half_sep": 0.125,
+  "unperturbed_cond": 271.51131712164,
+  "unperturbed_smin": 0.01457356559792594,
+  "probe": {
+    "0.0625": {
+      "min_smin": 0.005011512738417324,
+      "max_cond": 786.6401974771229,
+      "med_cond": 307.4208335359285,
+      "inside": 800,
+      "n": 800,
+      "failed": 0
+    },
+    "0.08333333333333333": {
+      "min_smin": 0.0023109437075764477,
+      "max_cond": 1703.0000341961395,
+      "med_cond": 338.480377437159,
+      "inside": 800,
+      "n": 800,
+      "failed": 0
+    },
+    "0.1": {
+      "min_smin": 7.103973190293795e-05,
+      "max_cond": 55000.843271175654,
+      "med_cond": 407.5046930587265,
+      "inside": 800,
+      "n": 800,
+      "failed": 0
+    },
+    "0.124999": {
+      "min_smin": 2.9636789402263144e-05,
+      "max_cond": 133598.0421289775,
+      "med_cond": 520.396116002624,
+      "inside": 800,
+      "n": 800,
+      "failed": 0
+    }
+  },
+  "leb_grid_21": 127.0,
+  "note": "Principal lattice of order 2 on the right tetrahedron with vertices (1/4,1/4,1/4),(3/4,1/4,1/4),(1/4,3/4,1/4),(1/4,1/4,3/4). Absolute Vandermonde det is small (~7e-9) from monomial scaling on [0,1]; rank 10 and cond~272. Perturbation probe uses smallest SVD value, not raw det."
+}

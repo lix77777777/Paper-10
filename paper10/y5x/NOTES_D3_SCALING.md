@@ -97,3 +97,23 @@ Until (1)–(3) are written and confirmed, the paper correctly records the \(d=3
 ## Exact-risk cleanup, briefly
 
 A 45-minute attempt to close the frozen \(d=2\) exact-risk cell is not promising. The official validity rule (`relres<10^{-10}`) drops high-spike seeds and downward-biases the valid-only large-\(n\) median; that bias is already disclosed. A 20-step extra refinement of the unresolved \(n=2000/4000\) seeds moved the risks by only \(10^{-6}\)–\(10^{-5}\) and left `relres` above the gate. A 128-bit run at \(n=200\) already extrapolates to about 33 minutes, above the frozen 10-minute probe, and is useless at \(n=4000\) or \(n=8000\) on one CPU thread. Changing the frozen gate after seeing the data would not be an official confirmation. No exact-risk rerun is launched in this window.
+
+
+## Addendum, 12:58 KST (Stage 1 constructions collected; not a theorem)
+
+Missing item (1) now has two independently constructed writeups of the same 10-point array, recorded in `PROOF_D3_STAGE1.md` and `PROOF_D3_STAGE1_OPUS.md`. They are author-checked but not confirmation-passed. Items (2)–(4) (the \(H^3\) cutoff identity, localisation / fill, and a complete median writeup with dual confirmation) remain open. A Stage 2 construction prompt is drafted at `review/prompt_construct_D3_stage2.md` and has not been launched. Cheap exact-risk numerics consistent with an \(O(1)\) median are in `NOTES_D3_NUMERICS.md`. The paper's \(d=3\) status remains a conjecture.
+
+
+## Addendum, 13:08 KST (Stage 1 confirmation-passed)
+
+Missing item (1) is now confirmation-passed. Frozen text: `y5x/FROZEN_D3_STAGE1.md` (Opus lemma, ρ_⋆=1/128, Λ=254), Codex xhigh PROVED / YES at 13:02 KST. The alternative Codex construction of the same array was also refereed by Opus max, PROVED / YES at 13:07 KST. Items (2)–(4) remain open. Stage 2 construction was launched at 13:07 KST. The paper's d=3 status remains a conjecture.
+
+
+## Addendum, 13:42 KST (Stage 2 confirmation-passed; Stage 3 still open)
+
+Missing item (2) is now confirmation-passed. Frozen text: `y5x/FROZEN_D3_STAGE2.md` (Opus construction of a local H^3 squared-cutoff identity and E(ηu) ≤ C_κ (r/ρ)^2 E(u), under a fill hypothesis). Codex xhigh PROVED / YES at 13:25 KST. The alternative Codex construction was also refereed by Opus max, PROVED / YES at 13:40 KST. Items (3)–(4) (high-probability fill / localisation on T^3, Class I–III expectations, and a complete median writeup with dual confirmation) remain open. The paper's d=3 status remains a conjecture.
+
+
+## Addendum, 14:31 KST (Stage 3 not confirmation-passed)
+
+Dual constructions of a median bound were written (`y5x/PROOF_D3_STAGE3_CODEX.md`, recovered `y5x/PROOF_D3_STAGE3_OPUS.md`). Cross-refereeing did not yield a clean dual PROVED / YES: Opus accepted the Codex writeup (YES, p=8/3, n≥6); Codex rejected the Opus writeup (NO) because of an adaptive nearest-neighbour exclusion that destroys i.i.d. uniformity of the remainder. Items (3)–(4) therefore remain open as a confirmed theorem. The paper's d=3 status remains a conjecture.

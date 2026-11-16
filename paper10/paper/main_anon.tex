@@ -29,9 +29,12 @@
 \theoremstyle{plain}
 \newtheorem{conjecture}[theorem]{Conjecture}
 
-% d=2 status: ON after a clean dual confirmation of the frozen v6 upper-bound text (Opus max + Codex xhigh, 16 Nov 2026). Turn off to restore the conjecture wording.
+% d=2 status: ON after a clean dual confirmation of the frozen v6 upper-bound text (16 Nov 2026). Turn off to restore the conjecture wording.
 \newif\ifdTwotheorem
 \dTwotheoremtrue
+% d=3 status: ON after a clean dual confirmation of the frozen Stage 3 text (16 Nov 2026). Turn off to restore the previous wording.
+\newif\ifdThreetheorem
+\dThreetheoremtrue
 
 \newcommand{\Rn}{R_n}
 \newcommand{\T}{\mathbb{T}}
@@ -62,7 +65,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-We study the $L^2$ risk of ridgeless interpolants of i.i.d.\ noise in fixed dimension, with an emphasis on one-dimensional designs. For any distinct point set, the piecewise-linear interpolant---equivalently, the periodic $\dot H^1$ interpolant with unpenalised constants, and the small-gap limit of one-dimensional Laplace interpolation---has expected risk exactly $(2/3)\sigma^2$. On equispaced grids the same constant is recovered from the aliasing integral of the power-law symbol $|k|^{-\alpha}$ at $\alpha=2$; for every $\alpha>1$ that integral stays in $(0,1)$ and tends to $1$ as $\alpha\to\infty$, while the widely used eigenframework prediction $\alpha-1$ diverges. For one-dimensional Laplace interpolation, including at random points whose largest gap shrinks, the expected risk tends to $(2/3)\sigma^2$. Together these statements answer, in dimension one, a question left open by \citet{mallinar2022}. For $C^2$ interpolants (periodised Mat\'ern $\nu=3/2$ and periodic cubic splines) at i.i.d.\ uniform points, the median risk grows linearly in $n$. The mechanism is geometric: a closest pair of gap $\Theta_{\mathbb P}(1/n^2)$ produces a slope of size $\Theta_{\mathbb P}(n^2)$ that $C^2$ matching exports onto a typical neighbouring interval. We identify the distributional limit $R_n/n\Rightarrow\Lambda=2a^2/Z^2$ with $Z\sim\mathcal N(0,1)$, a positive $1/2$-stable law whose predicted median $0.39543$ agrees with high-seed Monte Carlo. In two dimensions we prove a logarithmic lower bound on the median Mat\'ern $\nu=3/2$ risk\ifdTwotheorem\ and a matching upper bound.\else, and state a matching upper bound as a conjecture.\fi
+We study the $L^2$ risk of ridgeless interpolants of i.i.d.\ noise in fixed dimension, with an emphasis on one-dimensional designs. For any distinct point set, the piecewise-linear interpolant---equivalently, the periodic $\dot H^1$ interpolant with unpenalised constants, and the small-gap limit of one-dimensional Laplace interpolation---has expected risk exactly $(2/3)\sigma^2$. On equispaced grids the same constant is recovered from the aliasing integral of the power-law symbol $|k|^{-\alpha}$ at $\alpha=2$; for every $\alpha>1$ that integral stays in $(0,1)$ and tends to $1$ as $\alpha\to\infty$, while the widely used eigenframework prediction $\alpha-1$ diverges. For one-dimensional Laplace interpolation, including at random points whose largest gap shrinks, the expected risk tends to $(2/3)\sigma^2$. Together these statements answer, in dimension one, a question left open by \citet{mallinar2022}. For $C^2$ interpolants (periodised Mat\'ern $\nu=3/2$ and periodic cubic splines) at i.i.d.\ uniform points, the median risk grows linearly in $n$. The mechanism is geometric: a closest pair of gap $\Theta_{\mathbb P}(1/n^2)$ produces a slope of size $\Theta_{\mathbb P}(n^2)$ that $C^2$ matching exports onto a typical neighbouring interval. We identify the distributional limit $R_n/n\Rightarrow\Lambda=2a^2/Z^2$ with $Z\sim\mathcal N(0,1)$, a positive $1/2$-stable law whose predicted median $0.39543$ agrees with high-seed Monte Carlo. In two dimensions we prove a logarithmic lower bound on the median Mat\'ern $\nu=3/2$ risk\ifdTwotheorem\ and a matching upper bound.\else, and state a matching upper bound as a conjecture.\fi{} \ifdThreetheorem In three dimensions, for the same smoothness, both the mean and the median of the risk remain bounded.\fi
 \end{abstract}
 
 \section{Introduction}
@@ -105,8 +108,19 @@ $c_\kappa\log n\le\Median(R_n)\le C_\kappa\log n$ (\cref{thm:d2}).
 \else
 $\Median(R_n)\ge c_\kappa\log n$ (\cref{thm:d2lower}), and a matching upper bound is stated as \cref{conj:d2}.
 \fi
+\item \ifdThreetheorem\emph{A tempered mean and median law in three dimensions.}\else\emph{A numerical probe in three dimensions.}\fi{} For periodised Mat\'ern $\nu=3/2$ on $\T^3$,
+\ifdThreetheorem
+$\E[R_n]\le C_\kappa$ and $\Median(R_n)\le C_\kappa$ for every $n\ge 6$ (\cref{thm:d3}).
+\else
+the recorded medians are consistent with a bounded law, but we do not claim a theorem.
+\fi
 \end{itemize}
-A numerical diagram in $d=1,2,3$ and $\nu\in\{1/2,3/2,5/2\}$ is reported in \cref{sec:experiments}; several cells are proved, others are frozen numerics, and some are inconclusive or unresolved. We do not claim a theorem in $d\ge 3$.
+A numerical diagram in $d=1,2,3$ and $\nu\in\{1/2,3/2,5/2\}$ is reported in \cref{sec:experiments}; several cells are proved, others are frozen numerics, and some are inconclusive or unresolved.
+\ifdThreetheorem
+The $d=3$ statement is only for $\nu=3/2$; we do not claim a theorem in $d>3$, or in $d=3$ at other smoothness.
+\else
+We do not claim a theorem in $d\ge 3$.
+\fi
 
 \subsection{The close-pair mechanism}
 \label{sec:mechanism}
@@ -119,7 +133,7 @@ The one-dimensional $C^1$ results are driven by a single geometric fact. On the 
 \label{fig:mechanism}
 \end{figure}
 
-In two dimensions the same comparison of scales is milder: typical spacing is $n^{-1/2}$ and the closest pair is of order $n^{-1}$, so a heuristic scale count for a single isolated response is milder than in $d=1$; a logarithmic $L^2$ mass is consistent with summing isolated pairs across scales\ifdTwotheorem, and a matching upper bound is proved in \cref{thm:d2}.\else; a matching upper bound remains a conjecture (\cref{conj:d2}).\fi{} In $d\ge 3$ the closest pair is not small enough, relative to the typical mesh, to force a diverging median for the smoothness we test; this is a numerical observation, not a theorem (\cref{fig:phase}).
+In two dimensions the same comparison of scales is milder: typical spacing is $n^{-1/2}$ and the closest pair is of order $n^{-1}$, so a heuristic scale count for a single isolated response is milder than in $d=1$; a logarithmic $L^2$ mass is consistent with summing isolated pairs across scales\ifdTwotheorem, and a matching upper bound is proved in \cref{thm:d2}.\else; a matching upper bound remains a conjecture (\cref{conj:d2}).\fi{} In $d=3$ the closest pair is not small enough, relative to the typical mesh, to force a diverging median for Mat\'ern $\nu=3/2$\ifdThreetheorem; \cref{thm:d3} proves that both the mean and the median remain bounded.\else; this is a numerical observation, not a theorem (\cref{fig:phase}).\fi{} We do not claim a theorem in $d>3$, or in $d=3$ at other smoothness.
 
 \subsection{Related work}
 \label{sec:related}
@@ -320,6 +334,20 @@ The proof of \cref{thm:d2lower} is in \cref{app:d2}. It constructs a competitor 
 
 A pre-registered exact-risk cleanup in $d=2$ for $\nu=3/2$ is officially inconclusive, and is reported in \cref{sec:experiments} without being sold as confirmation of a rate.
 
+In three dimensions the typical mesh is $n^{-1/3}$ and the closest pair is of order $n^{-2/3}$. For periodised Mat\'ern $\nu=3/2$, whose RKHS is a multiple of $H^3(\T^3)$, this comparison of scales no longer forces a diverging $L^2$ mass.
+\ifdThreetheorem
+\begin{theorem}[A tempered mean and median law in three dimensions]
+\label{thm:d3}
+Fix $\kappa>0$. Let $X_1,\dots,X_n$ be i.i.d.\ uniform on $\T^3$, and let $y_i$ be i.i.d.\ $\mathcal N(0,1)$, independent of the $X$'s. Let $f_n$ be the ridgeless interpolant for the periodised Mat\'ern kernel with Fourier weights proportional to $(\kappa^2+|k|^2)^{-3}$, and write $R_n=(2\pi)^{-3}\int_{\T^3}f_n^2$. There exists a constant $C_\kappa<\infty$, depending only on $\kappa$, such that for every $n\ge 6$,
+\begin{equation}
+\E[R_n]\ \le\ C_\kappa
+\qquad\text{and}\qquad
+\Median(R_n)\ \le\ C_\kappa.
+\end{equation}
+\end{theorem}
+The proof is in \cref{app:d3}. It uses a ten-point $P_2$-unisolvent array, a local $H^3$ squared-cutoff identity, and a localisation of the cardinal functions driven by a fill parameter with exponential tails. In dimension three the close-pair scale integral is finite down to the origin, so the bound holds for the mean and, by Markov's inequality, for the median. The constant is not claimed to be sharp, and the statement is only for $\nu=3/2$ in $d=3$.
+\fi
+
 \section{Numerical evidence}
 \label{sec:experiments}
 
@@ -354,12 +382,17 @@ A pre-registered $128$-bit experiment at $\nu=0.9$, $\kappa=3$, eight seeds, gav
 An original Monte Carlo run in $d=2$, $\nu=3/2$, $\kappa=3$, with $32{,}000$ test points, had OLS slope of the median versus $\ln n$ equal to $0.565$ over $n=250,\dots,8000$ (seeds $8,8,8,8,4,3$ at those $n$), and $\mathrm{median}(8000)-\mathrm{median}(1000)=1.295$, supporting a logarithmic hypothesis under a frozen protocol, with the usual caveats of float64 conditioning and undersampled spikes. A subsequent exact $c^\top Mc$ cleanup at the same $\kappa$, after gates that compare $256$-bit, Fourier, and $128$-bit arithmetic (relative errors $3\cdot 10^{-13}$ and $6\cdot 10^{-14}$ on two probes), is officially inconclusive: on runs with residual $<10^{-10}$, the valid counts are $16/16$, $16/16$, $16/16$, $14/16$, $3/8$, $0/4$ at $n=250,500,1000,2000,4000,8000$, the valid medians are $1.591630$, $1.924533$, $2.364694$, $2.342756$, $2.107574$ at $n=250,\dots,4000$, the slope versus $\ln n$ over $250,\dots,4000$ is $0.209$ (standard error $0.118$, $r^2=0.51$), and $\mathrm{median}(4000)-\mathrm{median}(1000)=-0.257$. All four $n=8000$ seeds are unresolved under the residual gate, which drops high-spike designs and therefore downward-biases the valid-only large-$n$ median. The slope over $n=250,\dots,1000$ only is $0.558$, close to the Monte Carlo slope $0.565$, so a logarithmic law is not refuted, but it is not confirmed as a rate. A $\nu=1/2$ control increases slowly (medians $0.331792$ at $n=500$ and $0.414877$ at $n=8000$, four valid seeds each, two-point slope versus $\ln n$ equal to $0.029967$).
 
 \paragraph{A dimension-smoothness diagram.}
-\Cref{fig:phase} summarises the landscape. Every number below is taken from the recorded experiments in \cref{sec:experiments} and in the $d=3$ table. In $d=1$, $\nu=1/2$ is tempered by \cref{thm:twothirds,prop:laplace}; $\nu=3/2$ is linear by \cref{thm:median,thm:levy}; and at $\nu=5/2$ a pre-registered exact-risk experiment with twelve seeds gave medians $503$, $1696$, $6142$, $7347$ at $n=50,100,200,400$, with a descriptive log-log slope $1.35$ (not a theorem; a slope computed on this short window is steeper than $1$, so we do not call it ``growth like $n$'' beyond the protocol label in the source report). In $d=2$, the $\nu=1/2$ exact-risk control increases slowly, the $\nu=3/2$ \ifdTwotheorem two-sided law is \cref{thm:d2}, while the exact-risk rate remains inconclusive\else lower bound is \cref{thm:d2lower} while the matching upper bound and the exact-risk rate remain, respectively, a conjecture and inconclusive\fi{} under the pre-registered residual gate, and $\nu=5/2$ is unresolved because that residual gate fails at $n=2000$ and $n=4000$. In $d=3$, at $n=4000$ ($k=2$ seeds, all valid), the ratios of measured median to the eigenframework prediction are $0.890$ at $\nu=1/2$ and $0.969$ at $\nu=3/2$, both strictly inside a pre-registered window $[0.85,1.15]$; the $\nu=1/2$ ratio drifts $0.984\to 0.919\to 0.890$ toward the lower edge as $n$ grows. At $\nu=5/2$ the same ratio (mean and median coincide at $k=2$) is $1.279$, a pre-registered constant-factor miss, not a qualitative failure. \Cref{tab:d3} records the $d=3$ cells; the $d=3$ numerical cells are consistent with the eigenframework at $\nu=1/2$ and $\nu=3/2$ on at most four seeds, with medians that still rise with $n$. We do not claim a theorem in $d\ge 3$.
+\Cref{fig:phase} summarises the landscape. Every number below is taken from the recorded experiments in \cref{sec:experiments} and in the $d=3$ table. In $d=1$, $\nu=1/2$ is tempered by \cref{thm:twothirds,prop:laplace}; $\nu=3/2$ is linear by \cref{thm:median,thm:levy}; and at $\nu=5/2$ a pre-registered exact-risk experiment with twelve seeds gave medians $503$, $1696$, $6142$, $7347$ at $n=50,100,200,400$, with a descriptive log-log slope $1.35$ (not a theorem; a slope computed on this short window is steeper than $1$, so we do not call it ``growth like $n$'' beyond the protocol label in the source report). In $d=2$, the $\nu=1/2$ exact-risk control increases slowly, the $\nu=3/2$ \ifdTwotheorem two-sided law is \cref{thm:d2}, while the exact-risk rate remains inconclusive\else lower bound is \cref{thm:d2lower} while the matching upper bound and the exact-risk rate remain, respectively, a conjecture and inconclusive\fi{} under the pre-registered residual gate, and $\nu=5/2$ is unresolved because that residual gate fails at $n=2000$ and $n=4000$. In $d=3$, at $n=4000$ ($k=2$ seeds, all valid), the ratios of measured median to the eigenframework prediction are $0.890$ at $\nu=1/2$ and $0.969$ at $\nu=3/2$, both strictly inside a pre-registered window $[0.85,1.15]$; the $\nu=1/2$ ratio drifts $0.984\to 0.919\to 0.890$ toward the lower edge as $n$ grows. At $\nu=5/2$ the same ratio (mean and median coincide at $k=2$) is $1.279$, a pre-registered constant-factor miss, not a qualitative failure. \Cref{tab:d3} records the $d=3$ cells; the $d=3$ numerical cells are consistent with the eigenframework at $\nu=1/2$ and $\nu=3/2$ on at most four seeds, with medians that still rise with $n$.
+\ifdThreetheorem
+The $\nu=3/2$ cell is the setting of \cref{thm:d3}; the recorded medians remain consistent with a bounded law, but the theorem is the $O(1)$ bound, not a sharp constant or a claim at other smoothness.
+\else
+We do not claim a theorem in $d\ge 3$.
+\fi
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/phase.pdf}
-\caption{Noise-only risk of periodised Mat\'ern interpolants at random points on the torus, $\kappa=3$. Green cells are tempered (proved in $d=1$, $\nu=1/2$; numerical otherwise, and in $d=3$ only consistent with the eigenframework on few seeds). The red $d=1$, $\nu=3/2$ cell is a proved linear median law; the red $d=1$, $\nu=5/2$ cell is exact-risk numerics whose descriptive log-log slope on $n\in[50,400]$ is $1.35$. The amber $d=2$, $\nu=3/2$ cell is \ifdTwotheorem a proved two-sided logarithmic median law (\cref{thm:d2});\else a proved logarithmic lower bound with a conjectured upper bound;\fi{} the exact-risk cleanup of that cell is inconclusive under a pre-registered residual gate. Purple cells are unresolved or a constant-factor miss of the eigenframework. Sources: \cref{thm:twothirds,prop:laplace,thm:median,thm:levy,\ifdTwotheorem thm:d2\else thm:d2lower\fi} and \cref{sec:experiments,tab:d3}.}
+\caption{Noise-only risk of periodised Mat\'ern interpolants at random points on the torus, $\kappa=3$. Green cells are tempered (proved in $d=1$, $\nu=1/2$\ifdThreetheorem{} and in $d=3$, $\nu=3/2$\fi; numerical otherwise\ifdThreetheorem, with the $d=3$, $\nu=1/2$ cell only consistent with the eigenframework on few seeds\else, and in $d=3$ only consistent with the eigenframework on few seeds\fi). The red $d=1$, $\nu=3/2$ cell is a proved linear median law; the red $d=1$, $\nu=5/2$ cell is exact-risk numerics whose descriptive log-log slope on $n\in[50,400]$ is $1.35$. The amber $d=2$, $\nu=3/2$ cell is \ifdTwotheorem a proved two-sided logarithmic median law (\cref{thm:d2});\else a proved logarithmic lower bound with a conjectured upper bound;\fi{} the exact-risk cleanup of that cell is inconclusive under a pre-registered residual gate. Purple cells are unresolved or a constant-factor miss of the eigenframework. Sources: \cref{thm:twothirds,prop:laplace,thm:median,thm:levy,\ifdTwotheorem thm:d2\else thm:d2lower\fi\ifdThreetheorem,thm:d3\fi} and \cref{sec:experiments,tab:d3}.}
 \label{fig:phase}
 \end{figure*}
 
@@ -389,8 +422,12 @@ $5/2$ & $4000$ & $2$ & $1.860$ & $1.860$ & $1.454$ & $1.279$ \\
 \section{Conclusion}
 \label{sec:conc}
 
-In one dimension, the expected noise risk of the piecewise-linear interpolant is exactly $(2/3)\sigma^2$ for every design, and on grids the eigenframework prediction $\alpha-1$ does not track the aliasing integral $E(\alpha)\in(0,1)$. At finite range, Laplace interpolation has expected risk strictly below $2/3$, and approaches $2/3$ as gaps shrink. For periodised Mat\'ern $\nu=3/2$ and periodic cubic interpolants of noise at random points, the median risk grows linearly, and the normalised risk converges to an explicit L\'evy law. In two dimensions a logarithmic lower bound is proved\ifdTwotheorem\ and matched from above.\else; a matching upper bound remains a conjecture.\fi{}
-Several questions are left open. The smoothness boundary between tempered and linearly growing medians in $d=1$, for $\nu\in(1/2,1)$, is not settled by the present numerics. \ifdTwotheorem A sharp constant in the two-sided logarithmic law of \cref{thm:d2}, and the law in $d\ge 3$, are not claimed.\else Whether the $d=2$ upper bound holds, a sharp constant if a two-sided logarithm is proved, and the law in $d\ge 3$, are not claimed.\fi{} The $2/3$ evaluation does not by itself answer footnote~19 of \citet{mallinar2022} in $d\ge 2$. The numerical diagram of \cref{fig:phase} is consistent with a tempered median in $d\ge 3$ at the smoothness we tested, but that is not a theorem.
+In one dimension, the expected noise risk of the piecewise-linear interpolant is exactly $(2/3)\sigma^2$ for every design, and on grids the eigenframework prediction $\alpha-1$ does not track the aliasing integral $E(\alpha)\in(0,1)$. At finite range, Laplace interpolation has expected risk strictly below $2/3$, and approaches $2/3$ as gaps shrink. For periodised Mat\'ern $\nu=3/2$ and periodic cubic interpolants of noise at random points, the median risk grows linearly, and the normalised risk converges to an explicit L\'evy law. In two dimensions a logarithmic lower bound is proved\ifdTwotheorem\ and matched from above.\else; a matching upper bound remains a conjecture.\fi{} \ifdThreetheorem In three dimensions, at the same smoothness, both the mean and the median remain bounded (\cref{thm:d3}).\fi{}
+Several questions are left open. The smoothness boundary between tempered and linearly growing medians in $d=1$, for $\nu\in(1/2,1)$, is not settled by the present numerics. \ifdTwotheorem
+A sharp constant in the two-sided logarithmic law of \cref{thm:d2}\ifdThreetheorem{} or in \cref{thm:d3}, and the law in $d>3$ or at other smoothness in $d=3$, are not claimed.\else, and the law in $d\ge 3$, are not claimed.\fi
+\else
+Whether the $d=2$ upper bound holds, a sharp constant if a two-sided logarithm is proved, and the law in $d\ge 3$, are not claimed.
+\fi{} The $2/3$ evaluation does not by itself answer footnote~19 of \citet{mallinar2022} in $d\ge 2$. \ifdThreetheorem The numerical diagram of \cref{fig:phase} remains consistent with \cref{thm:d3} at $\nu=3/2$; we do not claim a theorem at the other $d=3$ cells, or in $d>3$.\else The numerical diagram of \cref{fig:phase} is consistent with a tempered median in $d\ge 3$ at the smoothness we tested, but that is not a theorem.\fi
 
 \section*{AI Use Statement}
 Generative AI models were used substantively in this work, in three ways. Derivation: the proofs were derived with large language models, working under the author's direction. Verification: each proof was then checked with a second, different model, and the author read and checked the proofs. Writing: the manuscript was drafted and polished with these models. The author chose the problem, set the research direction, and decided which results to include, and takes full responsibility for the correctness, originality, and integrity of the content.
@@ -486,5 +523,23 @@ The proof of \cref{thm:d2lower}, and a written argument for \cref{conj:d2}, are 
 \fi
 
 \input{appendix/proof_d2}
+
+\ifdThreetheorem
+\section{Proofs in three dimensions}
+\label{app:d3}
+The proof of \cref{thm:d3} is given in full in this appendix, transcribed from a self-contained writeup in three stages. Internal status notes are omitted.
+
+\subsection{A unisolvent array}
+\label{app:d3-s1}
+\input{appendix/proof_d3_stage1}
+
+\subsection{A cutoff identity in $H^3$}
+\label{app:d3-s2}
+\input{appendix/proof_d3_stage2}
+
+\subsection{Localisation, competitors, and the mean bound}
+\label{app:d3-s3}
+\input{appendix/proof_d3_stage3}
+\fi
 
 \end{document}
