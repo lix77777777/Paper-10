@@ -37,9 +37,9 @@ CELLS = {
     (3, "1/2"): (GREEN, "consistent with\nthe eigenframework",
                  r"$R_{\mathrm{med}}/\mathrm{pred}=0.890$" + "\n" +
                  r"at $n=4000$"),
-    (3, "3/2"): (GREEN, "consistent with\nthe eigenframework",
-                 r"$R_{\mathrm{med}}/\mathrm{pred}=0.969$" + "\n" +
-                 r"at $n=4000$"),
+    (3, "3/2"): (GREEN, "tempered",
+                 r"mean and median $O(1)$" + "\n" +
+                 r"proved ($\nu=3/2$)"),
     (3, "5/2"): (PURPLE, "constant-factor miss",
                  r"$R_{\mathrm{med}}/\mathrm{pred}=1.279$" + "\n" +
                  r"at $n=4000$ (valid)"),

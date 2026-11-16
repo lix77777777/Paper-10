@@ -351,3 +351,142 @@ Mon Nov 16 12:41 KST 2026
 - Recompiled both versions at 12:40 KST: preprint `paper_preprint.pdf` (435208 bytes, 35 pages, Xiang Li); anonymous `paper_anon.pdf` (441176 bytes). No `??`. Zip and `/workspace/paper10_push.tgz` rebuilt.
 - While waiting for Opus: exact-risk cleanup is not a bounded 45-minute attack (frozen residual gate, prior extra refinement already failed the gate, 128-bit \(n=200\) already ~33 min). Wrote a scaling note, not a proof, at `y5x/NOTES_D3_SCALING.md`: if the v6 localisation and dipole estimates carry over to \(H^3(\mathbb T^3)\) with the natural exponents, the Class III integral is \(\int dh\) rather than \(\int dh/h\), and the median would be \(O(1)\). The 10-point unisolvent array, the \(H^3\) cutoff identity, and a confirmed writeup are still missing, so \(d=3\) remains a conjecture. No GitHub push from this executor (the author is pushing). paper9 / paper2 jobs were left alone.
 
+
+
+Mon Nov 16 12:43 KST 2026
+
+## Update 12:43 KST (d=3 Stage 1 launched: 10-point unisolvent array)
+
+- The author has sent the 12:40 correction email and is pushing v3. No GitHub push from this executor. paper9 `run_d.py` (PID 501710) and paper2 Codex jobs were left alone.
+- Starting a staged, bounded attack on the d=3 tempered-law conjecture, following `y5x/NOTES_D3_SCALING.md`. This run is Stage 1 only (a 10-point \(P_2(\mathbb R^3)\)-unisolvent array with a uniform Lebesgue constant under small perturbations). Stages 2 (the \(H^3\) cutoff identity) and 3 (localisation / dipole estimates and the Class I–III expectations) are for later runs. The paper’s \(d=3\) status remains a conjecture unless a later frozen writeup receives a clean dual PROVED / YES.
+- Launched dual construction, nohup, timeout 3000s, prompts on stdin (`review/prompt_construct_D3_stage1.md`): Opus max (wrap PID 613296 → `review/construct_d3_s1_opus.md`) and Codex xhigh (wrap PID 613297 → `review/construct_d3_s1_codex.md`).
+- In parallel: a CPU-only check of candidate arrays, and a timing probe for cheap \(d=3\), \(
+u=3/2\) exact-risk points at \(n<1000\) to test the \(O(1)\) median prediction against the official \(n=1000,2000,4000\) medians \(0.671,0.774,0.849\).
+
+
+Mon Nov 16 12:49 KST 2026
+
+## Update 12:49 KST (Stage 1 Codex construction collected; exact-risk supplement finished)
+
+- Codex xhigh Stage 1 construction finished at 12:45 KST, exit 0, `review/construct_d3_s1_codex.md`. It gives an explicit 10-point array \(\xi=(1/4,1/4,1/4)+\theta/4\) on the integer nodes \(\theta\in\{0,e_i,2e_i,e_i+e_j\}\), which is the order-2 principal lattice of the right tetrahedron in \([1/4,3/4]^3\). Unisolvence is by explicit Newton-style inversion of the quadratic. A quantitative inverse bound \(\|V_0^{-1}\|_\infty\le 64\) (attained) and a Neumann argument produce \(\rho_\star=1/1920\) and a uniform Lebesgue constant \(\Lambda=1280\). The author independently checked the inversion formulas (residual \(\sim 10^{-15}\)), the coefficient bounds, the matrix-norm identity \(\|V_0^{-1}\|_\infty=64\), and the arithmetic \(64\cdot 15\cdot(1/1920)=1/2\). No gap found in this check. Copied with a status header to `y5x/PROOF_D3_STAGE1.md`. **Not confirmation-passed.** Opus max (wrap 613296) is still running. A later run must freeze the text and referee it with a second model. No paper switch. Stages 2–3 not started in this run.
+- An author barycentric draft of the same array (existence of some \(\rho_\star<1/8\), no explicit constant) is in `y5x/PROOF_D3_STAGE1_DRAFT.md`.
+- Computational array probe: `y5x/d3_unisolvence_check.json`. Unperturbed monomial condition number \(\approx 271.5\). 800-draw probes at radii \(1/16\), \(1/12\), \(1/10\), and \(1/8-10^{-6}\) found no singular matrix.
+- Cheap exact-risk supplement, nice-19, one thread, `y5x/d3_o1_median.py` / `d3_o1_median.jsonl`, seeds 8000–8007, all `relres` \(\le 4.5\cdot 10^{-15}\). Exact medians versus the eigenframework: n=125: 0.247232 / pred 0.266415 (ratio 0.928); n=250: 0.342595 / 0.400249 (0.856); n=500: 0.494657 / 0.542376 (0.912); n=750: 0.589618 / 0.620268 (0.951). The values rise and stay O(1), consistent with the conjectured constant median (approached through the still-rising eigenframework). Official `main.jsonl` rows remain Monte Carlo T=8000 from `torus.py` (n=1000/2000/4000 medians 0.671/0.773/0.822, ratios 1.001/1.000/0.969) and were not overwritten. An exact reproduction of official n=1000 seed 0 gave 0.713916 versus official MC 0.706177 (difference 0.00774, as expected of T=8000 MC). A four-seed official exact calibration is running (`d3_o1_official_exact.py`). Note: `NOTES_D3_NUMERICS.md`.
+
+
+Mon Nov 16 12:51 KST 2026
+
+## Update 12:51 KST (official n=1000 exact calibration)
+
+- Exact `risk_float64` on the four official d=3, ν=3/2, n=1000 seeds: 0.713916, 0.663135, 0.674876, 0.661194 (all relres ≤ 1.1e-14). Median 0.669006 versus official MC median 0.671274 and pred 0.670890 (ratios 0.9972 and 1.0006). Pointwise exact−MC differences are at most 0.00774 in absolute value. The official T=8000 table is consistent with the exact risk at this n. Details in `y5x/NOTES_D3_NUMERICS.md` and `d3_o1_official_exact.jsonl`.
+- Opus Stage 1 construction (wrap 613296) was still running at 12:51 KST, output file still empty. Stage 2 prompt drafted at `review/prompt_construct_D3_stage2.md` but not launched. No paper switch.
+
+
+Mon Nov 16 12:58 KST 2026
+
+## Update 12:58 KST (Stage 1 Opus collected; both constructions checked; run ending)
+
+- Opus max Stage 1 construction finished at 12:57 KST, exit 0, `review/construct_d3_s1_opus.md` (copy `y5x/PROOF_D3_STAGE1_OPUS.md`). It uses the same 10-point array as Codex. Unisolvence is by the quadratic Bernstein–Bézier Lagrange basis in barycentric coordinates (with an independent elimination check). It gives \(\rho_\star=1/128\) (closed balls included) and \(\Lambda=254\), with the unperturbed Lebesgue constant exactly 127 (attained at \((1,1,1)\)) and a sharper perturbed bound \(127\cdot 64/39<209\). The author checked the Lagrange identity, the 127 evaluation, the row-sum arithmetic leading to \(\|M-I\|_\infty<25/64\), and a 2000-draw probe (\(\|M-I\|_\infty\le 0.2578\)). No logical gap found.
+- The two constructions agree on the array and differ only in constants and in the style of the inverse bound. Comparison is in the header of `y5x/PROOF_D3_STAGE1.md`. Recommended frozen text for a later confirmation pass: the Opus lemma. **Not confirmation-passed, not a \(d=3\) theorem, no paper switch.**
+- Stage 2 prompt is on disk (`review/prompt_construct_D3_stage2.md`) and was not launched. A later run should: freeze the Opus Stage 1 text, run a dual confirmation (the constructor is not a referee of its own writeup), then launch Stage 2 ( \(H^3\) cutoff identity) if Stage 1 confirms.
+- Numerics (this run, all relres \(\le 1.1\cdot 10^{-14}\), nice-19, one thread): exact medians at n=125,250,500,750 (seeds 8000–8007) are 0.247232, 0.342595, 0.494657, 0.589618, ratios to the eigenframework 0.928, 0.856, 0.912, 0.951; official n=1000 exact median 0.669006 versus official MC 0.671274 and pred 0.670890. Consistent with an \(O(1)\) median approached through the still-rising eigenframework. Details in `y5x/NOTES_D3_NUMERICS.md`. Official `main.jsonl` was not modified. Grid n=4096 rows were not pooled.
+- paper9 `run_d.py` (PID 501710) was left alone. No GitHub push, no email, no paper recompile in this run.
+
+
+Mon Nov 16 13:01 KST 2026
+
+## Update 13:01 KST (Stage 1 frozen; dual confirmation launched)
+
+- paper9 `run_d.py` (PID 501710) and unrelated paper2 / scout jobs were left alone. No leftover paper10 construction jobs from the previous run.
+- Frozen the Opus Stage 1 lemma at `y5x/FROZEN_D3_STAGE1.md` (13:00 KST). The mathematical body is a byte-for-byte copy of `y5x/PROOF_D3_STAGE1_OPUS.md` / `review/construct_d3_s1_opus.md` as collected at 12:57 KST and is not to be edited. This freeze is not itself a verdict.
+- Launched confirmation, nohup, timeout 3000s, prompts on stdin, keys unset:
+  - Codex xhigh on the frozen Opus lemma (`review/prompt_confirm_D3_stage1_opus.md` → `review/confirm_d3_s1_opus_by_codex.md`, wrap PID 624290).
+  - Opus max on the Codex construction (`review/prompt_confirm_D3_stage1_codex.md` → `review/confirm_d3_s1_codex_by_opus.md`, wrap PID 624291), as a cheap cross-check of the alternative writeup.
+- Stage 2 will be launched only if the frozen Opus text receives a clean PROVED / YES from Codex (the constructor is not a referee of its own writeup). The full d=3 median law will not be added to the paper in this run unless Stages 1–3 are all dual-confirmed, which is not expected in a 45-minute window. No paper edit, no email, and no GitHub push unless that happens.
+
+
+Mon Nov 16 13:08 KST 2026
+
+## Update 13:08 KST (Stage 1 dual PROVED/YES; Stage 2 construction launched)
+
+- Codex xhigh on the frozen Opus Stage 1 lemma (`review/confirm_d3_s1_opus_by_codex.md`, exit 0, 13:02 KST): UNISOLVENCE **PROVED**, RHO_STAR / LEBESGUE **PROVED**, ARITHMETIC **CLEAN**, Overall **YES**. No failing step.
+- Opus max on the Codex Stage 1 construction (`review/confirm_d3_s1_codex_by_opus.md`, exit 0, 13:07 KST): UNISOLVENCE **PROVED**, RHO_STAR / LEBESGUE **PROVED**, ARITHMETIC **CLEAN**, Overall **YES**. Remarks only (a subscript clash `v_{2i}` vs `v_{ij}` at i=3, and evaluation identities used but not displayed); neither was judged a logical gap.
+- Stage 1 is confirmation-passed. The frozen body in `y5x/FROZEN_D3_STAGE1.md` was not edited; only the banner was stamped. Recommended constants for later stages: \(\rho_\star=1/128\), \(\Lambda=254\). This is still not a \(d=3\) median theorem, and the paper was not changed.
+- Launched Stage 2 dual construction ( \(H^3\) cutoff identity), nohup, timeout 3000s, keys unset, prompt `review/prompt_construct_D3_stage2_launch.md` (the on-disk Stage 2 prompt plus a preamble that Stage 1 is now confirmed): Opus max (wrap PID 628854 → `review/construct_d3_s2_opus.md`) and Codex xhigh (wrap PID 628855 → `review/construct_d3_s2_codex.md`). Dual referee of Stage 2 will be launched only if both constructions return and there is time to start it in this window. Stage 3 will not be started here. paper9 `run_d.py` (PID 501710) was left alone.
+
+
+Mon Nov 16 13:22 KST 2026
+
+## Update 13:22 KST (Stage 2 constructions collected; dual referee launched)
+
+- Stage 2 constructions finished, exit 0: Codex xhigh at 13:13 KST (`review/construct_d3_s2_codex.md`, copy `y5x/PROOF_D3_STAGE2_CODEX.md`) and Opus max at 13:19 KST. Both claim an exact local H^3 squared-cutoff identity and a cutoff-energy bound with power q=2, under a fill hypothesis, without a median law.
+- The Opus stdout file `review/construct_d3_s2_opus.md` was truncated at a mid-token split (`C^\` / `infty`). The full writeup was recovered by concatenating two consecutive assistant chunks from the Claude session log `/home/box/.claude/projects/-workspace-paper10-y5x/36424621-8bdc-4ad6-a124-9dd01e4dd1a5.jsonl`, which join uniquely as `C^\infty`. The recovered text is `review/construct_d3_s2_opus_full.md` (copy `y5x/PROOF_D3_STAGE2_OPUS.md`). The truncated stdout file was left in place as evidence of the split.
+- These are constructions, not confirmations. Launched dual referee, nohup, timeout 3000s, keys unset, at 13:22 KST: Codex xhigh on the recovered Opus writeup (`review/prompt_confirm_D3_stage2_opus.md` → `review/confirm_d3_s2_opus_by_codex.md`, wrap PID 639229); Opus max on the Codex writeup (`review/prompt_confirm_D3_stage2_codex.md` → `review/confirm_d3_s2_codex_by_opus.md`, wrap PID 639230).
+- The paper was not changed. Stage 3 was not started. The full d=3 law is not confirmed. paper9 `run_d.py` (PID 501710) was left alone.
+
+
+Mon Nov 16 13:42 KST 2026
+
+## Update 13:42 KST (Stage 2 dual PROVED/YES; Stage 3 not started; paper unchanged)
+
+- Codex xhigh on the recovered Opus Stage 2 writeup (`review/confirm_d3_s2_opus_by_codex.md`, exit 0, 13:25 KST): IDENTITY **PROVED**, KERNEL_BOUNDS **PROVED**, CUTOFF_ENERGY **PROVED** with q=2, Overall **YES**. The referee checked Parseval and the ordered-index identity ∑_I (k^I)^2=|k|^{2m}, the Leibniz cancellation in (2.1), the counts β_2=2a_1^2 and β_3=6a_1 a_2, Poincaré–Wirtinger with π^{-6}+π^{-4}+π^{-2}<1, the fill geometry, and the orthogonality step. A notation collision (c_0 used both as κ^6 and as a kernel multiplier) was judged not a mathematical contradiction. No failing step.
+- Opus max on the Codex Stage 2 writeup finished at 13:40 KST, exit 0. The stdout file `review/confirm_d3_s2_codex_by_opus.md` was again truncated mid-sentence; the full report was recovered from the session log as `review/confirm_d3_s2_codex_by_opus_full.md` (join: “the identity holds; the kernel equals t…”). Verdict: IDENTITY **PROVED**, KERNEL_BOUNDS **PROVED**, CUTOFF_ENERGY **PROVED** with q=2, Overall **YES**. Editorial nits only (undefined ρ_k, r_k; state the torus period and Fourier convention; cite η(z)=0 in (17); prefer the local seminorm form for Stage 3). No logical gap.
+- Stage 2 is confirmation-passed. Frozen body: `y5x/FROZEN_D3_STAGE2.md` (recovered Opus construction). Recommended bound: E(ηu) ≤ C_κ (r/ρ)^2 E(u) under the stated fill / vanishing / orthogonality hypotheses. The alternative Codex construction remains a valid confirmed writeup.
+- Stage 3 (fill with moments of M, localisation, Class I–III expectations, and a complete median writeup) was **not** started in this window. The full d=3 tempered law is **not** confirmed. The paper was not changed (main.tex / PDFs still 12:40 KST). No email, no zip/tgz rebuild, no GitHub push.
+- paper9 `run_d.py` (PID 501710) was left alone throughout. A later run should start Stage 3 as a bounded dual construction, then dual confirmation, and only then consider a paper upgrade.
+
+
+Mon Nov 16 13:44 KST 2026
+
+## Update 13:44 KST (Stage 3 dual construction launched)
+
+- paper9 `run_d.py` (PID 501710) and its waiter (PID 538375) were left alone. No leftover paper10 referee jobs from the previous run.
+- Stages 1 and 2 remain confirmation-passed (`y5x/FROZEN_D3_STAGE1.md`, `y5x/FROZEN_D3_STAGE2.md`). The paper is unchanged (12:40 KST package). The d=3 law is still a conjecture until Stage 3 is written and receives a clean dual PROVED / YES.
+- Launched Stage 3 dual construction (fill, localisation, bump/dipole estimates, Class I–III expectations, and a median bound Median(R_n)≤C_κ), nohup, timeout 3000s, keys unset, prompt on stdin (`review/prompt_construct_D3_stage3.md`, which includes the frozen Stage 1–2 bodies). Opus max with 128k output cap (wrap PID 653205 → `review/construct_d3_s3_opus.md`); Codex xhigh (wrap PID 653206 → `review/construct_d3_s3_codex.md`).
+- Dual confirmation will be launched only after both constructions are collected, and after any truncated Opus stdout is recovered from the session log. The paper will be upgraded, and a self-mail draft created, only if Stage 3 is then clean PROVED / YES from both models. No GitHub push from this executor.
+
+
+Mon Nov 16 14:18 KST 2026
+
+## Update 14:18 KST (Stage 3 constructions collected; dual referee launched)
+
+- Codex xhigh Stage 3 construction finished at 13:49 KST, exit 0 (`review/construct_d3_s3_codex.md`, copy `y5x/PROOF_D3_STAGE3_CODEX.md`). It claims FILL **PROVED**, LOCALISATION **PROVED** with p=8/3, COMPETITORS **PROVED**, MEDIAN **PROVED**, gaps none, for every n≥6: Median(R_n)≤C_κ. This is a construction, not a confirmation.
+- Opus max Stage 3 construction finished at 14:17 KST, exit 0. The stdout file `review/construct_d3_s3_opus.md` (6872 bytes) was truncated and began at §3 (Competitors). The full writeup was recovered from the session log `/home/box/.claude/projects/-workspace-paper10-y5x/9e61640e-f76b-49c3-b441-03ca2abb5dd2.jsonl` by concatenating two consecutive assistant chunks (join: end of the p=2 / q=2 paragraph, then `## 3. Competitors`). Recovered text: `review/construct_d3_s3_opus_full.md` (copy `y5x/PROOF_D3_STAGE3_OPUS.md`). It claims FILL **PROVED**, LOCALISATION **PROVED** with p=2, COMPETITORS **PROVED**, MEDIAN **PROVED**, gaps none, for n≥n_0.
+- Launched dual referee at 14:18 KST, nohup, timeout 3000s, keys unset: Codex xhigh on the recovered Opus writeup (`review/prompt_confirm_D3_stage3_opus.md` → `review/confirm_d3_s3_opus_by_codex.md`, wrap PID 673004); Opus max on the Codex writeup (`review/prompt_confirm_D3_stage3_codex.md` → `review/confirm_d3_s3_codex_by_opus.md`, wrap PID 673005; Read/Glob/Grep also disallowed, after the construction session spent time on those tools).
+- The paper is unchanged. No email and no GitHub push unless both referees return a clean PROVED / YES. paper9 `run_d.py` (PID 501710) was left alone.
+
+
+Mon Nov 16 14:31 KST 2026
+
+## Update 14:31 KST (Stage 3 confirmation: not a dual clean YES; paper unchanged)
+
+- Codex xhigh on the recovered Opus Stage 3 writeup (`review/confirm_d3_s3_opus_by_codex.md`, exit 0, 14:22 KST): FILL **PROVED-WITH-MINOR-GAPS**, LOCALISATION **PROVED** with p=2, COMPETITORS **PROVED**, MEDIAN **PROVED-WITH-MINOR-GAPS**, Overall **NO**. The concrete gap is the adaptive-exclusion claim in §4: “Conditionally on the excluded points, the remaining … points are i.i.d. uniform,” with b=b(i) the *nearest neighbour*. Conditioning on that neighbour at distance h_i forces every remaining point outside B(X_i,h_i), so the claimed uniform conditional fourth moment of M_{ib} cannot hold. The referee says the same estimates work if exclusion and independence are restricted to *deterministic distinct summation indices* (and Remark 6.1 should use a fresh constant, not the same C_S). Localisation, competitors, and the L,n powers were accepted.
+- Opus max on the Codex Stage 3 writeup (`review/confirm_d3_s3_codex_by_opus.md`, exit 0, 14:29 KST; stdout complete, not truncated): FILL **PROVED**, LOCALISATION **PROVED** with p=8/3, COMPETITORS **PROVED**, MEDIAN **PROVED**, Overall **YES**. Remarks only (state m≥1; one sentence that Stage 2 is applied with the full background X∖{X_i} for (V)/(O); G is redundant because the Class III integral is already finite down to 0, so the same argument even yields a bound on E[R_n]). No logical gap found in that writeup.
+- Because the two referees did not both return a clean PROVED / YES, Stage 3 is **not** confirmation-passed, and the d=3 tempered law remains a conjecture. The paper was not changed (main.tex / PDFs still 12:40 KST). No email, no zip/tgz rebuild, no GitHub push.
+- A later run can either (i) rewrite the Opus §4 exclusions in terms of deterministic index sums, as the Codex referee asked, and re-confirm that frozen text, or (ii) freeze the Codex writeup (already cleanly accepted by Opus) and obtain any further second-model check that is required before an upgrade. Do not upgrade on a one-sided YES.
+- paper9 `run_d.py` (PID 501710) was left alone.
+
+
+Mon Nov 16 14:34 KST 2026
+
+## Update 14:34 KST (Stage 3 frozen with two remarks; fresh dual confirmation launched)
+
+- paper9 `run_d.py` (PID 501710) and an unrelated paper2 Opus job (PID 668513) were left alone.
+- Froze the Codex Stage 3 writeup, with the two remarks from the first Opus referee applied and no other changes, as `y5x/FROZEN_D3_STAGE3.md` (14:33 KST): (i) the isolation event G is dropped and the argument is stated as E[R_n]≤C_κ (hence also the median, by Markov); (ii) Stage 2 is applied with the full background X∖{X_i} for (V) and (O). This freeze is not itself a dual confirmation.
+- Launched a fresh dual confirmation of that frozen body, nohup, timeout 3000s, keys unset, new sessions, prompts on stdin: Codex xhigh, adversarial on conditioning/independence (`review/prompt_confirm_D3_stage3_frozen_codex.md` → `review/confirm_d3_s3_frozen_by_codex.md`, wrap PID 681660); Opus max (`review/prompt_confirm_D3_stage3_frozen_opus.md` → `review/confirm_d3_s3_frozen_by_opus.md`, wrap PID 681661; Read/Glob/Grep disallowed). In parallel, an optional Opus repair of its own §4 with deterministic index sums (`review/prompt_repair_D3_stage3_opus.md` → `review/repair_d3_s3_opus.md`, wrap PID 681662), as a backup only.
+- The paper will be upgraded, and a self-mail draft created, only if both fresh referees return a clean PROVED / YES on the frozen text. No GitHub push from this executor.
+
+
+Mon Nov 16 14:52 KST 2026
+
+## Update 14:52 KST (frozen Stage 3 dual-confirmed; d=3 law is now a theorem)
+
+- paper9 `run_d.py` (PID 501710) was left alone. No GitHub push from this executor.
+- The frozen Stage 3 text `y5x/FROZEN_D3_STAGE3.md` (Codex construction with the two remarks applied: no isolation event G; Stage 2 with full background X∖{X_i}) received two independent fresh confirmations of the mathematical body only:
+  - Fresh Codex xhigh session, adversarial on conditioning/independence: FILL / LOCALISATION p=8/3 / COMPETITORS / MEDIAN all PROVED, OVERALL YES at 14:37 KST (`review/confirm_d3_s3_frozen_by_codex.md`).
+  - Fresh Opus max session: the same four items PROVED, OVERALL YES at 14:44 KST (`review/confirm_d3_s3_frozen_by_opus.md`). Editorial suggestions only, not gaps. The disk file matches the session log.
+- The paper was therefore upgraded. Switch `\dThreetheoremtrue` is ON. The d=3 law is Theorem 5.2: E[R_n]≤C_κ and Median(R_n)≤C_κ for every n≥6, periodised Matérn ν=3/2 on T^3 only, no sharp constant. The three confirmation-passed stages are transcribed in `appendix/proof_d3_stage{1,2,3}.tex`. The phase figure’s d=3, ν=3/2 cell is now a proved tempered (O(1)) cell. No AI model names appear in the paper beyond the standard AI Use Statement.
+- Recompiled both versions with tectonic at 14:49–14:50 KST: preprint `paper/paper_preprint.pdf` / `main.pdf` (495223 bytes, 41 pages, Xiang Li); anonymous `paper/paper_anon.pdf` / `main_anon.pdf` (501996 bytes, Anonymous Authors). Main text and conclusion finish on page 8; references occupy pp. 8–9 (Figure 3 sits on p. 9 with the references); the new d=3 appendix runs through p. 41. No `??`, no “Title Suppressed.”
+- LaTeX zip: `/workspace/paper10/paper10_icml2027_latex.zip` (438865 bytes). Tarball: `/workspace/paper10_push.tgz` (rebuilt after this note). Chinese progress note: `progress/D3_THEOREM_NOTE.pdf` (2 pages). A Gmail draft to kkwanan77@gmail.com will be created, not sent.
+- Optional backup only: an Opus repair of its own Stage 3 §4 (`review/repair_d3_s3_opus.md`, 14:46 KST) claims PROVED / p=2 / no gaps, but it was not used as a substitute for the frozen-text confirmations, and it was not refereed again in this run.
+
