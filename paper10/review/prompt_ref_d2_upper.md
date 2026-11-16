@@ -1,0 +1,506 @@
+You are a hostile but fair COLT/ICML referee. Do NOT browse the web. Do NOT use tools. Do not invent citations or numbers. Review the self-contained writeup that follows, which claims to prove
+
+  Median(R_n) ≤ C_κ log n
+
+for the periodised Matérn ν=3/2 interpolant of i.i.d. N(0,1) labels at i.i.d. uniform points on T^2. A previous upper-bound attempt failed because it bound ∫ W_κ(x-y)|η(x)^2−η(y)^2| dy by C/R, which diverges: W_κ(z)≍|z|^{-3} and a first-order cutoff difference are not absolutely integrable in two dimensions.
+
+This revision uses the identity (a−b)(α^2 a−β^2 b)=(α a−β b)^2−ab(α−β)^2 and estimates q_η(x)=∫ W_κ(x-y)(η(x)−η(y))^2 dy, claiming the near-diagonal integral ∫_0^R t^{-3}(t^2/R^2) t dt is O(1/R). Check this estimate and the rest of the argument with particular care:
+1. The exact energy identity (15) and absolute integrability.
+2. The bound (17)–(19) for the noncore term, including points in the transition annulus.
+3. The core interaction (20)–(22): integration by parts, the kernel bound (21), and the L^1 estimates.
+4. The passage E(η u) ≤ C(r/R) E(u) from ||η Au||_B and the commutator K_1, without a second cutoff.
+5. The local zeros / fill-parameter estimates (3)–(7) and the inner-ball bound (25).
+6. The competitor energies (27) and the class I/II/III expectation calculation, especially Hölder in (33) and the integral ∫ dh/h in (34).
+7. Any hidden use of absolute values that would reintroduce a divergent integral.
+
+Quote any failing step. Write ≤ 1200 words. Start with a 5-line executive summary. End with:
+
+D2 UPPER: PROVED / PROVED-WITH-MINOR-GAPS / SKETCH-ONLY / INCORRECT
+LOCALIZATION LEMMA (8): same scale
+COMPETITOR AND EXPECTATION: same scale
+OVERALL: would you accept Median(R_n) ≤ C log n as a complete proof? If not, list only the remaining minimal changes.
+
+----- WRITEUP STARTS -----
+**Theorem.** Fix \(\kappa>0\). For the periodised Matérn kernel with Fourier weights proportional to \((\kappa^2+|k|^2)^{-5/2}\), there is a constant \(C_\kappa<\infty\) such that, for every \(n\ge2\),
+\[
+\operatorname{Median}(R_n)\le C_\kappa\log n.
+\]
+Here the sample points are independent and uniform on \(\mathbb T^2\), and the labels are independent standard Gaussians, independent of the points.
+
+The proof below repairs the localization estimate. Its essential feature is to control \(\eta Au\) globally in \(H^{1/2}\), then use the **same cutoff** to control \(\eta u\) in \(H^{5/2}\).
+
+**Proof.** All spatial norms below use unnormalised Lebesgue measure; the factor \((2\pi)^{-2}\) is absorbed into constants. Write
+\[
+A=\kappa^2-\Delta,\qquad
+\mathcal E(u)=\|A^{5/4}u\|_2^2,
+\qquad
+\mathcal B(v,w)=\langle v,A^{1/2}w\rangle.
+\]
+Thus
+\[
+\mathcal E(u)=\mathcal B(Au,Au).
+\]
+The given RKHS norm is a constant multiple of \(\mathcal E^{1/2}\), so its minimum-norm interpolants are exactly the minimisers of \(\mathcal E\).
+
+Let \(d\) denote torus distance and \(D=\pi\sqrt2\) its diameter. Constants below may depend on \(\kappa\) and on fixed cutoffs, but not on \(n\) or the point configuration.
+
+We first establish the analytic and geometric estimates used in the proof.
+
+**The fractional energy and a local zeros estimate.** The heat-kernel representation gives
+\[
+\mathcal B(v,w)
+=\kappa\int vw+
+\frac12\iint W_\kappa(x-y)(v(x)-v(y))(w(x)-w(y))\,dx\,dy,
+\tag{1}
+\]
+where
+\[
+W_\kappa(z)=\frac1{2\sqrt\pi}
+\int_0^\infty e^{-\kappa^2t}p_t(z)t^{-3/2}\,dt
+\]
+and \(p_t\) is the torus heat kernel. In particular, \(W_\kappa\ge0\), and
+\[
+|\partial^\alpha W_\kappa(z)|
+\le C_\kappa d(z,0)^{-3-|\alpha|},
+\qquad |\alpha|\le2,\quad z\ne0.
+\tag{2}
+\]
+These bounds follow by differentiating the periodised Gaussian heat kernel and integrating in \(t\). Formula (1) follows from
+\[
+\sqrt{\kappa^2+\lambda}-\kappa
+=\frac1{2\sqrt\pi}\int_0^\infty
+e^{-\kappa^2t}(1-e^{-\lambda t})t^{-3/2}\,dt.
+\]
+Also, \(\mathcal B(v,v)^{1/2}\) is equivalent to \(\|v\|_{H^{1/2}}\).
+
+We use the following standard local sampling inequality. There are fixed constants \(c_0,C,h_0>0\) with this property: if \(v\in H^{5/2}\) vanishes on a set that is \(h\)-dense in a sufficiently large \(c_0h\)-neighbourhood of a region \(V\), and \(h<h_0\), then
+\[
+\|D^m v\|_{L^2(V)}^2
+\le C h^{5-2m}[D^2v]_{H^{1/2}(V_{c_0h})}^2,
+\qquad m=0,1,2.
+\tag{3}
+\]
+Increasing the fixed enlargement constant, if necessary, causes no change in the assertion.
+
+Here is a proof sketch sufficient to specify the version being used. Cover \(V\) by squares of side \(a h\), where \(a\) is a sufficiently large fixed constant, and use enlarged squares with bounded overlap. On each enlarged square, fractional Poincaré inequalities, followed by ordinary Poincaré inequalities, give a quadratic polynomial \(P\) such that the scaled \(H^{5/2}\) norm of \(v-P\) is bounded by the local seminorm of \(D^2v\). Sobolev embedding bounds its point values. Density supplies zeros near a fixed unisolvent array for quadratic polynomials. Stability of this array bounds \(P\) by those point values. Scaling gives (3), and bounded overlap permits summation. This argument requires no separation of the zeros.
+
+The global \(H^{5/2}\) norm is equivalent to \(\mathcal E^{1/2}\), and
+\[
+[D^2v]_{H^{1/2}(U)}^2\le C_\kappa\mathcal E(v).
+\tag{4}
+\]
+
+**A random local fill parameter.** Put
+\[
+L=n^{-1/2},\qquad R_k=2^kL,\quad k\ge0.
+\]
+Suppose \(z\) is fixed and \(Z\) consists of \(N\ge n/2\) independent uniform points. There is an integer-valued \(M=M(z,Z)\ge1\) such that, simultaneously for every \(k\ge0\),
+\[
+\sup_{x\in B(z,8R_k)}d(x,Z)
+\le aL\sqrt{k+M},
+\tag{5}
+\]
+where \(a\) is a fixed constant, and
+\[
+\mathbb P(M>m)\le C e^{-cm}.
+\tag{6}
+\]
+Consequently every fixed moment of \(M\) is bounded uniformly in \(n,z,N\).
+
+To prove this, take a torus grid of mesh comparable to \(L\). At most \(C4^k\) grid points lie within distance \(L\) of \(B(z,8R_k)\). If the fill distance there exceeds
+\[
+h=aL\sqrt{k+m},
+\]
+then, for \(a\) sufficiently large, one of those grid points has an empty ball of radius \(h/2\). Unless \(h\) already exceeds the diameter, that ball has area at least \(ch^2\); hence its probability of being empty is at most
+\[
+e^{-cNh^2}\le e^{-ca^2(k+m)}.
+\]
+A union bound over the grid and then over \(k\) proves (6) when \(a\) is chosen sufficiently large. Define \(M\) as the least integer for which (5) holds.
+
+The same moment bounds hold conditionally on any excluded sample points: the retained points remain independent and uniform. We will use this after excluding at most three indices, with \(n\ge6\).
+
+Fix a sufficiently large constant \(b\), incorporating the enlargement needed in (3), and write
+\[
+r_k=bL\sqrt{k+M}.
+\tag{7}
+\]
+
+**Repaired localization lemma.** Let \(u=\psi_i\) be the Lagrange function at \(z=X_i\). Let \(Z\) be any subset of the other interpolation points satisfying (5). Then
+\[
+\boxed{\quad
+\|u\|_2^2\le C_\kappa L^5M^3\mathcal E(u).
+\quad}
+\tag{8}
+\]
+
+We prove this completely, including the core interaction and the exterior Hessian estimate.
+
+Choose
+\[
+K=\left\lceil2\log_2(2+M)\right\rceil+K_0,
+\]
+where the fixed \(K_0\) is sufficiently large that
+\[
+r_j\le\varepsilon R_j\qquad(j\ge K-1)
+\tag{9}
+\]
+for a fixed sufficiently small \(\varepsilon>0\). Notice that
+\[
+K\le C\log(2+M),\qquad K+M\le CM.
+\tag{10}
+\]
+
+Set \(H=\mathcal E(u)^{1/2}\), and define
+\[
+A_j=\{R_j\le d(x,z)<2R_j\}.
+\]
+From (3)–(5), whenever \(j\ge K-1\) and \(R_j<D\),
+\[
+\|D^m u\|_{L^2(B(z,3R_j))}
+\le C r_j^{5/2-m}H,\qquad m=0,1,2.
+\tag{11}
+\]
+In particular, using \(r_j\le\varepsilon D\),
+\[
+\|Au\|_{L^2(A_j)}\le C r_j^{1/2}H.
+\tag{12}
+\]
+The local version of (3) also gives
+\[
+\|u\|_{L^2(A_j)}^2
+\le C r_j^5[D^2u]_{H^{1/2}(U_j)}^2,
+\qquad
+U_j=\{R_j/2<d(x,z)<3R_j\}.
+\tag{13}
+\]
+All sampling neighbourhoods fit inside the regions where (5) supplies the required zeros.
+
+Fix \(k\ge K\) with \(R=R_k\le D/8\), and put \(r=r_k\). Choose a smooth cutoff
+\[
+\eta=0\ \text{on }B(z,R),\qquad
+\eta=1\ \text{outside }B(z,2R),
+\]
+with
+\[
+|D^m\eta|\le C_mR^{-m}.
+\]
+These are ordinary radial cutoffs inside the injectivity radius.
+
+For \(t=1,2\), put
+\[
+K_t=2\nabla(\eta^t)\cdot\nabla u+\Delta(\eta^t)u.
+\]
+Thus
+\[
+A(\eta^tu)=\eta^tAu-K_t.
+\]
+Their supports lie in the transition annulus. By (11), (9), and direct differentiation,
+\[
+\|K_t\|_2\le C\frac{r^{3/2}}R H,
+\qquad
+\|K_t\|_{H^1}\le C\frac{r^{1/2}}R H.
+\]
+Interpolation therefore yields
+\[
+\|K_t\|_{\mathcal B}
+:=\mathcal B(K_t,K_t)^{1/2}
+\le C\frac rR H,\qquad t=1,2.
+\tag{14}
+\]
+
+Since \(\eta^2u\) vanishes at every interpolation point, minimality gives
+\[
+0=\langle u,\eta^2u\rangle_{\mathcal E}
+=\mathcal B(Au,\eta^2Au-K_2).
+\]
+Write \(a=Au\). The identity
+\[
+(a-b)(\alpha^2a-\beta^2b)
+=(\alpha a-\beta b)^2-ab(\alpha-\beta)^2
+\]
+and (1) imply the exact formula
+\[
+\|\eta a\|_{\mathcal B}^2
+=\mathcal B(a,K_2)
++\frac12\iint W_\kappa(x-y)a(x)a(y)
+             (\eta(x)-\eta(y))^2\,dx\,dy.
+\tag{15}
+\]
+It can first be applied with the diagonal deleted and then passed to the limit. The squared cutoff difference makes the error absolutely integrable. By (14),
+\[
+|\mathcal B(a,K_2)|\le C\frac rR H^2.
+\tag{16}
+\]
+
+We now bound the double integral in (15).
+
+Choose \(\zeta\) with
+\[
+\zeta=1\ \text{on }B(z,R/2),\qquad
+\operatorname{supp}\zeta\subset B(z,3R/4),
+\qquad |D^m\zeta|\le C_mR^{-m}.
+\]
+On its support, \(\eta=0\). Splitting
+\[
+1=(1-\zeta(x))(1-\zeta(y))
++\zeta(x)+\zeta(y)-\zeta(x)\zeta(y)
+\]
+separates the double integral into a noncore term and two equal core terms; the last displayed product contributes zero.
+
+For the noncore term, define
+\[
+q_\eta(x)=\int W_\kappa(x-y)(\eta(x)-\eta(y))^2\,dy.
+\]
+The Lipschitz bound on \(\eta\), together with (2), gives
+\[
+q_\eta(x)\le \frac CR.
+\tag{17}
+\]
+Indeed, the near-diagonal radial integral is bounded by
+\[
+C\int_0^R t^{-3}\frac{t^2}{R^2}\,t\,dt,
+\]
+and the complementary integral is bounded by \(C/R\). If \(d(x,z)\ge4R\), then \(\eta(x)=1\), so only \(y\in B(z,2R)\) contributes, giving the sharper bound
+\[
+q_\eta(x)\le C\frac{R^2}{d(x,z)^3}.
+\tag{18}
+\]
+Using \(|a(x)a(y)|\le(a(x)^2+a(y)^2)/2\), symmetry, and (12), the noncore contribution is bounded by
+\[
+\begin{aligned}
+C\int_{d(x,z)>R/2}a(x)^2q_\eta(x)\,dx
+&\le CH^2\left(
+\frac1R\sum_{j=k-1}^{k+1}r_j
++\sum_{j\ge k+2}\frac{R^2r_j}{R_j^3}
+\right)\\
+&\le C\frac rR H^2.
+\end{aligned}
+\tag{19}
+\]
+Empty annuli are omitted. The last sum converges geometrically, since \(r_j/r_k\) grows at most like \(\sqrt{1+j-k}\).
+
+For a core term, the integrand has the form
+\[
+\eta(x)^2a(x)
+\int W_\kappa(x-y)\zeta(y)Au(y)\,dy,
+\qquad d(x,z)\ge R.
+\]
+Integration by parts in \(y\) gives
+\[
+\int W_\kappa(x-y)\zeta(y)Au(y)\,dy
+=
+\int u(y)A_y\!\left(W_\kappa(x-y)\zeta(y)\right)\,dy.
+\tag{20}
+\]
+There is no boundary term, and the kernel is smooth on this separated region. If \(x\in A_j\), \(j\ge k\), then \(d(x,y)\ge cR_j\) on \(\operatorname{supp}\zeta\). Thus (2) gives
+\[
+\left|A_y\!\left(W_\kappa(x-y)\zeta(y)\right)\right|
+\le C R^{-2}R_j^{-3}.
+\tag{21}
+\]
+This single bound includes the derivatives of both \(W_\kappa\) and \(\zeta\).
+
+By (11), (12), and the area bounds for balls and annuli,
+\[
+\|u\|_{L^1(B(z,3R/4))}\le CRr^{5/2}H,
+\qquad
+\|a\|_{L^1(A_j)}\le CR_jr_j^{1/2}H.
+\]
+Consequently the absolute core contribution is at most
+\[
+\begin{aligned}
+CH^2\sum_{j\ge k}
+R^{-2}R_j^{-3}\,
+(Rr^{5/2})(R_jr_j^{1/2})
+&\le CH^2\frac{r^3}{R^3}.
+\end{aligned}
+\tag{22}
+\]
+
+Combining (15)–(22) and \(r/R\le\varepsilon\) proves
+\[
+\|\eta Au\|_{\mathcal B}^2
+\le C\frac rR\mathcal E(u).
+\tag{23}
+\]
+
+The passage to exterior second derivatives is now direct. Using the same \(\eta\), rather than introducing another cutoff,
+\[
+A(\eta u)=\eta Au-K_1.
+\]
+Equations (14) and (23) yield
+\[
+\boxed{\quad
+\mathcal E(\eta u)
+\le C\frac rR\mathcal E(u).
+\quad}
+\tag{24}
+\]
+In particular, because \(\eta u=u\) outside \(B(z,2R)\), (4) gives the required exterior \(D^2u\) control. No additional multiplication estimate for a merely restricted \(Au\) norm is needed.
+
+It remains to sum the spatial regions. The local zeros estimate gives
+\[
+\|u\|_{L^2(B(z,R_{K+3}))}^2
+\le C r_{K+3}^5\mathcal E(u)
+\le CL^5M^{5/2}\mathcal E(u).
+\tag{25}
+\]
+If the sampling scale here exceeds the fixed chart scale, the first inequality follows instead from the global norm bound, with an enlarged constant.
+
+For a nonempty \(A_j\), \(j\ge K+3\), apply (24) at \(k=j-3\). Its radius satisfies \(R_k<D/8\), and its cutoff equals one throughout \(U_j\). Equations (13), (4), and (24) give
+\[
+\begin{aligned}
+\|u\|_{L^2(A_j)}^2
+&\le Cr_j^5\mathcal E(\eta_{j-3}u)\\
+&\le Cr_j^5\frac{r_{j-3}}{R_{j-3}}\mathcal E(u)\\
+&\le CL^5\frac{(j+M)^3}{2^j}\mathcal E(u).
+\end{aligned}
+\tag{26}
+\]
+Since \(M\ge1\),
+\[
+\sum_{j\ge0}2^{-j}(j+M)^3\le CM^3.
+\]
+Together with (25), this proves (8).
+
+**Energy competitors.** We next record the elementary comparison estimates needed to use (8).
+
+Let \(h_i\) and \(d_i\) be the distances from \(X_i\) to its nearest and second-nearest other points. For \(n\ge6\), divide the indices into three classes:
+\[
+\begin{array}{ll}
+\mathrm{I}:& h_i\ge L/8,\\
+\mathrm{II}:& h_i<L/8,\quad d_i<4h_i,\\
+\mathrm{III}:& h_i<L/8,\quad d_i\ge4h_i.
+\end{array}
+\]
+Then
+\[
+\mathcal E(\psi_i)\le
+\begin{cases}
+CL^{-3},&i\in\mathrm{I},\\
+Ch_i^{-3},&i\in\mathrm{II},\\
+Ch_i^{-2}R_i^{-1},&i\in\mathrm{III},
+\end{cases}
+\qquad
+R_i=\min(L,d_i/2).
+\tag{27}
+\]
+
+For the first two estimates, use a smooth bump equal to one at \(X_i\), supported respectively in a ball of radius \(L/16\) or \(h_i/2\). A bump of radius \(t\le1\) has energy at most \(Ct^{-3}\), by \(H^{5/2}\) scaling in dimension two.
+
+For the third estimate, let \(b\) be the nearest neighbour and use local Euclidean coordinates centred at \(X_i\), with \(X_b=h_ie\). The function
+\[
+g(x)=\chi(x/R_i)\left(1-\frac{e\cdot x}{h_i}\right),
+\]
+where \(\chi\) is supported in the unit ball and \(\chi(0)=1\), has the required interpolation values. Its support excludes every other point, and \(R_i\ge2h_i\). Scaling gives
+\[
+\mathcal E(g)
+\le CR_i^{-3}\left(1+\frac{R_i^2}{h_i^2}\right)
+\le Ch_i^{-2}R_i^{-1}.
+\]
+Minimality proves (27). These scaling estimates also follow directly from the local fractional seminorm and the lower-order Sobolev terms.
+
+**Expected trace on a minimum-separation event.** Let
+\[
+G=\left\{\min_{i\ne j}d(X_i,X_j)\ge\delta/n\right\},
+\]
+where \(\delta>0\) is a sufficiently small fixed constant. The union bound and the area of a small torus ball imply
+\[
+\mathbb P(G^c)\le C\delta^2\le\frac18.
+\tag{28}
+\]
+
+For any excluded index set containing \(i\), let \(M_{i,J}\) denote the fill parameter centred at \(X_i\), using the retained indices \(J\). Its conditional moments are bounded whenever at most three indices have been excluded.
+
+For class \(\mathrm I\), apply (8) using all points except \(i\), and then (27). Dropping the class restriction,
+\[
+\mathbb E\sum_{i\in\mathrm I}\|\psi_i\|_2^2
+\le CL^5L^{-3}n
+= C.
+\tag{29}
+\]
+
+For class \(\mathrm{II}\), let \(b,c\) be the nearest and second-nearest indices, and apply (8) using all points except \(i,b,c\). Sum over all ordered triples, dropping the nearest-neighbour restrictions. Conditional moments of \(M_{i,J}^3\) are bounded given \(X_i,X_b,X_c\). The radial density of \(h=d(X_i,X_b)\) is bounded by \(Ch\,dh\) on the relevant range, and
+\(\mathbb P(d(X_i,X_c)<4h\mid X_i,X_b)\le Ch^2\). Hence
+\[
+\begin{aligned}
+\mathbb E\sum_{i\in\mathrm{II}}\|\psi_i\|_2^2
+&\le CL^5n^3\int_0^{L/8}h^{-3}\,h\,h^2\,dh\\
+&\le Cn^3L^6=C.
+\end{aligned}
+\tag{30}
+\]
+
+For class \(\mathrm{III}\), fix an ordered pair \(i,b\), and set
+\[
+D_{ib}=\min_{j\ne i,b}d(X_i,X_j),
+\qquad
+R_{ib}=\min(L,D_{ib}/2).
+\]
+Use the background excluding \(i,b\). Conditional on \(X_i,X_b\),
+\[
+\mathbb E[M_{i,J}^9\mid X_i,X_b]\le C.
+\tag{31}
+\]
+For \(0<t<L\), a union bound gives
+\[
+\mathbb P(R_{ib}<t\mid X_i,X_b)\le Cnt^2.
+\]
+Thus, for \(p=3/2\),
+\[
+\begin{aligned}
+\mathbb E[R_{ib}^{-p}\mid X_i,X_b]
+&=L^{-p}+p\int_0^L
+t^{-p-1}\mathbb P(R_{ib}<t\mid X_i,X_b)\,dt\\
+&\le L^{-p}+CnL^{2-p}
+\le Cn^{p/2}.
+\end{aligned}
+\tag{32}
+\]
+Hölder, with exponents \(3\) and \(3/2\), now gives
+\[
+\mathbb E[M_{i,J}^3R_{ib}^{-1}\mid X_i,X_b]
+\le Cn^{1/2}.
+\tag{33}
+\]
+No independence between \(M_{i,J}\) and \(R_{ib}\) is asserted or needed.
+
+On \(G\), the nearest-neighbour distance is at least \(\delta/n\). Applying (8) and (27), expanding over ordered pairs, and then dropping the remaining isolation restrictions, we obtain
+\[
+\begin{aligned}
+\mathbb E\left[
+\mathbf1_G\sum_{i\in\mathrm{III}}\|\psi_i\|_2^2
+\right]
+&\le CL^5n^2n^{1/2}
+\int_{\delta/n}^{L/8}\frac{dh}{h}\\
+&\le C_\kappa\log n.
+\end{aligned}
+\tag{34}
+\]
+The integral is taken as zero when its interval is empty. The powers of \(n\) cancel because \(L^5=n^{-5/2}\).
+
+Finally,
+\[
+f=\sum_i y_i\psi_i,\qquad
+\mathbb E_y[R_n\mid X]
+=(2\pi)^{-2}\sum_i\|\psi_i\|_2^2.
+\]
+Equations (29), (30), and (34) therefore prove
+\[
+\mathbb E[R_n\mathbf1_G]\le C_\kappa\log n.
+\tag{35}
+\]
+Markov’s inequality and (28) imply
+\[
+\mathbb P(R_n>4C_\kappa\log n)
+\le\frac18+\frac14<\frac12.
+\]
+This proves the median bound for \(n\ge6\). For each of the finitely many cases \(2\le n<6\), the interpolation matrix is invertible almost surely and \(R_n<\infty\) almost surely, so enlarging \(C_\kappa\) proves the stated theorem for all \(n\ge2\). \(\square\)
+
+D2 UPPER: PROVED  
+REMAINING GAP: none
+
+MOST PROMISING REPAIR: Keep the squared cutoff difference in the exact fractional-energy identity and estimate the core interaction after moving \(A_y\) onto the separated kernel and core cutoff. This controls \(\eta Au\) in the global \(H^{1/2}\) norm. Applying \(A(\eta u)=\eta Au-K_1\) with the same cutoff then proves the exterior \(H^{5/2}\) estimate explicitly. Combined with local zeros estimates and a fill parameter having exponential tails, this yields the localization factor needed for the logarithmic upper bound.
+
+----- WRITEUP ENDS -----
+
