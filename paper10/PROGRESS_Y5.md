@@ -329,3 +329,25 @@ Mon Nov 16 12:19 KST 2026
 - Recompiled both versions with tectonic at 12:18 KST: `paper/paper_preprint.pdf` / `main.pdf` (435056 bytes, 35 pages, Xiang Li); `paper/paper_anon.pdf` / `main_anon.pdf` (440975 bytes, Anonymous Authors). No `??`, no leftover “\(d=2\) is a conjecture” sentence, no “Title Suppressed.” LaTeX zip rebuilt (`paper10_icml2027_latex.zip`). Tarball `/workspace/paper10_push.tgz` rebuilt after this note.
 - Official score remains **130–150%**. `COMPARE_P1_P10.md` now has a **firm recommendation: give the single ICML 2027 slot to Paper 10**, with the residual caveat that the Opus main-text verdict was not collected. Updated PDFs will be drafted to `kkwanan77@gmail.com` because the Appendix B contradiction was a substantive fix to the already-sent 11:34 package; the executor sends nothing.
 
+
+
+Mon Nov 16 12:22 KST 2026
+
+## Update 12:22 KST (collecting compact Opus; no relaunch)
+
+- The author has sent the 12:18 correction email and is pushing to GitHub. No GitHub push from this executor.
+- Compact Opus main-text retry (wrap PID 596297, claude PID 596302, launched 12:18 KST, timeout 3000s, `review/review_main_postupgrade_opus_compact.*`) is still running at 12:21 with empty output. It will be collected, not relaunched. paper9 `run_d.py` (PID 501710) and paper2 Opus were left alone.
+- While waiting: inspect whether a bounded attack on the d=3 tempered-law conjecture or the d=2 exact-risk residual-gate bias looks promising in ~45 min.
+
+
+
+Mon Nov 16 12:41 KST 2026
+
+## Update 12:41 KST (compact Opus collected; leftover conclusion sentence fixed; d=3 scaling note)
+
+- Compact Opus main-text review finished (exit 0, 12:38 KST, `review/review_main_postupgrade_opus_compact.md`). Verdict: MAIN CLAIMS **REVISE**, driven by leftover d=2 wording. Not relaunched.
+- Verified against the sources. Real leftover: the conclusion still said “Whether the \(d=2\) upper bound holds … are not claimed,” contradicting Theorem 5.1 (same class of error as the earlier Appendix B sentence). Fixed under `\ifdTwotheorem`: a sharp constant in the two-sided law, and the law in \(d\ge 3\), remain open. Also fixed, as consistency nits: the contributions bullet heading now says “two-sided logarithmic median law” when the switch is on; the §5 heuristic no longer reads as “not a proof of a matching upper bound” without pointing to Theorem 5.1; Theorem 4.1’s title is \(C^2\), matching the abstract and the actual regularity of the interpolants (the “\(C^1\) matching” mechanism language was left in place); the identification sentence after Theorem 4.2 now says \((1+k^4)^{-1}\), agreeing with the theorem body and the transfer sentence; \(E(\alpha)\in(0,1)\) at finite \(\alpha\); informal script path removed from the \(\alpha=1.5\) Monte Carlo sentence.
+- Not adopted: turning the switch off (v6 was already dual-confirmed); rounding \(\hat a,\hat\lambda\) in the abstract (the body already reports the empirical intervals); inventing exact finite-\(n\) risks to replace the \(\alpha=1.5\) Monte Carlo; changing “\(C^1\) matching” in the mechanism figure; a new multi-line upper-bound sketch (a one-sentence pointer was already present).
+- Recompiled both versions at 12:40 KST: preprint `paper_preprint.pdf` (435208 bytes, 35 pages, Xiang Li); anonymous `paper_anon.pdf` (441176 bytes). No `??`. Zip and `/workspace/paper10_push.tgz` rebuilt.
+- While waiting for Opus: exact-risk cleanup is not a bounded 45-minute attack (frozen residual gate, prior extra refinement already failed the gate, 128-bit \(n=200\) already ~33 min). Wrote a scaling note, not a proof, at `y5x/NOTES_D3_SCALING.md`: if the v6 localisation and dipole estimates carry over to \(H^3(\mathbb T^3)\) with the natural exponents, the Class III integral is \(\int dh\) rather than \(\int dh/h\), and the median would be \(O(1)\). The 10-point unisolvent array, the \(H^3\) cutoff identity, and a confirmed writeup are still missing, so \(d=3\) remains a conjecture. No GitHub push from this executor (the author is pushing). paper9 / paper2 jobs were left alone.
+
