@@ -1,0 +1,236 @@
+# Y5/Y5X progress notes
+
+Updated 2026-11-16, 06:04 KST.
+
+## Current task
+Turn the d=1 median law into a clean, re-refereed theorem: merge Hydrogen / Codex / Opus into `PROOF_D1.md` (with the Young patch), hostile-referee with Opus, Codex, and Hydrogen (none reviewing a text they wrote), numerically check constants, record d=2 as a conjecture, draft `PAPER_SKETCH_Y5.md`. No email, no push. Do not duplicate jobs. No new heavy d=2 runs unless a cheap idea clearly fixes the residual-floor issue.
+
+## Starting state (already on disk)
+- Official experiment verdicts: NU INCONCLUSIVE; D2CLEAN Part A INCONCLUSIVE, control PASS; Part B not opened.
+- Honest value in REPORT_Y5.md: 70–85%.
+- Proof attempts: `review/proof_hydrogen.md`, `proof_codex.md`, `proof_opus.md`.
+- Hostile grokx report on Hydrogen: `review/ref_hydrogen_grokx.md` (PROVED-WITH-MINOR-GAPS).
+- Young patch: `review/patch_lemma5_young.md`.
+- Comparison: `review/proof_comparison.md`.
+
+## Plan for the merged proof
+- Lower bound: Codex’s C² + trace-inverse inequality (||f||₂² ≥ c |Δy|² L³/h²), with Hydrogen’s explicit cubic 1/480 bound as a computed special case.
+- Upper bound: Hydrogen’s slope system + Neumann majorant + truncated 1/h² expectation (B3 already accepted); raise the Markov threshold for (B1)/(B2) as grokx requested.
+- Matérn: Hydrogen’s exponential-spline system and Case A expansions (checked by grokx) + the written Young patch for the ψ1–ψ2 cross term; fill the |ψ4''| bound if it can be written cleanly, else keep a checked numerical/analytic substitute and flag it until referees agree.
+- Spacings: Hydrogen Lemma 6 (already accepted).
+- Do not claim “no gaps” until the new referees say so.
+
+## Status
+- 06:04 KST: no Paper 10 scoring jobs running. Starting the merge and a constants-verification script.
+Mon Nov 16 06:08:56 KST 2026
+
+- 06:10 KST: constant checks almost all PASS; the two FAILs were float64 cancellation (mpmath restores the inequalities). Corrected isolation-event cubic lower constant is c = 1/(2.048e9 C'^2) ≈ 2.58e-13 (an earlier script had a spurious pi). Writing PROOF_D1.md.
+
+## Update 06:13 KST
+- Wrote `PROOF_D1.md` (merged proof, Young patch included, grokx repairs included, constants checked).
+- Launched a fresh hostile pass on that file (a text none of the three referees wrote): Opus max, Codex xhigh, Hydrogen xhigh. Prompt: `review/ref_PROOF_D1_prompt.md`. Outputs: `review/ref2_opus.jsonl`, `review/ref2_codex.md`, `review/ref2_hydrogen.md`.
+- Drafted `PAPER_SKETCH_Y5.md` with C1–C3 as claims, d=2/d=3 as conjectures, honest value 70–85% pending the referee pass (85–100% only if that pass is clean).
+- No new d=2 scoring runs.
+Mon Nov 16 06:22:11 KST 2026
+
+## Update 06:20 KST (referee pass 1 on PROOF_D1.md)
+- Codex xhigh and Hydrogen xhigh both finished (exit 0). Independent and essentially agreed.
+- Shared verdicts: B3 lower and upper PROVED-WITH-MINOR-GAPS; B1 PROVED-WITH-MINOR-GAPS; B2 SKETCH-ONLY (m_0 moment missing in the merged file); Case A lower PROVED-WITH-MINOR-GAPS; Case A upper SKETCH-ONLY; overall not yet acceptable as a self-contained appendix.
+- Agreed gaps to patch (both reports): (i) E_low union bound is 0.465 not 0.42, recover 0.58 by independence of design and |Δy|; (ii) Lemma 5 Matérn basis e^{±κx}, x e^{±κx} collapses at z=0, need a non-degenerate basis; (iii) Lemma 6 must assume the jet identity on the close interval, use length-L subintervals (or h_max) for Matérn constants, and insert A(κh), B(κh) into C'; (iv) define E_up in Lemma 3, including S_n≤2n; (v) write the B2 m_0 moment in full, with |c_j|≤6 T_j; (vi) write one complete Matérn upper-bound route (system, uniform coefficient bounds for all h, interval L^2 upper bound, Markov on E'); (vii) 4+72/(35π)(2π)=284/35 not 144/35 (799n still holds); (viii) quantile claim is not a corollary of the median — prove by re-budgeting or drop it; (ix) lemma numbering slips; (x) B1/B2 lower bound should use Lemma 6 with degree-4 constants directly.
+- Hydrogen additionally: Lemma 8 divisor 2 vs 4 is a normalisation remark (both start from different f'' formulae); we will write the un-normalised C^2 identity.
+- Opus max still running (thinking ~50k tokens at last check). Will incorporate any extra points before the second referee pass.
+- Backed up unpatched file as PROOF_D1_v1.md. Patching now. No d=2 runs.
+Mon Nov 16 06:27:56 KST 2026
+
+## Update 06:35 KST (patch + second referee pass launched)
+- First-pass reports (Opus, Codex, Hydrogen) agreed on the same fixable gaps. Archived the unpatched merge as `PROOF_D1_v1.md`.
+- Patched `PROOF_D1.md` (now ~47kB / 426 lines): non-collapsing basis; length-L subintervals; A,B in C'; pruned event E_low^0 with P>=0.68 at n>=1600 using erf(1/4) (union 0.3146+4/n; at n=1600, P=0.683); explicit N0; full m_0 proof with |c_j|<=6 T_j; complete Matérn upper bound uniform in the gaps (system, q+p and alpha bounds proved for all h, interval L2 for z<=1 and z>=1, Markov on E'); 284/35; quantile re-budgeting; labelling/coupling; typo 6.5104(6).
+- Constant supplement SUPPLEMENT_V2 PASS (mpmath 40 dps).
+- Launched second hostile pass on the revised file: `review/ref3_opus.jsonl`, `review/ref3_codex.md`, `review/ref3_hydrogen.md`. Prompt: `review/ref_PROOF_D1_v2_prompt.md`.
+- Updated `PAPER_SKETCH_Y5.md`. Honest value remains 70-85% until the second pass is clean (then 85-100%). No new d=2 runs.
+Mon Nov 16 06:42:28 KST 2026
+
+## Update 06:45 KST (second-pass patches + confirmation pass)
+- Second hostile pass (Opus, Codex, Hydrogen: `review/ref3_*.md`) independently agreed: B3/Matérn upper bounds PROVED or essentially so; two local gaps on the lower bound: (i) E_low^0 omitted S_n≤2n, so h_adj≥π/(100n) failed; (ii) explicit Case A N0 needed closed forms for A,B, since κh can be as large as 2. Quantile must use the pruned event. No disagreement on these points.
+- Patched both: S_n∈[n/2,2n] in E_low^0 (budget unchanged); A(t), B(t) with derivative/series proofs that A∈(0,1/2], B∈[-1/12,0) for all t>0 (mpmath check on (0,20] PASSes). Also: ∫ψ=1; Lemma 7 stated on E_low^0; quantile re-budgeting; denominator typo; compactness C0; pairing factor in Lemma 12 Step 3; N0=9000 for (B1)/(B2); Young paragraph labelled unused; median convention.
+- Launched a focused confirmation pass: `review/ref4_*`.
+- Honest value in PAPER_SKETCH_Y5.md moved to 75-90% pending confirmation (85-100% only if that pass is clean). No d=2 runs.
+Mon Nov 16 06:54:36 KST 2026
+
+## Update 06:54 KST (resume after interruption)
+- First `ps`: no new Paper 10 scoring jobs. Our confirmation-pass Opus (PID 395287, started 06:42, still thinking, ~92k tokens) is the only Paper 10 referee still running; Codex/Hydrogen ref4 already finished (exit 0). Did not touch paper9's Opus, or the run_b.py jobs.
+- After ref4 Codex/Hydrogen, and before this interruption, the following typographical/quantile nits were already patched into `PROOF_D1.md` (now 51378 bytes): Lemma 4 intermediate identity is (2q/α)(s_a+s_b)−(1/α)(q_b−q_a), then A=2q/(αh), B=−1/(αh²) (A,B themselves were already correct); Lemma 7 uses ≥ rather than = when substituting h≤16π/n²; Lemma 1 states the (B1) Euler–Lagrange f_α^{(4)}=−α∫f_α; M₂ uses ∑h_i²≤4π²; quantile uses M₀(η)²=O(1+1/η) and budgets failure <δ; unique-median / strict slack; N₀=9000 absorbs 1+o(1) and O((log n)⁴) into C.
+- Waiting for Opus ref4. No new referee launch, no d=2 runs.
+Mon Nov 16 06:56:40 KST 2026
+
+## Update 06:56 KST (confirmation pass closed)
+- Opus ref4 finished (exit 0, `review/ref4_opus.md`). Agreed with Codex/Hydrogen that repairs (i)–(ii) are correct and the cubic/Matérn median law is proved; remaining items typographical or quantile bookkeeping.
+- Applied the leftover nits that were not already in the 06:47 patch: Theorem 1 now states c(δ), C(δ), N₀(δ,κ); Lemma 3 gap bounds claimed on E_low^0; Lemma 5 remark no longer names an event; ξ coefficient displayed as [(2k)(2k+1)−12]/(2k+1)! for k≥2; “six orders” corrected to about twelve, with the Matérn-vs-(B3) caveat; Young called an inequality; E_up no longer called “high-probability”; (B2) has a single global multiplier; one-line existence of ψ from sine-Poincaré coercivity.
+- Confirmation verdicts (after typographical repairs now in the file): B3 lower/upper PROVED; Case A lower/upper PROVED; (B1)/(B2) upper PROVED, lower repaired; quantile routine and now written with c(δ), C(δ). No fourth referee pass (diminishing returns on typography).
+- Updated `PAPER_SKETCH_Y5.md`, `REPORT_Y5.md`, and the value line in `y5x/REPORT_Y5X.md`. Honest value: **85–100%**. Not above 100%: d=2/d=3 remain conjectures, constants are not sharp. No email, no push, no d=2 runs. Did not touch other projects’ jobs.
+
+Mon Nov 16 07:03 KST 2026
+
+## Update 07:03 KST (progress PDF emailed; start of >100% timebox)
+- Inbox check before send: searched `from:kkwanan77@gmail.com newer_than:7d`, `in:inbox newer_than:3d`, and `论文十 OR 论文10 OR 异常跟踪 OR eigenframework OR "2/3" OR Y5X`. No Paper 10 thread existed. No reply from 李响 about Paper 10 (or any new instruction that should change this report). Did not message him about the absence.
+- Built short 2-page progress PDF `/workspace/paper10/PAPER10_PROGRESS.pdf` (also `progress/PAPER10_PROGRESS.md`, `.tex`). Plain Chinese summary first; theorems A/B and Theorem 1; recorded numbers only; prior art; honest 85–100%. pandoc+tectonic, all 349 source CJK glyphs present, fonts embedded, sha256 `6371099ef9be9d653f4c92d38ee59dab2cf7d4cabd2f035be114c1eb613c0f18`, 151683 bytes.
+- Sent under the Allow rule to kkwanan77@gmail.com. Gmail id `1a1e13af9ad69d67` (2026-11-16 07:01:40 KST). Verified by `read_email`: attachment `PAPER10_PROGRESS.pdf`, application/pdf, 151683 bytes, body intact. No GitHub push.
+- Starting the authorized ~3-day timebox toward >100%: (i) sharp d=1 constant / distributional limit of R_n/n via spacings / Poisson process; (ii) attempt a proof of the d=2 log n median law. Will use Opus max, Codex xhigh, Hydrogen xhigh, then adversarial refereeing and exact numerics. Will not rerun D2CLEAN. Will not touch paper9's Opus (PIDs 386716/386709/386713) or the run_b.py A/B jobs (still running since 06:34).
+
+Mon Nov 16 07:06 KST 2026
+
+## Update 07:06 KST (timebox launches)
+- Wrote `review/prompt_sharp.md` (targets: distributional limit / sharp constant of R_n/n in d=1 via spacings or a PPP; prove d=2 Median(R_n)≍log n from the close-pair point process, not the single closest pair).
+- Launched, without touching paper9 or run_b.py: Opus max (PIDs 409149/409153/409157), Codex xhigh (409150/409154/409158), Hydrogen xhigh (409151/409155/409156). Outputs: `review/sharp_{opus,codex,hydrogen}.*`.
+- Started a nice-19, one-thread periodic-cubic Monte Carlo of R_n/n up to n=6400 (`y5x/sharp_cubic_mc.py`), as a cheap proxy (cubic/Matérn medians already →1). No D2CLEAN rerun.
+
+Mon Nov 16 07:16 KST 2026
+
+## Update 07:16 KST (cubic Monte Carlo of R_n/n)
+- Cheap periodic-cubic MC, nice-19, one thread. First pass n=50..6400, 80–200 seeds (`y5x/sharp_cubic_mc.jsonl`); high-seed pass n=400,800,1600 with 2000/2000/1500 seeds (`sharp_cubic_mc_hi.jsonl`).
+- High-seed median(R_n/n): 0.4326 (0.378,0.469) at n=400; 0.3851 (0.349,0.429) at n=800; 0.3636 (0.315,0.415) at n=1600. Mild downward drift, overlapping neighbour CIs. q25 stays near 0.14.
+- Hill tail index of R_n/n clusters near α≈1/2, matching R_n/n ≍ 1/U^2 for the smallest exponential spacing. Mean is infinite; the 16–24 seed frozen medians 0.35–0.69 were noisy, not a failure of a limit.
+- All-spacing predictor Σ L_avg^3 Δy^2/h^2 has Spearman 0.92–0.95 with R; closest-pair only is 0.69–0.81. Median R / that sum is about 0.009–0.012.
+- Writeup: `y5x/NOTES_SHARP.md`. Opus/Codex/Hydrogen still running on `review/prompt_sharp.md` (launched 07:05). No D2CLEAN, no other-job interference.
+
+Mon Nov 16 07:23 KST 2026
+
+## Update 07:23 KST (Codex writeup + evaluation of its constant)
+- Codex xhigh finished (exit 0), writeup `review/sharp_codex.md`. Claims R_n/n ⇒ Λ = 2a²/Z², a=E√A for a half-line cubic response functional A, all quantiles explicit, d=2 still INCONCLUSIVE.
+- Evaluated a by the certified recurrence (K=40, m=200000): â=0.299914, predicted median 0.39543 (0.3924–0.3985). This agrees closely with the high-seed cubic MC (n=800 median 0.385; n=1600 0.364 with CI covering 0.395; P(>1) 0.3285 vs 0.318–0.344). Recorded in `y5x/NOTES_SHARP.md`. This confirms the formula numerically; the proof is not yet refereed.
+- Hydrogen and Opus still running (launched 07:05). No refereeing started until those arrive, so a reviewer is not scoring a text they wrote.
+
+Mon Nov 16 07:37 KST 2026
+
+## Update 07:37 KST (cross-referees launched; Opus still writing)
+- Hydrogen xhigh finished its own construction (`review/sharp_hydrogen.md`, exit 0). Independently of Codex, it claims the same d=1 law Λ=2μ_sp²/G² with a half-line cubic energy and the same quantile formula, plus a claimed proof of Median(R_n)≍log n in d=2 (Codex had called d=2 inconclusive).
+- Launched cross-referees, neither of whom is scoring a text they wrote: Hydrogen on Codex's writeup (`review/ref_sharp_codex_by_hydrogen.*`); a fresh Codex xhigh on Hydrogen's writeup (`review/ref_sharp_hydrogen_by_codex.*`).
+- Original Opus max construction still running (PID 409157, launched 07:05, no output yet). Will have it referee, or incorporate its writeup, when it finishes. No D2CLEAN, other jobs left alone.
+
+Mon Nov 16 07:44 KST 2026
+
+## Update 07:44 KST (cross-referee results and four repairs)
+- Hydrogen-on-Codex (`review/ref_sharp_codex_by_hydrogen.md`): D1 LIMIT PROVED-WITH-MINOR-GAPS; Lévy identification PROVED; Matérn transfer PROVED; analytic bounds PROVED; d=2 self-assessment FAIR. Four minimal repairs listed.
+- Codex-on-Hydrogen (`review/ref_sharp_hydrogen_by_codex.md`): D1 same (Lévy and Matérn PROVED, limit minor gaps). D2 lower PROVED-WITH-MINOR-GAPS; D2 upper INCORRECT (divergent cutoff in Lemma 2.5). d=2 risk law remains a conjecture.
+- Applied the four Codex repairs in `PROOF_LIMIT_D1.md` (spacing representation; invariant set for (23); window separation |i_r-i_s|>2D+1; mark tightness for (30)). Official value left at **85–100%** until a confirmation pass on the repaired file is clean. Opus construction (PID 409157, launched 07:05) still running.
+- RECORD: do not score >100% yet; do not claim d=2 proved.
+Mon Nov 16 07:44:43 KST 2026
+
+## Update 07:44 KST (timebox continuation starts)
+- First `ps`: Opus construction PID 409157 still alive (elapsed ~38 min, sharp_opus.md still 0 bytes, buffered). Timeout 5400s from 07:06, do not relaunch. Four paper9 `run_b.py B` jobs still at ~98% CPU since 06:35; left alone. paper9 Opus has finished on its own.
+- Starting in parallel: (i) high-seed cubic MC at n=3200 (2000 seeds) and n=6400 (1500 seeds), nice-19, one thread, `y5x/sharp_cubic_mc_lg.py`; (ii) confirmation referee prompt on the repaired `PROOF_LIMIT_D1.md` (fresh Opus max + Hydrogen, neither of whom wrote that file; Codex wrote the original and is not used as a confirmer); (iii) attempt to repair Hydrogen Lemma 2.5 (divergent cutoff) or keep d=2 as a conjecture.
+
+Mon Nov 16 07:46 KST 2026
+
+## Update 07:46 KST (large-n MC done; confirmation and d=2 repair launched)
+- High-seed cubic MC finished (3.8s wall, recomputation check absdiff=0). n=3200, 2000 seeds: median 0.4170 (0.376,0.462). n=6400, 1500 seeds: median 0.4033 (0.353,0.459). Both CIs contain the predicted 0.39543. n=6400 q25=0.1361 vs predicted 0.1359. Details in `y5x/NOTES_SHARP.md` and `sharp_cubic_mc_lg.jsonl`.
+- Launched confirmation referees on the repaired `PROOF_LIMIT_D1.md` (prompt `review/prompt_confirm_LIMIT_D1.md`): fresh Opus max (`review/confirm_limit_opus.*`, PID 432975) and Hydrogen xhigh (`review/confirm_limit_hydrogen.*`). Codex wrote the original text and is not used as a confirmer.
+- Launched Codex xhigh to repair the d=2 upper bound / Lemma 2.5 divergence (`review/prompt_d2_upper_fix.md`, `review/d2_upper_codex.*`).
+- Construction Opus PID 409157 still running (~40 min, no output yet). Not relaunched. run_b.py B jobs left alone.
+
+Mon Nov 16 08:05 KST 2026
+
+## Update 08:05 KST (Hydrogen confirmation of D1; Codex d=2 repair arrived)
+- Hydrogen confirmation of repaired `PROOF_LIMIT_D1.md` (`review/confirm_limit_hydrogen.md`, exit 0): Lévy identification PROVED, Matérn transfer PROVED, analytic bounds PROVED, limit still PROVED-WITH-MINOR-GAPS. Four earlier repairs: (3) accepted; (1) incomplete (must anchor cyclic order at a sample point, not at 0, to avoid length bias); (2) and (4) need one-line justifications. Five typographical/local fixes listed. Waiting for the confirmation Opus before applying the union of remaining nits.
+- Codex xhigh d=2 upper-bound repair (`review/d2_upper_codex.md`, exit 0) claims a complete proof, using the squared cutoff identity so that ∫ W(η(x)−η(y))² dy is O(1/R) rather than log-divergent. Not accepted yet. Launched a Hydrogen xhigh hostile referee (`review/ref_d2_upper_hydrogen.*`).
+- Construction Opus 409157 still running (~57 min). Confirmation Opus still running (~18 min). Neither relaunched.
+
+Mon Nov 16 08:34 KST 2026
+
+## Update 08:34 KST (resume after interruption; catch-up of 08:05–08:20 work)
+- First `ps`: construction Opus PID 409157 still alive (elapsed 01:26:56, `review/sharp_opus.md` still 0 bytes, buffered). Timeout 5400s from 07:07, deadline about 08:37 KST. Do not relaunch. Confirmation Opus is already finished. Additional large-n MC is already finished. paper9 `run_b.py` B jobs are no longer running. A paper9 Codex job (PROOF_WINDOWS, PIDs 454390/454393, cwd `/workspace/paper9/c9/damp/proof`, started 08:24) is left alone.
+- Work completed after the 08:05 log entry and not previously recorded:
+  1. Hydrogen d=2 referee finished (`review/ref_d2_upper_hydrogen.md`, exit 0): localization, competitors, and the repaired upper bound all **PROVED-WITH-MINOR-GAPS**; no hidden divergences; four typographical/self-containment nits. Those nits were written into `PROOF_D2_UPPER.md` (17822 bytes, 08:11 KST). This is not a two-sided confirmation-passed theorem: the earlier Hydrogen lower bound still has bookkeeping nits, and this upper bound has not had a second confirmation pass.
+  2. The five typographical/local justifications requested by the Hydrogen confirmation of `PROOF_LIMIT_D1.md` were applied (definition of \(R_n\); cyclic spacings between sample points, not from the origin; \(w^{(K)}\to w\) and positivity in Lemma 4; disjoint vertex pairs and \(n>2D+1\) in Lemma 6; compact-mark / integrable-majorant split in Lemma 7).
+  3. Confirmation Opus finished at 08:16 KST, exit 0 (`review/confirm_limit_opus.md`, 7507 bytes). It reviewed the file as it stood just before those five lines. Verdict: Lévy identification, Matérn transfer, and analytic bounds on \(\lambda\) **PROVED**; D1 LIMIT **PROVED-WITH-MINOR-GAPS** (each remaining gap a one-sentence fix). Repairs (2) and (3) accepted; (1) and (4) needed one-sentence justifications, most of which were already in the Hydrogen typographical patch. Additional nits: a Dirichlet/Jacobian argument from \(X_1\) plus cyclic-relabelling invariance of \(R_n\); Lemma 4 stated in the bi-infinite exponential environment; adjacent response supports counted as overlapping in Lemma 7, because \(Q\) couples neighbouring slopes; a union-bound form of the mark-tail probability; replacement of the leftover external label “B1”. The union of those remaining one-sentence items is now in `PROOF_LIMIT_D1.md` (37050 bytes, 08:18 KST).
+  4. Additional large-n cubic MC (`y5x/sharp_cubic_mc_lg2.py`, new streams 62/63, nice-19, one thread, 14.2s wall). Six stored samples independently recomputed: absolute difference 0. Combined with the earlier streams 60/61: n=3200, 8000 seeds, median 0.4041, bootstrap 95% (0.3848, 0.4247); n=6400, 8000 seeds, median 0.3877, bootstrap 95% (0.3699, 0.4106). Both CIs contain the predicted 0.39543. At n=6400, q25=0.1346 versus predicted 0.1359 and P(>1)=0.327 versus 0.3285. Details in `y5x/NOTES_SHARP.md`.
+- Official package value is still written as **85–100%** in `REPORT_Y5.md` and `PAPER_SKETCH_Y5.md`. An honest rescore will be written after construction Opus 409157 is collected (finish or timeout). A firm claim above 100% will not be made: no confirmer has re-read the post-union D1 file, and the two-sided d=2 risk law is not a confirmed theorem.
+
+Mon Nov 16 08:39 KST 2026
+
+## Update 08:39 KST (construction Opus collected: timeout, empty output)
+- Construction Opus PID 409157 reached the 5400s timeout (started 07:07, expired about 08:37 KST). The wrapper recorded `opus_sharp_exit=124` in `review/sharp_opus.err`. `review/sharp_opus.md` is still 0 bytes: the process buffers all output until completion, so the timeout left no partial writeup. Did not relaunch, and will not relaunch.
+- A new Opus (PID 461811) and a Hydrogen job appeared at 08:36; both belong to paper9 (`/workspace/paper9/c9/damp/proof/prompt_ref.md` → `ref_opus.md` / `ref_hyd.md`). Left alone, as is the rest of paper9. The earlier paper9 Codex PROOF_WINDOWS job is no longer running.
+- No Paper 10 referee or MC job is running. Next step: honest rescore in `REPORT_Y5.md` and `PAPER_SKETCH_Y5.md`, then a closing progress note.
+
+Mon Nov 16 08:41 KST 2026
+
+## Update 08:41 KST (honest rescore; timebox collect-and-close for this stretch)
+- Official package value raised from **85–100%** to **90–110%** in `REPORT_Y5.md`, `PAPER_SKETCH_Y5.md`, and the two value lines of `y5x/REPORT_Y5X.md`. The floor is raised by the d=1 distributional limit in `PROOF_LIMIT_D1.md`. This is **not a firm claim of >100%**: no confirmer has re-read the post-union file, construction Opus timed out with empty output, and the two-sided d=2 risk law is not a confirmed theorem. This is not the original 90–110% path (that path asked for a cleaned d=2 confirmation).
+- No new Paper 10 referee or MC job was launched in this stretch. paper9's new Opus/Hydrogen referees (started 08:36, `c9/damp/proof/prompt_ref.md`) were left alone.
+- Remaining open items for a later stretch, not started now: a post-union confirmation re-read of `PROOF_LIMIT_D1.md`; a second confirmation of `PROOF_D2_UPPER.md`; patching the Hydrogen lower-bound bookkeeping into a two-sided `PROOF_D2.md`, or else leaving d=2 recorded as a conjecture (current official stance). No GitHub push, no email.
+
+Mon Nov 16 08:43 KST 2026
+
+## Update 08:43 KST (start post-union D1 re-read and d=2 two-sided merge)
+- First `ps`: no Paper 10 referee/MC jobs running. paper9 Opus (PID 461811) and Hydrogen (461806), started 08:36 on `c9/damp/proof/prompt_ref.md`, left alone.
+- Launched a fresh-model post-union re-read of the current `PROOF_LIMIT_D1.md` (body from Theorem 1, status preamble omitted): grokx grok-4.7 high, timeout 3000s (<90 min), `review/prompt_confirm_LIMIT_D1_postunion.md` → `review/confirm_limit_postunion_grokx.*`, wrapper PIDs 466024/466026/466027. This model did not write the file and did not participate in the earlier confirmation pass (Opus + Hydrogen). Codex wrote the original and is not used as the confirmer of D1.
+- In parallel: extract the Hydrogen d=2 lower bound from `review/sharp_hydrogen.md`, apply the Codex referee’s three bookkeeping corrections (area fraction \(p_\alpha=9s_n^2/(64\pi)\); omitted singleton band \(\ell/5<r_i^{(1)}<\ell\), cost \(O(n^{5/2})\); define \(M_i^{(\emptyset)}\)), and merge with the already typographically repaired `PROOF_D2_UPPER.md` into a two-sided `PROOF_D2.md`. Confirmations (Opus max + Codex xhigh, split by section, each call <90 min) will be launched after that file is written. Official value remains **90–110%** until those close. No GitHub push, no email.
+
+Mon Nov 16 08:48 KST 2026
+
+## Update 08:48 KST (PROOF_D2.md written; Part I confirmations launched)
+- Wrote `/workspace/paper10/PROOF_D2.md` (34393 bytes): a two-sided statement \(c_\kappa\log n\le\mathrm{Median}(R_n)\le C_\kappa\log n\) for periodised Matérn \(\nu=3/2\) on \(\mathbb T^2\). Part I is the Hydrogen lower bound with the three Codex-requested bookkeeping corrections in place (\(p_\alpha=9s_n^2/(64\pi)\); omitted singleton band \(\ell/5<r_i^{(1)}<\ell\) costs \(O(n^{5/2})\) via \(R_i^{-3}\le 125\ell^{-3}\); unused \(M_i^{(\emptyset)}\) notation dropped). Part II is the typographically repaired Codex upper bound from `PROOF_D2_UPPER.md` (squared cutoff identity; no divergent absolute-value estimate). This is not yet a confirmation-passed theorem.
+- Launched sectioned confirmations of Part I only, each with a 3000s cap (<90 min): Codex xhigh (`review/confirm_d2_partI_codex.*`, wrap PID 469136) and a fresh Opus max (`review/confirm_d2_partI_opus.*`, wrap PID 469137). Prompts: `review/prompt_confirm_D2_partI.md` and `review/prompt_confirm_D2_partII.md`. Part II confirmations are ready but not launched yet, so as not to stack a third long Opus call on top of paper9's Opus (PID 461811) and the running grokx D1 re-read (PID 466027).
+- Post-union D1 grokx re-read still running (~5 min, output still buffered). Official package value remains **90–110%**, not a firm claim of >100%. No LaTeX paper started (awaits confirmation closures). No GitHub push, no email. paper9 jobs left alone.
+
+Mon Nov 16 09:03 KST 2026
+
+## Update 09:03 KST (post-union D1 PROVED; Part I nits applied; Part II launched)
+- Post-union D1 re-read finished (grokx grok-4.7 high, `review/confirm_limit_postunion_grokx.md`, exit 0, 08:58 KST). Verdict: D1 LIMIT **PROVED**; Lévy identification **PROVED**; Matérn transfer **PROVED**; analytic bounds **PROVED**. It would accept Theorem 1 as a complete ICML/COLT appendix. Three typographical complaints concerned only the unused geometric Theorem 2 (\(\ell_n\) expansion, the power of \(\log n\) in the bad-pair bound, and \(\mathbb E W_n^{\mathrm{bad}}\to0\)). These were checked against the definition \(\rho_n=1/(\sqrt n\log n)\): \(\log(n\rho_n)=\tfrac12\log n-\log\log n\) and \(n\rho_n^2=1/(\log n)^2\), so the displayed formulae are consistent and were not changed. (The alternatives would apply to a different radius \(1/\sqrt{n\log n}\).)
+- Official package value raised from **90–110%** to **100–120%** in `REPORT_Y5.md`, `PAPER_SKETCH_Y5.md`, and `y5x/REPORT_Y5X.md`. The floor is 100% because the sharp d=1 limit is now a post-union confirmed theorem. This is not a firm claim well above 100%: d=2 is not yet confirmation-passed.
+- D2 Part I confirmations finished, both exit 0. Codex (`review/confirm_d2_partI_codex.md`): LOWER **PROVED-WITH-MINOR-GAPS**; L1 and L3 **PROVED**; L2 and moments **PROVED-WITH-MINOR-GAPS**. Opus (`review/confirm_d2_partI_opus.md`): LOWER **PROVED-WITH-MINOR-GAPS**; L1 and L2 **PROVED**; L3 and moments **PROVED-WITH-MINOR-GAPS**. No fatal error. The union of requested one- or two-line repairs is now in `PROOF_D2.md` (35865 bytes): inverse-radius expectation via the two-disk perimeter bound (no informal survival-times-density product); second-moment area factor \(s_n^2/(4\cdot 4\pi^2)\); absorption by concavity \((a+b)^{4/5}\) with \(\varepsilon\) from \(nR^2\ge 9\pi^2/4\); probability budget with \(C_{\mathrm{hi}}=10\,C_{\mathrm{comp}}\) (P>1/2 suffices); minimum-norm comparison for \(\|f_n\|\le\|g\|\); a compactness line for the Stein extension in L3; other competitor pieces vanish at \(X_j\); uniform constants behind \(c_1\).
+- Launched sectioned Part II confirmations, 3000s cap each: Codex xhigh (`review/confirm_d2_partII_codex.*`, wrap 477299) and fresh Opus max (`review/confirm_d2_partII_opus.*`, wrap 477300). A scout_daily Codex job (PIDs 475813/475818, started 09:00, cwd `/workspace/scout_daily`) was left alone. No LaTeX paper started: that waits on a confirmation-passed two-sided d=2 theorem, or an explicit decision to leave d=2 as conjecture. No GitHub push, no email.
+
+Mon Nov 16 09:15 KST 2026
+
+## Update 09:15 KST (Part II Codex collected; full LaTeX draft started; d=2 written as conjecture)
+
+- Inbox checked first (Gmail `kkwanan77@gmail.com` is the author's own account). The only Paper 10 mail is the 16 Nov 07:01 KST progress report (subject: 论文十 进展报告…, still UNREAD in the inbox). No reply and no later Paper 10 correspondence. Did not send a new email in this stretch: the requested send is the draft PDF + LaTeX zip after a hostile full-paper review, and that review is not finished.
+- Part II confirmations (do not relaunch): Codex xhigh (wrap 477299) finished, `review/confirm_d2_partII_codex.md`. Verdict: D2 UPPER **PROVED-WITH-MINOR-GAPS**; localization / identity (15) **PROVED**; sampling inequality (3) **PROVED-WITH-MINOR-GAPS**; competitors **PROVED**; Overall Part II **not yet as written**. The four requested nits are now in `PROOF_D2.md` and in the paper appendix: a perturbed six-point unisolvent array \((0,0),(1,0),(2,0),(0,1),(1,1),(0,2)\) with containment order \(s,a_{\mathrm{cov}}\) then \(c_0\) then \(h_0\); the chart-seminorm identification restricted to subsets whose pairwise displacements realise torus distance; neighbourhood containment attributed to (9), not to enlarging \(b\); class-III support excludes points other than \(X_i\) and possibly \(X_b\). Opus max Part II (wrap 477300 / PID 477305) was still running at 09:15 KST (~12–13 min, output still 0 bytes, typical buffering) and was not relaunched. Until that confirmation closes, the two-sided d=2 law is **not** recorded as a theorem.
+- Started the ICML 2027 paper in `/workspace/paper10/paper/`: `icml2027.sty`/`icml2027.bst` copied from the official kit, `main.tex`, `references.bib`, `figures/mc_levy.pdf`, and appendices transcribed from `PROOF_D1.md`, `PROOF_LIMIT_D1.md`, and the patched `PROOF_D2.md`. Compiled with tectonic, 31 pages: main body fits in 5 pages (well under the 8-page limit), references on p.6 (do not count), appendix p.7–31. d=2 is written as a lower-bound theorem plus a matching-upper-bound conjecture (`\ifdTwotheorem` is off). Approved AI Use Statement (derivation / verification / writing + author responsibility) is included and does not count toward the page limit. Author on the preprint draft: Xiang Li, correspondence `kkwanan77@gmail.com`; no invented affiliation.
+- Every number in the draft is taken from saved files (`y5x/NOTES_SHARP.md`, `y5x/simulate_lambda_a.out`, `REPORT_Y5.md`, `PROOF_D1.md`, `y5x/VERDICT_*.md`). Every citation was opened this stretch: Mallinar et al. NeurIPS 2022 (local PDF/text, footnote 19 and the “easily shown” sentence); Beaglehole et al. arXiv:2205.13525 (local extract + arXiv abs, Lemma 14(c)); Karvonen–Santin–Wenzel arXiv:2603.01555 (accepted ENUMATH 2025); Haas et al. NeurIPS 2023; Barzilai–Shamir arXiv:2312.15995v2; Cheng et al. arXiv:2402.01297v3; Rakhlin–Zhai COLT 2019, PMLR 99:2595–2623; Buchholz COLT 2022, PMLR 178:3410–3440; Tomasini–Sclocchi–Wyart ICML 2022, PMLR 162:21548–21583; Joshi–Vardi–Srebro ICLR 2024; Belkin–Hsu–Mitra NeurIPS 2018.
+- Hostile full-paper review started, split so that no call exceeds a short main-text input: Codex xhigh and Hydrogen xhigh on the 5-page main body only (`review/prompt_review_paper_main.md` → `review/review_paper_main_{codex,hydrogen}.*`). A third Opus max pass on the main text is deferred until Part II Opus (PID 477305) finishes. Appendix reviews are not launched yet. No fixes from the full-paper review have been applied, because those reviews have not returned. No GitHub push. Official package value remains **100–120%**; still not a firm claim well above 100%, because the two-sided d=2 law is not confirmation-passed.
+
+Mon Nov 16 09:17 KST 2026
+
+## Update 09:17 KST (Opus Part II collected; remaining nits applied; still not a theorem)
+
+- Opus max Part II finished (wrap 477300, exit 0, `review/confirm_d2_partII_opus.md`, 7499 bytes). Same scale as Codex: D2 UPPER **PROVED-WITH-MINOR-GAPS**; identity (15) **PROVED**; sampling (3) **PROVED-WITH-MINOR-GAPS**; competitors **PROVED**; Overall Part II **not as written**, yes after five minimal changes. The remaining mathematical nits are now in `PROOF_D2.md` and the paper appendix: work on \(Q\) itself with \(c_0:=2a_{\mathrm{cov}}\) after fixing \(a_{\mathrm{cov}}\); unit-square rescaling and a uniform Lebesgue constant for the perturbed unisolvent array; \(W_\kappa(z)\ge c d(z,0)^{-3}\) for (4); (25) written as the two cases \(r_{K+3}\ge h_0\) and \(r_{K+3}<h_0\). Notation collisions are only partially cleaned. Because both confirmers said the upper bound is not yet a complete proof as written, and the patched text has not had a re-confirmation, the paper still writes the matching upper bound as a conjecture and the lower bound as a theorem. Official value remains **100–120%**.
+- Hostile main-text reviews are running: Hydrogen xhigh (`review/review_paper_main_hydrogen.*`) and Codex xhigh relaunched with `--skip-git-repo-check` (`review/review_paper_main_codex.*`). Opus max on the main text and appendix reviews are not launched in this stretch. Email of the PDF + zip is not sent, pending those reviews and fixes.
+
+
+Mon Nov 16 09:28 KST 2026
+
+## Update 09:28 KST (expanded 8-page draft, both versions, Gmail draft created; d=2 not upgraded)
+
+- Collected the already-running 5-page main-text reviews without relaunching. Hydrogen (`review/review_paper_main_hydrogen.md`, exit 0) and Codex (`review/review_paper_main_codex.md`, exit 0) both flagged real errors, which were checked against saved files and then fixed in the expanded text: the aliasing table had mislabeled columns (values 0.267910 and 0.968850 belong to α=1.25 and 16, not 1.2 and 8; recomputed with mpmath dps=40); the sentence “finite-κ numerics sit slightly above 2/3” was false (0.662 is a median, 0.713 is one seed; the exact periodised Laplace mean is strictly below 2/3); Theorem 4.2 omitted ν=3/2 and left a undefined; “two-model confirmation” language was removed from the main text; Ḣ¹ is now a seminorm; seed totals and the analytic envelopes were tightened.
+- Main text expanded from 5 pages toward the 8-page limit, modeled on recent accepted ICML theory papers: contributions, close-pair mechanism figure (`figures/mechanism.pdf`), related work moved into the introduction, two-column Lévy-vs-MC figure, d=1/2/3 phase diagram from frozen REPORT_Y5X / D2CLEAN numbers (`figures/phase.pdf`), and a d=3 table. Compiled main body is about 7 pages; references / AI Use / Impact occupy the rest of pp. 7–8; appendix starts at p. 9; 33 pages total. No “Title Suppressed.”
+- New exact finite-range Laplace identity is Proposition 3.2, with r(t)=(sinh(2t)−2t)/(2t sinh²(t)) and r(t)<2/3.
+- Part II notation collisions were cleaned in `PROOF_D2.md` (ρ_k, t_i / t_{ib}, 𝒜_j, Ψ_t, Δ_{ib}; risk remains R_n) and the appendix was regenerated. d=2 is **not** upgraded: `\ifdTwotheorem` stays off. A fresh grokx (grok-4.7 high) re-confirmation of the patched Part II is running (`review/confirm_d2_partII_grokx.*`); upgrade only if it returns a clean PROVED / YES, not PROVED-WITH-MINOR-GAPS.
+- Also launched, do not relaunch: Opus max on the expanded main (`review/review_paper_main_opus.*`); Hydrogen xhigh on appendices A+B (`review/review_app_AB_hydrogen.*`); Codex xhigh on appendix C (`review/review_app_C_codex.*`). All four started 09:27 KST, timeout 2700s. Those reviews had not returned when this note was written.
+- Two PDFs: named preprint `paper/paper_preprint.pdf` (and `paper/main.pdf`), author Xiang Li; anonymized submission `paper/paper_anon.pdf` (and `paper/main_anon.tex`), Anonymous Authors, ICML line numbers. Source zip: `/workspace/paper10/paper10_icml2027_latex.zip`.
+- Inbox checked immediately before the draft: the only Paper 10 mail is the 16 Nov 07:01 KST self-sent progress report (subject 论文十 进展报告…, still UNREAD); no reply. A Gmail **draft** to kkwanan77@gmail.com was created and **not sent**: draftId `r5761631655442133841`, threadId `1a1e1c1730e4dbb2`, 09:28 KST, three attachments (preprint PDF 421254 bytes, anon PDF 426224 bytes, LaTeX zip 149293 bytes).
+- Official package value remains **100–120%**. Floor 100% because the d=1 Lévy limit is a post-union confirmed theorem. Not a firm claim well above 100%, because the two-sided d=2 log-n law is still a conjecture plus a lower-bound theorem.
+
+Mon Nov 16 10:03 KST 2026
+
+## Update 10:03 KST (reviews collected; d=2 not upgraded; both PDFs recompiled; COMPARE written)
+
+- The 09:28 Gmail draft had already been sent by the author (msg `1a1e1c1e4e0979e1`). No new email: d=2 was not upgraded.
+- Collected running jobs without relaunching. Hydrogen A+B (`review/review_app_AB_hydrogen.md`, exit 0, 09:33 KST): Appendix A **INCORRECT** as written (false bound \(\sup_t S_\alpha=\infty\); false pointwise limit at \(t=1/2\)); Appendix B **PROVED-WITH-MINOR-GAPS**. Codex C (`review/review_app_C_codex.md`, exit 0): Lévy limit, Matérn transfer, and analytic envelopes all **PROVED**; minimal fixes none. grokx Part II re-confirm (wrap 493325, exit 0, 09:41 KST, `review/confirm_d2_partII_grokx.md`): D2 UPPER **PROVED-WITH-MINOR-GAPS**; Overall Part II **NO**; notation **RESIDUAL COLLISIONS**. Opus max on the expanded main (wrap 493323, exit 0, 09:59 KST, `review/review_paper_main_opus.md`): MAIN CLAIMS **ACCEPT-WITH-NITS**.
+- Verified claimed errors against files and applied the ones that checked out. Appendix A is now \(S_{2\alpha}\le S_\alpha^2\) and DCT with majorant 1 (limit 1 a.e., \(1/2\) at \(t=1/2\)). Appendix B: Lemma 11 parenthetical \(M_2\) uses \(+243\pi^2\); typo \(6.51041\overline{6}\); spacing.jsonl / verify script citations restored; Gram-matrix wording and \((m_{i-1}^3+m_i^3)\) in Lemma 12; (B2) remainder absorption in §6. After grokx: leftover commutators \(K_1,K_2\) replaced by \(\Psi_1,\Psi_2\); unisolvent \(\rho\) shrunk below half the six-node separation before \(a_{\mathrm{cov}}\). After Opus, and only where verified: \(\P\) was the pilcrow and is now \(\mathbb P\); seed totals “8000 in total at each \(n\)” (from `NOTES_SHARP`, combined streams); “certified” → “truncation-certified”; Monte Carlo numbers moved out of Theorem 4.2; envelope sides attributed correctly (first-interval lower bound, \(1/2\)-contraction + Jensen upper bound); isolation probability \(\ge 0.68\); d=2 “only a logarithmic mass” / “Equivalently” / bullet title rewritten as heuristic or lower bound; \(\alpha=1.5\) grid figures identified as a 4-seed Monte Carlo in `b2/y5/eq15.py` (seeds 7000–7003), not exact expectations; \(\nu=5/2\) medians 503, 1696, 6142, 7347 and slope 1.35 quoted from `y5x/REPORT_Y5X.md` without calling that “growth like \(n\)”; “flat” / “at the edge” / “\(C^1\)-unlike” / conclusion “exactly \(2/3\)” wording fixed; Matérn \(\nu=3/2\) interpolants stated as \(C^2\); footnote-19 answer rested on Proposition 3.2 as well as the grid theorem; Cheng inference dropped; Joshi positioned against the Lévy section. The `\ifdTwotheorem` switch was **not** deleted and remains off. The phase-diagram *graphic* still shows the protocol label “H-CONFIRMED / grows like \(n\)” for \(d=1\), \(\nu=5/2\); the caption and body qualify it.
+- d=2 is **not** upgraded. Official package value remains **100–120%**. Floor 100% from the confirmed d=1 Lévy limit. Not a firm claim well above 100%.
+- Recompiled both versions with tectonic (10:02 KST): named preprint `paper/paper_preprint.pdf` / `paper/main.pdf` (427486 bytes, 34 pages, author Xiang Li); anonymized `paper/paper_anon.pdf` / `paper/main_anon.pdf` (433346 bytes, Anonymous Authors). Main text and figures occupy pp. 1–8; references pp. 8–9; appendix from p. 10. LaTeX zip refreshed: `/workspace/paper10/paper10_icml2027_latex.zip` (151189 bytes).
+- Comparison note for the single ICML 2027 slot: `/workspace/paper10/COMPARE_P1_P10.md`. Recommendation as of 10:03 KST: give the slot to **Paper 1** (readiness / risk); keep Paper 10 as a preprint / later-venue candidate. Paper 10 has the stronger general-ICML hook; it is not the safer one-slot submission while d=2 is a conjecture and recent review still found serious presentation errors.
+
+
+Mon Nov 16 10:21 KST 2026
+
+## Update 10:21 KST (phase graphic regenerated; d=2 re-confirm not clean; no upgrade; push tarball)
+
+- Regenerated `paper/figures/phase.pdf` (script `paper/figures/make_phase.py`) so the \(d=1\), \(\nu=5/2\) cell is labelled “exact-risk numerics / descriptive log-log slope 1.35 (\(n\in[50,400]\), 12 seeds)”, not “grows like \(n\)” or “H-CONFIRMED”. The \(d=3\) green cells now say “consistent with the eigenframework”. The compiled PDFs no longer contain those old labels.
+- Fresh re-confirmation of the fully patched d=2 Part II, launched in parallel, timeout 3000s, not a relaunch of a running job (an first Opus start failed immediately because the prompt was parsed as `--disallowedTools` and was restarted once with the prompt on stdin; Codex was left running). Codex xhigh (`review/confirm_d2_partII_codex_v3.md`, exit 0, 10:13 KST): D2 UPPER **PROVED-WITH-MINOR-GAPS**, localization **PROVED**, sampling **PROVED-WITH-MINOR-GAPS**, competitors **PROVED**, notation **CLEAN**, Overall Part II **NO**. Remaining change: the parenthetical “equal to \(1/2\) for the displayed array in the unit square” is false (the array is dilated into the central half, half-separation \(1/8\)). Opus max (`review/confirm_d2_partII_opus_v3.md`, exit 0, 10:20 KST): D2 UPPER **PROVED**, (15) **PROVED**, sampling **PROVED**, competitors **PROVED**, notation **RESIDUAL COLLISIONS** (overloaded \(\rho\), \(\Delta\), \(a\), \(b\)), Overall Part II **YES**, with the same false parenthetical called cosmetic. Because both models did not return a clean PROVED / YES, **d=2 was not upgraded**. `\ifdTwotheorem` remains off. The false parenthetical was deleted (the working clause, “half the minimum separation of the six nodes as placed in the central half”, is kept).
+- Recompiled both versions (10:21 KST): preprint `paper/paper_preprint.pdf` (427419 bytes, 34 pages, Xiang Li); anon `paper/paper_anon.pdf` (433280 bytes). Main+figures pp. 1–8, refs 8–9, appendix from p. 10. LaTeX zip: `/workspace/paper10/paper10_icml2027_latex.zip` (151337 bytes). GitHub tarball: `/workspace/paper10_push.tgz`.
+- No new email: d=2 was not upgraded. Official package value remains **100–120%**. `COMPARE_P1_P10.md` still recommends **Paper 1** for the single ICML 2027 slot.
+
