@@ -1,0 +1,456 @@
+% Proof of thm:ext-nu12 (Matern nu=1/2, d>=2): upper bound only.
+\subsubsection{Proof of the bounded-risk theorem for \texorpdfstring{$\nu=1/2$}{nu=1/2}}
+\label{app:ext-nu12-proof}
+
+This subsection proves \cref{thm:ext-nu12}. Only the stated upper bounds are proved: no lower bound, limit law or sharp constant is asserted.
+
+\paragraph{Conventions.}
+Fix an integer $d\ge2$ and $\kappa>0$. Put
+\[
+s:=\frac{d+1}{2},\qquad m:=\lfloor s\rfloor,\qquad V_{\T}:=(2\pi)^d,\qquad D_{\T}:=\pi\sqrt d .
+\]
+If $d$ is odd then $s=m$ is an integer; if $d$ is even then $s=m+\tfrac12$ with $m=d/2$. In both cases $m\ge1$ and $2s=d+1$. Write $\operatorname{dist}$ for the torus distance on $\T^d=\mathbb R^d/(2\pi\mathbb Z)^d$, $B(z,\rho)$ and $\overline B(z,\rho)$ for open and closed torus balls, and $\Omega_t:=\{x:\operatorname{dist}(x,\Omega)\le t\}$ for $\Omega\subset\T^d$ and $t>0$. The diameter of $\T^d$ is $D_{\T}$. For $z\in\T^d$ the map $y\mapsto z+y$ is a bijection from $[-\pi,\pi)^d$ onto $\T^d$; if $x,x'\in\mathbb R^d$ satisfy $|x-x'|_\infty\le\pi$, then the torus distance of their images equals $|x-x'|$, because $|x_a-x'_a+2\pi l_a|\ge|x_a-x'_a|$ for every $l_a\in\mathbb Z$ when $|x_a-x'_a|\le\pi$. In particular $\operatorname{dist}(z+y,z)=|y|$ for $y\in[-\pi,\pi]^d$, and inside any cube of side at most $\pi$, or any ball of radius at most $\pi/2$, torus and Euclidean distances agree. All spatial norms use unnormalised Lebesgue measure, and $|B_1|$ is the volume of the Euclidean unit ball.
+
+Fourier coefficients are $\hat u_k:=V_{\T}^{-1}\int_{\T^d}u(x)e^{-ik\cdot x}\,dx$, $k\in\mathbb Z^d$, so that $\int_{\T^d}uv=V_{\T}\sum_k\hat u_k\overline{\hat v_k}$ for real $u,v\in L^2(\T^d)$. For $I=(i_1,\dots,i_j)\in\{1,\dots,d\}^j$ write $\partial_I=\partial_{i_1}\cdots\partial_{i_j}$, $k^I=k_{i_1}\cdots k_{i_j}$, $D^ju=(\partial_Iu)_{I}$, $|D^ju|^2=\sum_I(\partial_Iu)^2$ and $D^ju\cdot D^jv=\sum_I\partial_Iu\,\partial_Iv$. Then $\sum_{|I|=j}(k^I)^2=|k|^{2j}$. Put $c_j:=\binom mj\kappa^{2(m-j)}$ for $0\le j\le m$, so that $\sum_{j=0}^mc_j|k|^{2j}=(\kappa^2+|k|^2)^m$ and $c_m=1$.
+
+The letters $C,c$ denote positive constants depending only on $d$, $\kappa$ and the fixed auxiliary objects introduced below (cutoff profiles, the node array of \cref{lem:ext12-nodes}, the bump $\phi$ of \cref{lem:ext12-competitor}); they never depend on $n$, on the sample points or on the labels, and their values may change between occurrences. As in \cref{app:general-ext}, $X_1,\dots,X_n$ are i.i.d.\ uniform on $\T^d$, and the labels $y_1,\dots,y_n$ are independent of the $X$'s, with $\E y_i=0$ and $\E y_iy_{i'}=\delta_{ii'}$. Almost surely the $X_i$ are distinct; all statements about a configuration $X=\{X_1,\dots,X_n\}$ below assume distinct points.
+
+\paragraph{Step 1: energy space, kernel and cardinal functions.}
+Let $H^s(\T^d)$ be the space of real $u\in L^2(\T^d)$ with
+\[
+E(u):=E(u,u)<\infty,\qquad E(u,v):=V_{\T}\sum_{k\in\mathbb Z^d}(\kappa^2+|k|^2)^s\,\hat u_k\overline{\hat v_k}.
+\]
+When $s=m+\frac12$, let $H^{1/2}(\T^d)$ be the space of real $v\in L^2(\T^d)$ with $\mathcal B(v,v)<\infty$, where
+\[
+\mathcal B(v,w):=V_{\T}\sum_{k}(\kappa^2+|k|^2)^{1/2}\,\hat v_k\overline{\hat w_k},\qquad \|v\|_{\mathcal B}^2:=\mathcal B(v,v).
+\]
+For tensors, $\mathcal B$ and $\|\cdot\|_{\mathcal B}$ act componentwise and are summed.
+
+\begin{lemma}[Energy space]
+\label{lem:ext12-energy}
+Let $u\in H^s(\T^d)$.
+\begin{enumerate}
+\item[(a)] $\Theta_s:=\sum_k(\kappa^2+|k|^2)^{-s}<\infty$ and $\sum_k|\hat u_k|\le(\Theta_sE(u)/V_{\T})^{1/2}$. Hence $u$ has a continuous representative, the sum of its absolutely convergent Fourier series, and $\sup_{\T^d}|u|\le C_\infty E(u)^{1/2}$ with $C_\infty=(\Theta_s/V_{\T})^{1/2}$. Trigonometric polynomials are dense in $H^s(\T^d)$ for the norm $E(\cdot)^{1/2}$.
+\item[(b)] For integers $0\le j\le m$, $D^ju\in L^2(\T^d)$ (weak derivatives) and $\|D^ju\|_{L^2(\T^d)}^2=V_{\T}\sum_k|k|^{2j}|\hat u_k|^2\le\kappa^{-2(s-j)}E(u)$.
+\item[(c)] If $s=m$, then $E(u,v)=\sum_{j=0}^mc_j\int_{\T^d}D^ju\cdot D^jv$. If $s=m+\frac12$, then $\partial_Iu\in H^{1/2}(\T^d)$ for $|I|\le m$ and $E(u,v)=\sum_{j=0}^mc_j\sum_{|I|=j}\mathcal B(\partial_Iu,\partial_Iv)$.
+\item[(d)] For $\eta\in C^\infty(\T^d)$ and $\sigma\in\{s,\tfrac12\}$, multiplication by $\eta$ maps $H^\sigma(\T^d)$ boundedly into itself.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $k\ne0$, $(\kappa^2+|k|^2)^{-s}\le|k|^{-d-1}$; the shell $2^a\le|k|<2^{a+1}$ contains at most $(2^{a+2}+1)^d\le 5^d2^{ad}$ lattice points, and $\sum_{a\ge0}5^d2^{ad}2^{-a(d+1)}<\infty$. Cauchy--Schwarz gives $\sum_k|\hat u_k|\le(\sum_k(\kappa^2+|k|^2)^s|\hat u_k|^2)^{1/2}\Theta_s^{1/2}$, which is the stated bound. The Fourier series therefore converges absolutely and uniformly to a continuous function with the same Fourier coefficients as $u$, hence equal to $u$ almost everywhere. Truncations $\sum_{|k|\le R}\hat u_ke^{ik\cdot x}$ converge to $u$ in energy by dominated convergence of the series defining $E$.
+(b) The weak derivative $\partial_Iu$ has coefficients $i^{j}k^I\hat u_k$, and $\sum_I(k^I)^2=|k|^{2j}\le(\kappa^2+|k|^2)^j\le\kappa^{-2(s-j)}(\kappa^2+|k|^2)^s$.
+(c) Expand $(\kappa^2+|k|^2)^m=\sum_jc_j|k|^{2j}=\sum_jc_j\sum_{|I|=j}(k^I)^2$ inside the series for $E$ and use Parseval; in the half-integer case keep the factor $(\kappa^2+|k|^2)^{1/2}$ inside $\mathcal B$. All series converge absolutely by Cauchy--Schwarz.
+(d) Write $\langle k\rangle:=(\kappa^2+|k|^2)^{1/2}$ and $C_\kappa:=2\max(1,\kappa^{-2})$. Since $\kappa^2+|k|^2\le\kappa^2+2|l|^2+2|k-l|^2\le C_\kappa(\kappa^2+|l|^2)(1+|k-l|^2)$, one has $\langle k\rangle^\sigma\le C_\kappa^{\sigma/2}\langle l\rangle^\sigma(1+|k-l|^2)^{\sigma/2}$. As $\widehat{\eta u}_k=\sum_l\hat\eta_{k-l}\hat u_l$,
+\[
+\langle k\rangle^\sigma|\widehat{\eta u}_k|\le C_\kappa^{\sigma/2}\sum_l(1+|k-l|^2)^{\sigma/2}|\hat\eta_{k-l}|\,\langle l\rangle^\sigma|\hat u_l|,
+\]
+and Young's inequality $\ell^1*\ell^2\subset\ell^2$ gives $\sum_k\langle k\rangle^{2\sigma}|\widehat{\eta u}_k|^2\le C_\kappa^{\sigma}\bigl(\sum_k(1+|k|^2)^{\sigma/2}|\hat\eta_k|\bigr)^2\sum_l\langle l\rangle^{2\sigma}|\hat u_l|^2$. The first sum is finite because the coefficients of a smooth function decay faster than any power of $|k|$. Dependence on $\kappa$ is permitted throughout.
+\end{proof}
+
+\begin{lemma}[Kernel, cardinal functions and conditional risk]
+\label{lem:ext12-kernel}
+Let $K(x,y)=c_K\sum_k(\kappa^2+|k|^2)^{-s}e^{ik\cdot(x-y)}$ with $c_K>0$; this is the kernel of \cref{thm:ext-nu12}, whose Fourier weights are proportional to $(\kappa^2+|k|^2)^{-s}$.
+\begin{enumerate}
+\item[(a)] \emph{(Identification with the periodised exponential kernel.)} For $x,y\in\T^d$, with any lifts of $x,y$ to $\mathbb R^d$ on the left,
+\[
+\sum_{l\in\mathbb Z^d}e^{-\kappa|x-y+2\pi l|}=c_K\sum_k(\kappa^2+|k|^2)^{-s}e^{ik\cdot(x-y)},\qquad c_K=V_{\T}^{-1}\,2^d\pi^{(d-1)/2}\Gamma\bigl(\tfrac{d+1}2\bigr)\kappa .
+\]
+Thus the periodised Mat\'ern kernel of order $\nu=1/2$ (the periodised Laplace kernel) is an instance of $K$.
+\item[(b)] $K(\cdot,x)\in H^s(\T^d)$ and $E(K(\cdot,x),v)=V_{\T}c_K\,v(x)$ for all $v\in H^s(\T^d)$ and $x\in\T^d$. Consequently the RKHS of $K$ is $H^s(\T^d)$ with $\|f\|_{\mathcal H_K}^2=(V_{\T}c_K)^{-1}E(f)$.
+\item[(c)] For distinct $X_1,\dots,X_n$ and each $i$ there is a unique $\psi_i\in H^s(\T^d)$ minimising $E$ subject to $\psi_i(X_{i'})=\delta_{ii'}$ for all $i'$. It satisfies
+\begin{equation}
+\label{eq:ext12-orth}
+E(\psi_i,v)=0\quad\text{for every }v\in H^s(\T^d)\text{ with }v|_X=0,
+\end{equation}
+it depends continuously on the configuration, and the minimum-norm interpolant of the data $(X_{i'},y_{i'})$ is $f_n=\sum_iy_i\psi_i$.
+\item[(d)] Almost surely, $\E[R_n\mid X]=V_{\T}^{-1}\sum_{i=1}^n\|\psi_i\|_{L^2(\T^d)}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $A,B>0$, the substitution $\tau=\sigma^2$ and the identity $A\sigma^2+B\sigma^{-2}=(\sqrt A\sigma-\sqrt B/\sigma)^2+2\sqrt{AB}$ give
+\[
+\int_0^\infty\tau^{-1/2}e^{-A\tau-B/\tau}\,d\tau=2e^{-2\sqrt{AB}}I,\qquad I:=\int_0^\infty e^{-(\sqrt A\sigma-\sqrt B/\sigma)^2}d\sigma .
+\]
+The substitution $\sigma\mapsto\sqrt{B/A}/\sigma$ maps the exponent to itself, so $I=\sqrt{B/A}\int_0^\infty e^{-(\sqrt A\sigma-\sqrt B/\sigma)^2}\sigma^{-2}d\sigma$, and therefore $2\sqrt AI=\int_0^\infty(\sqrt A+\sqrt B\sigma^{-2})e^{-(\sqrt A\sigma-\sqrt B/\sigma)^2}d\sigma=\int_{\mathbb R}e^{-w^2}dw=\sqrt\pi$, with $w=\sqrt A\sigma-\sqrt B/\sigma$ increasing from $-\infty$ to $\infty$. Taking $A=\kappa^2$ and $B=|y|^2/4$ (and letting $B\downarrow0$ at $y=0$) yields the subordination formula
+\[
+e^{-\kappa|y|}=\frac{\kappa}{\sqrt\pi}\int_0^\infty\tau^{-1/2}e^{-\kappa^2\tau}e^{-|y|^2/(4\tau)}\,d\tau\qquad(y\in\mathbb R^d).
+\]
+Since $\int_{\mathbb R^d}e^{-|y|^2/(4\tau)}e^{-i\xi\cdot y}dy=(4\pi\tau)^{d/2}e^{-\tau|\xi|^2}$ and the double integral converges absolutely, Fubini gives
+\[
+\int_{\mathbb R^d}e^{-\kappa|y|}e^{-i\xi\cdot y}\,dy=\frac{\kappa(4\pi)^{d/2}}{\sqrt\pi}\int_0^\infty\tau^{(d-1)/2}e^{-\tau(\kappa^2+|\xi|^2)}d\tau
+=2^d\pi^{(d-1)/2}\Gamma\bigl(\tfrac{d+1}2\bigr)\,\kappa\,(\kappa^2+|\xi|^2)^{-s}.
+\]
+The periodisation $P(x):=\sum_le^{-\kappa|x+2\pi l|}$ converges uniformly on $[-\pi,\pi]^d$ and is continuous. Unfolding the sum over $l$ (Tonelli applies to the absolute values),
+\[
+\hat P_k=V_{\T}^{-1}\int_{[-\pi,\pi)^d}\sum_le^{-\kappa|x+2\pi l|}e^{-ik\cdot x}dx=V_{\T}^{-1}\int_{\mathbb R^d}e^{-\kappa|y|}e^{-ik\cdot y}dy=c_K(\kappa^2+|k|^2)^{-s}.
+\]
+These coefficients are summable by \cref{lem:ext12-energy}(a), so the Fourier series of $P$ converges uniformly to a continuous function with the same coefficients; two continuous functions with the same Fourier coefficients coincide. This is the Poisson summation identity claimed in (a).
+
+(b) The coefficients of $K(\cdot,x)$ are $c_K(\kappa^2+|k|^2)^{-s}e^{-ik\cdot x}$, so $E(K(\cdot,x))=V_{\T}c_K^2\Theta_s<\infty$ and
+\[
+E(K(\cdot,x),v)=V_{\T}c_K\sum_ke^{-ik\cdot x}\overline{\hat v_k}=V_{\T}c_K\,\overline{v(x)}=V_{\T}c_Kv(x),
+\]
+using \cref{lem:ext12-energy}(a) and that $v$ is real. Hence $(H^s(\T^d),(V_{\T}c_K)^{-1}E)$ is a Hilbert space of continuous functions (a weighted $\ell^2$ space, hence complete) in which $K$ is a reproducing kernel; by uniqueness of the reproducing kernel Hilbert space of a kernel, it is $\mathcal H_K$.
+
+(c) Fix $i$. The set $F_i:=\{g\in H^s(\T^d):g(X_{i'})=\delta_{ii'}\ \forall i'\}$ is convex and closed, since point evaluations are continuous by \cref{lem:ext12-energy}(a). It is nonempty: if $\phi\in C_c^\infty(B(0,1))$ has $\phi(0)=1$ and $0<t<\min(\pi/2,\min_{i'\ne i}\operatorname{dist}(X_i,X_{i'}))$, then $x\mapsto\phi((x-X_i)/t)$, read in the chart about $X_i$ and extended by zero, is smooth on $\T^d$ (so its coefficients decay rapidly and it lies in $H^s$) and belongs to $F_i$. The projection theorem gives a unique element $\psi_i$ of minimal energy. If $v|_X=0$ then $\psi_i+\tau v\in F_i$ for every $\tau\in\mathbb R$, and minimality at $\tau=0$ gives \eqref{eq:ext12-orth}. For data $y$, put $f:=\sum_iy_i\psi_i$; any $g\in H^s$ with $g(X_{i'})=y_{i'}$ satisfies $(g-f)|_X=0$, hence $E(g)=E(f)+E(g-f)\ge E(f)$ by \eqref{eq:ext12-orth}, with equality only if $g=f$. By (b), minimal energy is minimal $\mathcal H_K$-norm, so $f_n=f$. For continuity, let $\mathbf G=(K(X_{i'},X_{i''}))_{i',i''}$ be the Gram matrix. If $a\in\mathbb R^n$ and $a^\top\mathbf Ga=c_K\sum_k(\kappa^2+|k|^2)^{-s}|\sum_{i'}a_{i'}e^{ik\cdot X_{i'}}|^2=0$, then $\sum_{i'}a_{i'}g(X_{i'})=0$ for every trigonometric polynomial $g$, hence for every continuous $g$ by uniform density; choosing $g$ supported near a single point gives $a=0$. So $\mathbf G$ is invertible, and $\sum_{i'}(\mathbf G^{-1})_{i'i}K(\cdot,X_{i'})$ lies in $F_i$ and satisfies \eqref{eq:ext12-orth} by (b); by the strict inequality above it equals $\psi_i$. This expression is continuous in the configuration.
+
+(d) By (c), $R_n=V_{\T}^{-1}\sum_{i,i'}y_iy_{i'}\int\psi_i\psi_{i'}$, where each $\psi_i$ is a measurable function of $X$. The labels are independent of $X$ with $\E y_iy_{i'}=\delta_{ii'}$.
+\end{proof}
+
+\paragraph{Step 2: the half-order form and the top-order seminorm.}
+Let $G_\tau(x):=\sum_{l\in\mathbb Z^d}(4\pi\tau)^{-d/2}e^{-|x+2\pi l|^2/(4\tau)}$, $\tau>0$, be the periodic heat kernel. It is positive and even, and unfolding as in \cref{lem:ext12-kernel}(a) gives $\widehat{(G_\tau)}_k=V_{\T}^{-1}e^{-\tau|k|^2}$; in particular $\int_{\T^d}G_\tau=1$. Define, for $x\ne0$,
+\[
+W_\kappa(x):=\frac1{2\sqrt\pi}\int_0^\infty e^{-\kappa^2\tau}\,\tau^{-3/2}\,G_\tau(x)\,d\tau\in(0,\infty].
+\]
+
+\begin{lemma}[Jump-kernel form of $\mathcal B$]
+\label{lem:ext12-jump}
+\begin{enumerate}
+\item[(a)] There are constants $0<c_W\le C_W$ such that $c_W\operatorname{dist}(x,0)^{-d-1}\le W_\kappa(x)\le C_W\operatorname{dist}(x,0)^{-d-1}$ for $x\in\T^d\setminus\{0\}$.
+\item[(b)] For $v,w\in H^{1/2}(\T^d)$, with an absolutely convergent double integral,
+\[
+\mathcal B(v,w)=\kappa\int_{\T^d}vw+\frac12\iint_{\T^d\times\T^d}W_\kappa(x-y)\bigl(v(x)-v(y)\bigr)\bigl(w(x)-w(y)\bigr)\,dx\,dy .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Represent $x$ in $[-\pi,\pi)^d$, so that $\delta:=|x|=\operatorname{dist}(x,0)\in(0,D_{\T}]$. The substitution $\sigma=a^2/(4\tau)$ gives $\int_0^\infty\tau^{-(d+3)/2}e^{-a^2/(4\tau)}d\tau=\Gamma(\tfrac{d+1}2)(4/a^2)^{(d+1)/2}$ for $a>0$. Dropping $e^{-\kappa^2\tau}\le1$ and integrating term by term,
+\[
+W_\kappa(x)\le C\sum_l|x+2\pi l|^{-d-1}.
+\]
+For $l\ne0$, $|x+2\pi l|\ge|x+2\pi l|_\infty\ge2\pi|l|_\infty-\pi\ge\pi|l|_\infty\ge\pi|l|/\sqrt d$, so the terms with $l\ne0$ sum to at most $(\sqrt d/\pi)^{d+1}\sum_{l\ne0}|l|^{-d-1}\le CD_{\T}^{d+1}\delta^{-d-1}$, while the term $l=0$ equals $\delta^{-d-1}$. For the lower bound keep only $l=0$ and $\tau\in[\delta^2,2\delta^2]$, where $e^{-\kappa^2\tau}\ge e^{-2\kappa^2D_{\T}^2}$, $\tau^{-3/2}(4\pi\tau)^{-d/2}\ge(4\pi)^{-d/2}(2\delta^2)^{-(d+3)/2}$ and $e^{-\delta^2/(4\tau)}\ge e^{-1/4}$; the interval has length $\delta^2$.
+
+(b) For $\lambda\ge0$,
+\[
+\sqrt{\kappa^2+\lambda}-\kappa=\frac1{2\sqrt\pi}\int_0^\infty e^{-\kappa^2\tau}\bigl(1-e^{-\lambda\tau}\bigr)\tau^{-3/2}\,d\tau .
+\]
+Indeed both sides vanish at $\lambda=0$, and differentiation under the integral (dominated by $\tau^{-1/2}e^{-\kappa^2\tau}$) gives $\frac1{2\sqrt\pi}\Gamma(\tfrac12)(\kappa^2+\lambda)^{-1/2}$, the derivative of the left side. Next, for $v\in L^2(\T^d)$, using $\int G_\tau=1$, evenness of $G_\tau$ and Parseval,
+\[
+\frac12\iint G_\tau(x-y)\bigl(v(x)-v(y)\bigr)^2dx\,dy=\int v^2-\iint G_\tau(x-y)v(x)v(y)\,dx\,dy=V_{\T}\sum_k\bigl(1-e^{-\tau|k|^2}\bigr)|\hat v_k|^2 .
+\]
+Multiplying by $\frac1{2\sqrt\pi}e^{-\kappa^2\tau}\tau^{-3/2}$, integrating over $\tau$ and using Tonelli (all terms are nonnegative) together with the scalar identity at $\lambda=|k|^2$,
+\[
+\frac12\iint W_\kappa(x-y)\bigl(v(x)-v(y)\bigr)^2dx\,dy=V_{\T}\sum_k\bigl((\kappa^2+|k|^2)^{1/2}-\kappa\bigr)|\hat v_k|^2=\mathcal B(v,v)-\kappa\int v^2 .
+\]
+This is (b) for $v=w$; in particular the double integral is finite on $H^{1/2}(\T^d)$. Cauchy--Schwarz with respect to the measure $W_\kappa(x-y)\,dx\,dy$ gives absolute convergence for $v\ne w$, and polarisation gives (b).
+\end{proof}
+
+For $u\in H^s(\T^d)$ and measurable $U\subset\T^d$ define the top-order seminorm
+\[
+\mathcal S(u;U)^2:=
+\begin{cases}
+\|D^mu\|_{L^2(U)}^2, & s=m,\\[3pt]
+\displaystyle\iint_{U\times U}\frac{|D^mu(x)-D^mu(y)|^2}{\operatorname{dist}(x,y)^{d+1}}\,dx\,dy, & s=m+\tfrac12 .
+\end{cases}
+\]
+In both cases the integrand is nonnegative, so $\sum_a\mathcal S(u;U_a)^2\le\mathcal S(u;U)^2$ whenever $U_1,U_2,\dots\subset U$ are pairwise disjoint up to null sets (the products $U_a\times U_a$ are then pairwise disjoint up to null sets). Moreover
+\begin{equation}
+\label{eq:ext12-SE}
+\mathcal S(u;U)^2\le\mathcal S(u;\T^d)^2\le C_AE(u),\qquad C_A:=\begin{cases}1,&s=m,\\ 2/c_W,& s=m+\frac12.\end{cases}
+\end{equation}
+For $s=m$ this is \cref{lem:ext12-energy}(b),(c) with $c_m=1$. For $s=m+\frac12$, \cref{lem:ext12-jump} gives $\mathcal S(u;\T^d)^2\le c_W^{-1}\sum_{|I|=m}\iint W_\kappa(x-y)(\partial_Iu(x)-\partial_Iu(y))^2\le 2c_W^{-1}\sum_{|I|=m}\mathcal B(\partial_Iu,\partial_Iu)\le 2c_W^{-1}E(u)$, by \cref{lem:ext12-energy}(c) and $c_m=1$.
+
+\paragraph{Step 3: a local sampling inequality.}
+Let $q$ be the largest integer strictly below $s$, that is, $q=m-1$ if $s=m$ and $q=m$ if $s=m+\frac12$; in both cases $q\ge1$. Let $\mathcal P_q$ be the real polynomials of degree at most $q$ on $\mathbb R^d$, $Q:=[0,1]^d$, $Q':=[\tfrac3{16},\tfrac{13}{16}]^d$, and $\|P\|_\sharp:=(\sum_{j=0}^m\|D^jP\|_{L^2(Q)}^2)^{1/2}$, a norm on $\mathcal P_q$. For $u$ smooth near $Q$, let $\mathcal S_{\mathrm{eu}}(u;Q)$ denote the quantity $\mathcal S(u;Q)$ computed with the Euclidean distance.
+
+\begin{lemma}[Stable unisolvent nodes]
+\label{lem:ext12-nodes}
+For $\alpha\in\mathbb N_0^d$ with $|\alpha|\le q$ put $\xi_\alpha:=(\tfrac14,\dots,\tfrac14)+\alpha/(2q)\in[\tfrac14,\tfrac34]^d$.
+\begin{enumerate}
+\item[(a)] The map $\mathcal P_q\ni P\mapsto(P(\xi_\alpha))_{|\alpha|\le q}$ is bijective.
+\item[(b)] There are $\delta_0\in(0,\tfrac1{16}]$ and $\Lambda_0<\infty$ such that, whenever $|\zeta_\alpha-\xi_\alpha|\le\delta_0$ for all $\alpha$, one has $\zeta_\alpha\in Q'$ and $\|P\|_\sharp\le\Lambda_0\max_\alpha|P(\zeta_\alpha)|$ for every $P\in\mathcal P_q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For integers $e\ge0$ let $\binom te:=t(t-1)\cdots(t-e+1)/e!$, a polynomial of degree $e$ in $t$. For $|\beta|\le q$ put $b_\beta(x):=\prod_{a=1}^d\binom{2q(x_a-1/4)}{\beta_a}\in\mathcal P_q$. Since $2q(\xi_{\alpha,a}-\frac14)=\alpha_a$, one has $b_\beta(\xi_\alpha)=\prod_a\binom{\alpha_a}{\beta_a}$, which vanishes unless $\beta\le\alpha$ componentwise and equals $1$ if $\beta=\alpha$. If $b_\beta(\xi_\alpha)\ne0$ and $\beta\ne\alpha$ then $|\beta|<|\alpha|$. Ordering multi-indices by total degree, the square matrix $\Phi(\xi):=(b_\beta(\xi_\alpha))_{\alpha,\beta}$ is therefore triangular with unit diagonal, hence invertible. So the $b_\beta$ are linearly independent; their number equals $\#\{\alpha:|\alpha|\le q\}=\dim\mathcal P_q$, so they form a basis, and evaluation at the nodes is bijective.
+
+(b) The entries of $\Phi(\zeta):=(b_\beta(\zeta_\alpha))_{\alpha,\beta}$ are continuous in $\zeta=(\zeta_\alpha)_\alpha$, and $\det\Phi(\xi)=1$. Choose $\delta_0\in(0,\frac1{16}]$ such that $\det\Phi(\zeta)\ge\frac12$ on the compact set $\mathcal K_0:=\{\zeta:\max_\alpha|\zeta_\alpha-\xi_\alpha|\le\delta_0\}$. By Cramer's rule $\zeta\mapsto\Phi(\zeta)^{-1}$ is continuous on $\mathcal K_0$, so $\Lambda_1:=\sup_{\mathcal K_0}\|\Phi(\zeta)^{-1}\|_{\ell^\infty\to\ell^\infty}<\infty$. If $P=\sum_\beta p_\beta b_\beta$, then $(P(\zeta_\alpha))_\alpha=\Phi(\zeta)(p_\beta)_\beta$, so $\max_\beta|p_\beta|\le\Lambda_1\max_\alpha|P(\zeta_\alpha)|$ and $\|P\|_\sharp\le\Lambda_0\max_\alpha|P(\zeta_\alpha)|$ with $\Lambda_0:=\Lambda_1\sum_\beta\|b_\beta\|_\sharp$. Finally $\xi_\alpha\in[\frac14,\frac34]^d$ and $\delta_0\le\frac1{16}$ give $\zeta_\alpha\in Q'$.
+\end{proof}
+
+\begin{lemma}[Unit-cube estimate]
+\label{lem:ext12-cube}
+There is $C_0$ such that for every $u\in C^\infty(\mathbb R^d)$, every family $(\zeta_\alpha)_{|\alpha|\le q}$ with $|\zeta_\alpha-\xi_\alpha|\le\delta_0$, and every integer $0\le j<s$,
+\[
+\|D^ju\|_{L^2(Q)}\le C_0\Bigl(\mathcal S_{\mathrm{eu}}(u;Q)+\max_\alpha|u(\zeta_\alpha)|\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Polynomial subtraction.} There is $P=\sum_{|\beta|\le q}p_\beta x^\beta\in\mathcal P_q$ with $\int_Q\partial^\gamma(u-P)=0$ for all $|\gamma|\le q$: for $|\gamma|=t$, $\partial^\gamma P=\gamma!\,p_\gamma+(\text{terms in }p_\beta,\ |\beta|>t)$, so the coefficients can be fixed in order of decreasing degree. Put $w:=u-P$. Every component of $D^jw$, $j\le q$, has mean zero on $Q$. If $s=m$ then $D^mw=D^mu$; if $s=m+\frac12$ then $D^mP$ is constant, so $D^mw(x)-D^mw(y)=D^mu(x)-D^mu(y)$.
+
+\emph{Poincar\'e inequalities.} For $g\in C^1$ near $Q$ with $\bar g:=\int_Qg$, $\iint_{Q\times Q}(g(x)-g(y))^2dx\,dy=2\|g-\bar g\|_{L^2(Q)}^2$. Join $y$ to $x$ through the points $z^{(a)}:=(x_1,\dots,x_a,y_{a+1},\dots,y_d)$, $0\le a\le d$. By Cauchy--Schwarz on each coordinate segment (of length at most one), $|g(z^{(a)})-g(z^{(a-1)})|^2\le\int_0^1|\partial_ag|^2(x_1,\dots,x_{a-1},t,y_{a+1},\dots,y_d)\,dt$; integrating over $(x,y)\in Q\times Q$ gives at most $\|\partial_ag\|_{L^2(Q)}^2$. Since $|g(x)-g(y)|^2\le d\sum_{a=1}^d|g(z^{(a)})-g(z^{(a-1)})|^2$, it follows that $\|g-\bar g\|_{L^2(Q)}^2\le\frac d2\|\nabla g\|_{L^2(Q)}^2$. If moreover $\bar g=0$, then, since $|x-y|\le\sqrt d$ on $Q$,
+\[
+\|g\|_{L^2(Q)}^2=\tfrac12\iint_{Q\times Q}(g(x)-g(y))^2\le\tfrac12d^{(d+1)/2}\iint_{Q\times Q}\frac{(g(x)-g(y))^2}{|x-y|^{d+1}} .
+\]
+Applying the last bound to the components of $D^mw$ when $s=m+\frac12$, and $\|D^mw\|_{L^2(Q)}=\mathcal S_{\mathrm{eu}}(u;Q)$ when $s=m$, and then the first bound to the mean-zero components of $D^jw$ for $j=m-1,\dots,0$ (using $\sum_{|I|=j}\|\nabla\partial_Iw\|^2=\|D^{j+1}w\|^2$), one obtains
+\begin{equation}
+\label{eq:ext12-poinc}
+\sum_{j=0}^m\|D^jw\|_{L^2(Q)}^2\le C\,\mathcal S_{\mathrm{eu}}(u;Q)^2 .
+\end{equation}
+
+\emph{Local embedding.} Fix $\vartheta\in C_c^\infty((\frac18,\frac78)^d)$ with $0\le\vartheta\le1$ and $\vartheta=1$ on $Q'$, and let $g:=\vartheta w\in C_c^\infty(\mathbb R^d)$. With $\hat g(\xi)=\int g(x)e^{-i\xi\cdot x}dx$, Fourier inversion and Cauchy--Schwarz give
+\[
+\sup_{\mathbb R^d}|g|\le(2\pi)^{-d}\int|\hat g|\le(2\pi)^{-d}\Bigl(\int(1+|\xi|^2)^s|\hat g|^2\Bigr)^{1/2}\Bigl(\int(1+|\xi|^2)^{-s}\Bigr)^{1/2},
+\]
+and the last integral is finite because $2s=d+1>d$. By Plancherel, $(2\pi)^{-d}\int|\xi|^{2j}|\hat g|^2=\|D^jg\|_{L^2(\mathbb R^d)}^2$, and the Leibniz rule bounds $\|D^jg\|_{L^2}$ by $C\sum_{i\le j}\|D^iw\|_{L^2(Q)}$. If $s=m$, expanding $(1+|\xi|^2)^m$ finishes the bound. If $s=m+\frac12$, use $(1+|\xi|^2)^s\le2^s(1+|\xi|^{2m+1})$ and the identity, valid for Schwartz functions $h$,
+\begin{equation}
+\label{eq:ext12-gag}
+\iint_{\mathbb R^d\times\mathbb R^d}\frac{|h(x)-h(y)|^2}{|x-y|^{d+1}}\,dx\,dy=c'_d(2\pi)^{-d}\int|\xi|\,|\hat h(\xi)|^2d\xi,\qquad c'_d:=\int_{\mathbb R^d}\frac{|e^{iz_1}-1|^2}{|z|^{d+1}}dz\in(0,\infty).
+\end{equation}
+It follows from Plancherel in $x$ for fixed $z=y-x$, Tonelli, and $\int|e^{i\xi\cdot z}-1|^2|z|^{-d-1}dz=c'_d|\xi|$, which holds by rotation invariance and the scaling $z\mapsto z/|\xi|$; $c'_d$ is finite because $|e^{iz_1}-1|^2\le\min(|z|^2,4)$. Applied to $h=\partial_Ig$, $|I|=m$, and summed, \eqref{eq:ext12-gag} turns $\int|\xi|^{2m+1}|\hat g|^2$ into a multiple of $[D^mg]^2:=\iint_{\mathbb R^d\times\mathbb R^d}|D^mg(x)-D^mg(y)|^2|x-y|^{-d-1}$. Since $D^mg$ vanishes outside $\operatorname{supp}\vartheta$, whose points are at distance at least $\frac18$ from $\mathbb R^d\setminus Q$, the pairs with a point outside $Q$ contribute at most $2\|D^mg\|_{L^2}^2\int_{|z|\ge1/8}|z|^{-d-1}dz=16d|B_1|\,\|D^mg\|_{L^2}^2$. On $Q\times Q$, each Leibniz term of $\partial_Ig$ has the form $FH$ with $F$ a derivative of $\vartheta$ and $H=\partial_{I'}w$; then
+\[
+|F(x)H(x)-F(y)H(y)|^2\le2|F(x)|^2|H(x)-H(y)|^2+2|H(y)|^2|F(x)-F(y)|^2 .
+\]
+The second part contributes at most $C\|H\|_{L^2(Q)}^2$, because $|F(x)-F(y)|^2\le C\min(1,|x-y|^2)$ and $\int_{\mathbb R^d}\min(1,|z|^2)|z|^{-d-1}dz<\infty$. In the first part, if $|I'|=m$ then $H(x)-H(y)$ is a component of $D^mu(x)-D^mu(y)$, giving $C\mathcal S_{\mathrm{eu}}(u;Q)^2$. If $|I'|<m$, convexity of $Q$ gives $|H(x)-H(y)|^2\le|x-y|^2\int_0^1|\nabla H(x+\tau(y-x))|^2d\tau$; writing $y=x+z$ and noting that $x\mapsto x+\tau z$ preserves measure and maps $\{x:x,x+z\in Q\}$ into $Q$,
+\[
+\iint_{Q\times Q}\frac{|H(x)-H(y)|^2}{|x-y|^{d+1}}\le\int_0^1\!\!\int_{|z|\le\sqrt d}|z|^{1-d}\|\nabla H\|_{L^2(Q)}^2\,dz\,d\tau=d^{3/2}|B_1|\,\|\nabla H\|_{L^2(Q)}^2 .
+\]
+Collecting terms and using \eqref{eq:ext12-poinc}, in both cases $\sup_{Q'}|w|=\sup_{Q'}|g|\le C_1\mathcal S_{\mathrm{eu}}(u;Q)$.
+
+\emph{Interpolation.} By \cref{lem:ext12-nodes}(b), $\zeta_\alpha\in Q'$, and $P(\zeta_\alpha)=u(\zeta_\alpha)-w(\zeta_\alpha)$; hence $\|P\|_\sharp\le\Lambda_0(\max_\alpha|u(\zeta_\alpha)|+C_1\mathcal S_{\mathrm{eu}}(u;Q))$. Then $\|D^ju\|_{L^2(Q)}\le\|D^jw\|_{L^2(Q)}+\|D^jP\|_{L^2(Q)}$ and \eqref{eq:ext12-poinc} conclude.
+\end{proof}
+
+Put
+\[
+B_0:=1/\delta_0\ge16,\qquad c_*:=2B_0\sqrt d,\qquad r_*:=\pi/(2B_0)<1 .
+\]
+
+\begin{lemma}[Sampling inequality on the torus]
+\label{lem:ext12-sampling}
+There is $C_{\mathrm S}$ with the following property. Let $u\in H^s(\T^d)$, let $\Omega\subset\T^d$ be measurable, let $0<r<r_*$, and let $Z\subset\T^d$ satisfy $u|_Z=0$ and $\operatorname{dist}(x,Z)\le r$ for every $x\in\Omega_{c_*r}$. Then, for every integer $0\le j<s$,
+\[
+\|D^ju\|_{L^2(\Omega)}^2\le C_{\mathrm S}\,r^{2(s-j)}\,\mathcal S(u;\Omega_{c_*r})^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N:=\lfloor2\pi/(B_0r)\rfloor$ and $h:=2\pi/N$. Since $B_0r<\pi/2$, one has $N\ge4$ and $B_0r\le h<B_0r/(1-B_0r/(2\pi))\le2B_0r<\pi$. Partition $\T^d$ into the $N^d$ half-open cubes $Q_y:=y+h[0,1)^d$, $y\in h\mathbb Z^d/(2\pi\mathbb Z)^d$. Each has side $h<\pi$, so on $\overline{Q_y}$ torus and Euclidean distances agree and $\mathcal S(u;Q_y)$ is the Euclidean seminorm of the chart representative.
+
+\emph{One cube.} Let $(\zeta_\alpha)$ satisfy $|\zeta_\alpha-\xi_\alpha|\le\delta_0$. For a trigonometric polynomial $u$, apply \cref{lem:ext12-cube} to $u_h(x'):=u(y+hx')$. Since $D^ju_h(x')=h^j(D^ju)(y+hx')$, one has $\|D^ju_h\|_{L^2(Q)}^2=h^{2j-d}\|D^ju\|_{L^2(Q_y)}^2$ and $\mathcal S_{\mathrm{eu}}(u_h;Q)^2=h^{2s-d}\mathcal S(u;Q_y)^2$ (for $s=m+\frac12$ the factor is $h^{2m}\cdot h^{-2d}\cdot h^{d+1}$). Therefore
+\begin{equation}
+\label{eq:ext12-onecube}
+\|D^ju\|_{L^2(Q_y)}\le C_0\Bigl(h^{s-j}\mathcal S(u;Q_y)+h^{d/2-j}\max_\alpha|u(y+h\zeta_\alpha)|\Bigr).
+\end{equation}
+Both sides of \eqref{eq:ext12-onecube} are continuous for the energy norm: $\|D^jv\|_{L^2(\T^d)}^2\le\kappa^{-2(s-j)}E(v)$ by \cref{lem:ext12-energy}(b); $\mathcal S(\cdot;Q_y)$ is a seminorm (an $L^2$ norm on $Q_y$ or on $Q_y\times Q_y$) bounded by $(C_AE)^{1/2}$ by \eqref{eq:ext12-SE}; and $\sup|v|\le C_\infty E(v)^{1/2}$. By density of trigonometric polynomials (\cref{lem:ext12-energy}(a)), \eqref{eq:ext12-onecube} holds for every $u\in H^s(\T^d)$.
+
+\emph{Zeros from fill.} Let $\mathcal C$ be the set of cubes meeting $\Omega$. Each point of $\overline{Q_y}$, $Q_y\in\mathcal C$, lies within $\sqrt dh\le2B_0\sqrt d\,r=c_*r$ of $\Omega$, so $\overline{Q_y}\subset\Omega_{c_*r}$. In particular each image of $y+h\xi_\alpha$ lies in $\Omega_{c_*r}$, so there is $z_\alpha\in Z$ within torus distance $r\le\delta_0h$ of it (recall $h\ge B_0r=r/\delta_0$). Choose a representative $\tilde z_\alpha\in\mathbb R^d$ with $|\tilde z_\alpha-(y+h\xi_\alpha)|\le\delta_0h$ and put $\zeta_\alpha:=(\tilde z_\alpha-y)/h$. Then $|\zeta_\alpha-\xi_\alpha|\le\delta_0$ and $u(y+h\zeta_\alpha)=u(z_\alpha)=0$, so \eqref{eq:ext12-onecube} gives
+\[
+\|D^ju\|_{L^2(Q_y)}^2\le C_0^2h^{2(s-j)}\mathcal S(u;Q_y)^2\le C_0^2(2B_0)^{2(s-j)}r^{2(s-j)}\mathcal S(u;Q_y)^2 .
+\]
+The cubes in $\mathcal C$ are disjoint, cover $\Omega$, and lie in $\Omega_{c_*r}$. Summing over $\mathcal C$ and using the superadditivity of $\mathcal S(u;\cdot)^2$ proves the lemma with $C_{\mathrm S}=C_0^2(2B_0)^{2s}$.
+\end{proof}
+
+\paragraph{Step 4: random fill and admissible scales.}
+From now on $n\ge2$, $L:=n^{-1/d}\le2^{-1/d}<1$ and $\rho_\ell:=2^\ell L$ for integers $\ell\ge0$.
+
+\begin{lemma}[Fill parameter]
+\label{lem:ext12-fill}
+There are constants $\gamma\ge2$, $C,c>0$ such that the following holds for every $z\in\T^d$ and every family $Z$ of $N_Z\ge n/2$ independent uniform points of $\T^d$. There is a random integer $M=M(z,Z)\ge1$ with
+\begin{equation}
+\label{eq:ext12-fill}
+\sup_{x\in\overline B(z,8\rho_\ell)}\operatorname{dist}(x,Z)\le r_\ell:=\gamma L(\ell+M)^{1/d}\quad(\ell\ge0),\qquad \P(M>t)\le Ce^{-ct}\quad(t\ge0).
+\end{equation}
+Consequently $\E[M^\beta]\le C_\beta$ for every $\beta>0$.
+\end{lemma}
+
+\begin{proof}
+Let $K_{\mathcal G}:=\lceil\pi\sqrt d/L\rceil$, $\lambda_{\mathcal G}:=2\pi/K_{\mathcal G}$, and let $\mathcal G$ be the image of $\lambda_{\mathcal G}\mathbb Z^d$ in $\T^d$. As $L<1<\pi\sqrt d$, one has $L/\sqrt d\le\lambda_{\mathcal G}\le2L/\sqrt d$, so every point of $\T^d$ lies within $\sqrt d\lambda_{\mathcal G}/2\le L$ of $\mathcal G$. The cells $y+[-\lambda_{\mathcal G}/2,\lambda_{\mathcal G}/2)^d$, $y\in\mathcal G$, tile $\T^d$. The nodes within distance $L$ of $\overline B(z,8\rho_\ell)$ lie in $\overline B(z,9\rho_\ell)$, and their cells lie in $\overline B(z,10\rho_\ell)$, a set of volume at most $|B_1|(10\rho_\ell)^d$. Hence there are at most $|B_1|(10\rho_\ell)^d\lambda_{\mathcal G}^{-d}\le C_{\mathcal G}2^{\ell d}$ such nodes, with $C_{\mathcal G}:=|B_1|10^dd^{d/2}$.
+
+For integers $\ell\ge0$, $t\ge1$, let $F_{\ell,t}$ be the event that $\operatorname{dist}(x,Z)>\varrho:=\gamma L(\ell+t)^{1/d}$ for some $x\in\overline B(z,8\rho_\ell)$. If $\varrho\ge D_{\T}$ then $F_{\ell,t}=\emptyset$. Otherwise, on $F_{\ell,t}$ choose such an $x$ and a node $y$ with $\operatorname{dist}(x,y)\le L\le\varrho/2$; then $B(y,\varrho/2)\cap Z=\emptyset$. The ball $B(y,\varrho/2)$ contains the injective image of the open cube $y+(-\varrho/(2\sqrt d),\varrho/(2\sqrt d))^d$, whose side is below $D_{\T}/\sqrt d=\pi$; so its volume is at least $(\varrho/\sqrt d)^d$, and
+\[
+\P\bigl(B(y,\varrho/2)\cap Z=\emptyset\bigr)\le\exp\Bigl(-N_Z\frac{(\varrho/\sqrt d)^d}{V_{\T}}\Bigr)\le\exp\bigl(-c_\gamma(\ell+t)\bigr),\qquad c_\gamma:=\frac{\gamma^d}{2d^{d/2}V_{\T}},
+\]
+using $N_Z\ge n/2$ and $nL^d=1$. A union bound over nodes gives $\P(F_{\ell,t})\le C_{\mathcal G}2^{\ell d}e^{-c_\gamma(\ell+t)}$. Fix $\gamma\ge2$ with $c_\gamma\ge d\log2+1$; then $\sum_{\ell\ge0}\P(F_{\ell,t})\le2C_{\mathcal G}e^{-c_\gamma t}$.
+
+Let $M$ be the least integer $t\ge1$ such that no $F_{\ell,t}$, $\ell\ge0$, occurs; it exists because all $F_{\ell,t}$ are empty once $\gamma Lt^{1/d}\ge D_{\T}$, and at $t=M$ the bound in \eqref{eq:ext12-fill} holds for every $\ell$. Since $F_{\ell,t}$ decreases in $t$, for integers $t\ge1$ one has $\{M>t\}=\bigcup_\ell F_{\ell,t}$, so $\P(M>t)\le2C_{\mathcal G}e^{-c_\gamma t}$. For real $t\ge1$ use $\P(M>t)\le\P(M>\lfloor t\rfloor)$, and for $t<1$ the trivial bound; this gives \eqref{eq:ext12-fill} with $c=c_\gamma$. Finally $\E[M^\beta]=\int_0^\infty\beta t^{\beta-1}\P(M>t)\,dt$.
+\end{proof}
+
+\emph{Fixed parameters.} Put
+\[
+\varepsilon:=\min\Bigl(\frac1{2c_*},\frac{r_*}{2D_{\T}}\Bigr),
+\]
+so that $c_*\varepsilon\le\frac12$ and $\varepsilon D_{\T}\le r_*/2<\frac12$. Fix an integer $\ell_\star\ge1$ with $3\gamma\ell_\star2^{-\ell_\star}\le\varepsilon$, and an integer $\ell_1\ge3$ with $2^{\ell_1}\ge D_{\T}$. Given $M$, set
+\[
+\ell_0:=\ell_\star+\bigl\lceil2\log_2(2+M)\bigr\rceil .
+\]
+Then
+\begin{equation}
+\label{eq:ext12-scales}
+r_\ell\le\varepsilon\rho_\ell\quad(\ell\ge\ell_0-1),\qquad \ell_0+\ell_1+M\le C_\diamond M .
+\end{equation}
+Indeed, $r_\ell/\rho_\ell=\gamma(\ell+M)^{1/d}2^{-\ell}$ is decreasing in $\ell\ge0$, since the derivative of its logarithm is $\frac1{d(\ell+M)}-\log2<0$. At $\ell'=\ell_0-1$ one has $2^{-\ell'}\le2^{1-\ell_\star}(2+M)^{-2}$ and, by $\log_2x\le x$, $(\ell'+M)^{1/d}\le\ell'+M\le\ell_\star+3(2+M)\le4\ell_\star(2+M)$; so $r_{\ell'}/\rho_{\ell'}\le8\gamma\ell_\star2^{-\ell_\star}/(2+M)\le\varepsilon$. The second claim follows from $\ell_0\le\ell_\star+1+2(2+M)$ and $M\ge1$.
+
+\begin{lemma}[Bounds at admissible scales]
+\label{lem:ext12-good}
+Let $z\in\T^d$, $Z\subset\T^d$ and an integer $M\ge1$ satisfy the fill bound in \eqref{eq:ext12-fill} for every $\ell\ge0$, let $\ell_0$ be defined from $M$ as above, and let $u\in H^s(\T^d)$ vanish on $Z$. For every $\ell\ge\ell_0-1$ with $\rho_\ell<D_{\T}$ one has $r_\ell\le\varepsilon\rho_\ell<\frac12$ and, for every integer $0\le j<s$,
+\[
+\|D^ju\|_{L^2(B(z,3\rho_\ell))}^2\le C_{\mathrm G}\,r_\ell^{2(s-j)}E(u),\qquad C_{\mathrm G}:=C_{\mathrm S}C_A .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ext12-scales}, $r_\ell\le\varepsilon\rho_\ell<\varepsilon D_{\T}\le r_*/2$. With $\Omega=B(z,3\rho_\ell)$ one has $\Omega_{c_*r_\ell}\subset\overline B(z,3\rho_\ell+c_*\varepsilon\rho_\ell)\subset\overline B(z,8\rho_\ell)$, where $\operatorname{dist}(\cdot,Z)\le r_\ell$ by \eqref{eq:ext12-fill}. Apply \cref{lem:ext12-sampling} and \eqref{eq:ext12-SE}.
+\end{proof}
+
+\paragraph{Step 5: the cutoff estimate.}
+Fix $\chi\in C^\infty([0,\infty))$ with $0\le\chi\le1$, $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. For $z\in\T^d$ and $0<\rho\le1$ put $\eta(x):=\chi(\operatorname{dist}(x,z)/\rho)$. In the chart about $z$, $\eta(z+y)=\chi(|y|/\rho)$ for $|y|<\pi$, which is smooth because $\chi$ vanishes near $0$; and $\eta\equiv1$ outside $B(z,2\rho)$ with $2\rho<\pi$. Hence $\eta\in C^\infty(\T^d)$, $\eta=0$ on $\overline B(z,\rho)$, and for $1\le b\le m+1$ and $t\in\{1,2\}$ the derivatives $D^b(\eta^t)$ vanish outside the shell $\Sigma_\rho:=\{\rho\le\operatorname{dist}(x,z)\le2\rho\}\subset B(z,3\rho)$ and satisfy $|D^b(\eta^t)|\le C\rho^{-b}$. Since $\operatorname{dist}(\cdot,z)$ is $1$-Lipschitz,
+\begin{equation}
+\label{eq:ext12-lip}
+|\eta(x)-\eta(y)|\le\min\bigl(1,\|\chi'\|_\infty\operatorname{dist}(x,y)/\rho\bigr).
+\end{equation}
+
+\begin{lemma}[Cutoff estimate]
+\label{lem:ext12-cutoff}
+Let $X$ be a configuration of distinct points, fix $i$, put $z:=X_i$ and $u:=\psi_i$, and let $Z\subset X\setminus\{X_i\}$ and an integer $M\ge1$ satisfy the fill bound in \eqref{eq:ext12-fill} for every $\ell\ge0$. Let $\ell\ge\ell_0$ with $\rho:=\rho_\ell\le1$, put $r:=r_\ell$, and let $\eta$ be the cutoff above with this $z$ and $\rho$. Then $\eta u\in H^s(\T^d)$ and
+\[
+E(\eta u)\le C_\eta\,\frac r\rho\,E(u).
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:ext12-energy}(d), $\eta u,\eta^2u\in H^s(\T^d)$. Since $\eta(X_i)=0$ and $u$ vanishes on $X\setminus\{X_i\}$, $\eta^2u$ vanishes on $X$, so \eqref{eq:ext12-orth} gives
+\begin{equation}
+\label{eq:ext12-orth2}
+E(u,\eta^2u)=0 .
+\end{equation}
+For $0\le j\le m$ and $t\in\{1,2\}$ define $R^{(t)}_j:=D^j(\eta^tu)-\eta^tD^ju$ and $T_j:=D^j(\eta^2u)-\eta^2D^ju-2\eta R^{(1)}_j$. By the Leibniz rule, for $|I|=j$, $(R^{(t)}_j)_I=\sum_{\emptyset\ne P\subseteq\{1,\dots,j\}}\partial_{I_P}(\eta^t)\,\partial_{I_{P^c}}u$, where $I_P$ is the subsequence of $I$ in the positions $P$; and, since $\partial_{I_P}(\eta^2)=2\eta\,\partial_{I_P}\eta+\sum_{\emptyset\ne P'\subsetneq P}\partial_{I_{P'}}\eta\,\partial_{I_{P\setminus P'}}\eta$ for $P\ne\emptyset$, every term of $(T_j)_I$ contains derivatives of $\eta$ of total order at least two. Hence, pointwise,
+\[
+|R^{(t)}_j|\le C\sum_{b=1}^j\rho^{-b}|D^{j-b}u|\,\mathbf 1_{\Sigma_\rho},\qquad |T_j|\le C\sum_{b=2}^j\rho^{-b}|D^{j-b}u|\,\mathbf 1_{\Sigma_\rho}.
+\]
+Since $\ell\ge\ell_0$ and $\rho_\ell\le1<D_{\T}$, \cref{lem:ext12-good} applies at scale $\ell$; with $r\le\varepsilon\rho\le\rho$ and $r<1$ it gives
+\begin{equation}
+\label{eq:ext12-RT}
+\|R^{(t)}_j\|_{L^2}\le Cr^{s-j}\frac r\rho E(u)^{1/2},\qquad \|T_j\|_{L^2}\le Cr^{s-j}\Bigl(\frac r\rho\Bigr)^2E(u)^{1/2},
+\end{equation}
+because $\rho^{-b}r^{s-j+b}=r^{s-j}(r/\rho)^b\le r^{s-j}(r/\rho)$ for $b\ge1$, and similarly with $(r/\rho)^2$ for $b\ge2$.
+
+\emph{Case $s=m$ ($d$ odd).} Pointwise, $D^j(\eta u)=\eta D^ju+R^{(1)}_j$ and $D^j(\eta^2u)=\eta^2D^ju+2\eta R^{(1)}_j+T_j$, so
+\[
+|D^j(\eta u)|^2-D^ju\cdot D^j(\eta^2u)=|R^{(1)}_j|^2-D^ju\cdot T_j .
+\]
+Multiplying by $c_j$, integrating, summing over $j$ and using \cref{lem:ext12-energy}(c) and \eqref{eq:ext12-orth2},
+\[
+E(\eta u)=\sum_{j=0}^mc_j\int_{\T^d}\bigl(|R^{(1)}_j|^2-D^ju\cdot T_j\bigr).
+\]
+By \eqref{eq:ext12-RT} and $r<1$, $\int|R^{(1)}_j|^2\le C(r/\rho)^2E(u)$. As $T_j$ is supported in $B(z,3\rho)$, $|\int D^ju\cdot T_j|\le\|D^ju\|_{L^2(B(z,3\rho))}\|T_j\|_{L^2}$; for $j<s$, \cref{lem:ext12-good} bounds the first factor by $Cr^{s-j}E(u)^{1/2}$, and for $j=m=s$ by $E(u)^{1/2}$ (\cref{lem:ext12-energy}(b)). Hence $E(\eta u)\le C(r/\rho)^2E(u)\le C(r/\rho)E(u)$.
+
+\emph{Case $s=m+\frac12$ ($d$ even).} Write $w_j:=D^ju$, with components $w_I\in H^{1/2}(\T^d)$. For $v\in H^{1/2}(\T^d)$, \cref{lem:ext12-energy}(d) gives $\eta v,\eta^2v\in H^{1/2}(\T^d)$. Apply \cref{lem:ext12-jump}(b) to $\mathcal B(\eta v,\eta v)$ and to $\mathcal B(v,\eta^2v)$: the terms $\kappa\int\eta^2v^2$ cancel, all double integrals converge absolutely, and
+\[
+\bigl(\eta(x)v(x)-\eta(y)v(y)\bigr)^2-\bigl(v(x)-v(y)\bigr)\bigl(\eta^2(x)v(x)-\eta^2(y)v(y)\bigr)=v(x)v(y)\bigl(\eta(x)-\eta(y)\bigr)^2 .
+\]
+Therefore
+\[
+\mathcal B(\eta v,\eta v)=\mathcal B(v,\eta^2v)+\frac12\iint W_\kappa(x-y)\,v(x)v(y)\bigl(\eta(x)-\eta(y)\bigr)^2dx\,dy .
+\]
+Apply this with $v=w_I$, multiply by $c_j$ and sum over $|I|=j\le m$. Since $\eta^2w_j=D^j(\eta^2u)-R^{(2)}_j$, \cref{lem:ext12-energy}(c) and \eqref{eq:ext12-orth2} give $\sum_jc_j\mathcal B(w_j,\eta^2w_j)=E(u,\eta^2u)-\sum_jc_j\mathcal B(w_j,R^{(2)}_j)=-\sum_jc_j\mathcal B(w_j,R^{(2)}_j)$, and so
+\begin{equation}
+\label{eq:ext12-halfid}
+\sum_{j=0}^mc_j\|\eta w_j\|_{\mathcal B}^2=-\sum_{j=0}^mc_j\mathcal B(w_j,R^{(2)}_j)+\frac12\sum_{j=0}^mc_j\mathcal J_j,\qquad \mathcal J_j:=\sum_{|I|=j}\iint W_\kappa(x-y)\,w_I(x)w_I(y)\bigl(\eta(x)-\eta(y)\bigr)^2 .
+\end{equation}
+
+\emph{The remainder terms.} For $v\in H^1(\T^d)$, Cauchy--Schwarz in the Fourier series gives $\|v\|_{\mathcal B}^2\le\|v\|_{L^2}\bigl(\kappa^2\|v\|_{L^2}^2+\|\nabla v\|_{L^2}^2\bigr)^{1/2}$. The components of $R^{(t)}_j$ are sums of products of a derivative of $\eta^t$ of order $b\ge1$ with a derivative of $u$ of order $j-b\le m-1$, hence lie in $H^1(\T^d)$; their gradients consist of terms $D^{b+1}(\eta^t)\otimes D^{j-b}u$ and $D^b(\eta^t)\otimes D^{j-b+1}u$, supported in $\Sigma_\rho$, with $j-b+1\le m<s$. By \cref{lem:ext12-good}, $\|\nabla R^{(t)}_j\|_{L^2}\le C\sum_{b=1}^j(\rho^{-b-1}r^{s-j+b}+\rho^{-b}r^{s-j+b-1})E(u)^{1/2}\le Cr^{s-j-1}(r/\rho)E(u)^{1/2}$, and $\kappa\|R^{(t)}_j\|_{L^2}$ obeys the same bound by \eqref{eq:ext12-RT} and $r<1$. Thus
+\[
+\|R^{(t)}_j\|_{\mathcal B}^2\le Cr^{2(s-j)-1}(r/\rho)^2E(u)\le C(r/\rho)^2E(u),
+\]
+because $2(s-j)-1\ge0$ and $r<1$. Since $\sum_jc_j\|w_j\|_{\mathcal B}^2=E(u)$ and $c_j>0$, Cauchy--Schwarz for $\mathcal B$ gives $|\mathcal B(w_j,R^{(2)}_j)|\le c_j^{-1/2}E(u)^{1/2}\|R^{(2)}_j\|_{\mathcal B}\le C(r/\rho)E(u)$.
+
+\emph{The jump terms.} Let $\omega_\eta(x):=\int_{\T^d}W_\kappa(x-y)(\eta(x)-\eta(y))^2dy$. As $W_\kappa$ is even and $|w_I(x)w_I(y)|\le\frac12(w_I(x)^2+w_I(y)^2)$, $|\mathcal J_j|\le\int\omega_\eta|w_j|^2$. By \cref{lem:ext12-jump}(a), \eqref{eq:ext12-lip} and polar coordinates in the chart about $x$,
+\[
+\omega_\eta(x)\le C\int_{|y|\le D_{\T}}|y|^{-d-1}\min(1,|y|^2/\rho^2)\,dy\le C\Bigl(\int_0^\rho\rho^{-2}d\tau+\int_\rho^\infty\tau^{-2}d\tau\Bigr)=\frac C\rho .
+\]
+If $\operatorname{dist}(x,z)\ge4\rho$, then $\eta(x)=1$, so only $y\in B(z,2\rho)$ contribute, and for these $\operatorname{dist}(x,y)\ge\operatorname{dist}(x,z)/2$; hence $\omega_\eta(x)\le C\rho^d\operatorname{dist}(x,z)^{-d-1}$. Split $\T^d$ into $B(z,4\rho)$ and the annuli $\mathcal A_{\ell'}:=\{\rho_{\ell'}\le\operatorname{dist}(x,z)<2\rho_{\ell'}\}$, $\ell'\ge\ell+2$, of which only those with $\rho_{\ell'}<D_{\T}$ have positive measure. Since $B(z,4\rho)\subset B(z,3\rho_{\ell+1})$, $\rho_{\ell+1}\le2<D_{\T}$, and $\mathcal A_{\ell'}\subset B(z,3\rho_{\ell'})$, \cref{lem:ext12-good} at the scales $\ell+1$ and $\ell'$, together with $2(s-j)\ge1$ and $r_{\ell'}<1$, gives
+\[
+|\mathcal J_j|\le CE(u)\Bigl[\frac{r_{\ell+1}}\rho+\sum_{\ell'\ge\ell+2}\rho^d\rho_{\ell'}^{-d-1}r_{\ell'}\Bigr]
+\le C\frac{E(u)}\rho\Bigl[r_{\ell+1}+\sum_{a\ge2}2^{-a(d+1)}r_{\ell+a}\Bigr]\le C\frac r\rho E(u),
+\]
+where $r_{\ell+a}/r_\ell=((\ell+a+M)/(\ell+M))^{1/d}\le1+a$ was used.
+
+\emph{Conclusion.} By \eqref{eq:ext12-halfid}, $\sum_jc_j\|\eta w_j\|_{\mathcal B}^2\le C(r/\rho)E(u)$. Finally $D^j(\eta u)=\eta w_j+R^{(1)}_j$, so \cref{lem:ext12-energy}(c) gives $E(\eta u)\le2\sum_jc_j\bigl(\|\eta w_j\|_{\mathcal B}^2+\|R^{(1)}_j\|_{\mathcal B}^2\bigr)\le C(r/\rho)E(u)$.
+\end{proof}
+
+\paragraph{Step 6: localisation of the cardinal functions.}
+Put $p_d:=(d+2)/d$.
+
+\begin{lemma}[Localisation]
+\label{lem:ext12-loc}
+In the setting of \cref{lem:ext12-cutoff} (distinct $X$, $z=X_i$, $u=\psi_i$, and $Z\subset X\setminus\{X_i\}$, $M\ge1$ satisfying the fill bound in \eqref{eq:ext12-fill} for every $\ell\ge0$),
+\[
+\|\psi_i\|_{L^2(\T^d)}^2\le C_{\mathrm L}\,L^{d+1}M^{p_d}\,E(\psi_i).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u=\psi_i$ and $\ell_2:=\ell_0+\ell_1$. By \eqref{eq:ext12-scales}, $r_{\ell_2}\le\varepsilon\rho_{\ell_2}$ and $\ell_2+M\le C_\diamond M$.
+
+\emph{Inner ball.} Let $\Omega:=B(z,\rho_{\ell_2})$ (possibly all of $\T^d$) and $r:=r_{\ell_2}$. If $r<r_*$, then $\Omega_{c_*r}\subset\overline B(z,\rho_{\ell_2}+c_*\varepsilon\rho_{\ell_2})\subset\overline B(z,8\rho_{\ell_2})$, where $\operatorname{dist}(\cdot,Z)\le r$; \cref{lem:ext12-sampling} with $j=0$ and \eqref{eq:ext12-SE} give $\|u\|_{L^2(\Omega)}^2\le C_{\mathrm S}C_Ar^{2s}E(u)$. If $r\ge r_*$, then \cref{lem:ext12-energy}(b) gives $\|u\|_{L^2(\T^d)}^2\le\kappa^{-2s}E(u)\le\kappa^{-2s}r_*^{-2s}r^{2s}E(u)$. In both cases
+\[
+\|u\|_{L^2(\Omega)}^2\le Cr_{\ell_2}^{2s}E(u)=C(\gamma L)^{d+1}(\ell_2+M)^{(d+1)/d}E(u)\le CL^{d+1}M^{(d+1)/d}E(u).
+\]
+
+\emph{Annuli.} Every $x$ with $\operatorname{dist}(x,z)\ge\rho_{\ell_2}$ lies in some $\mathcal A_\ell:=\{\rho_\ell\le\operatorname{dist}(x,z)<2\rho_\ell\}$ with $\ell\ge\ell_2$, and $\mathcal A_\ell$ is a null set unless $\rho_\ell<D_{\T}$. Fix such $\ell$ and put $U_\ell:=\{\rho_\ell/2\le\operatorname{dist}(x,z)\le3\rho_\ell\}$. Then $r_\ell\le\varepsilon\rho_\ell<\varepsilon D_{\T}<r_*$ and $c_*r_\ell\le\rho_\ell/2$, so $(\mathcal A_\ell)_{c_*r_\ell}\subset U_\ell\subset\overline B(z,8\rho_\ell)$, where $\operatorname{dist}(\cdot,Z)\le r_\ell$. \Cref{lem:ext12-sampling} with $j=0$ gives
+\[
+\|u\|_{L^2(\mathcal A_\ell)}^2\le C_{\mathrm S}r_\ell^{2s}\,\mathcal S(u;U_\ell)^2 .
+\]
+Let $\iota:=\ell-\ell_1\ge\ell_0$. Then $\rho_\iota=2^{-\ell_1}\rho_\ell<2^{-\ell_1}D_{\T}\le1$, and the cutoff $\eta_\iota:=\chi(\operatorname{dist}(\cdot,z)/\rho_\iota)$ equals $1$ outside $B(z,2\rho_\iota)$, where $2\rho_\iota\le\rho_\ell/4$ because $\ell_1\ge3$. Thus $\eta_\iota u=u$ on the open set $\{\operatorname{dist}(x,z)>\rho_\ell/4\}\supset U_\ell$, so $D^m(\eta_\iota u)=D^mu$ almost everywhere on $U_\ell$ and $\mathcal S(u;U_\ell)=\mathcal S(\eta_\iota u;U_\ell)$. By \eqref{eq:ext12-SE} and \cref{lem:ext12-cutoff} at scale $\iota$,
+\[
+\mathcal S(u;U_\ell)^2\le C_AE(\eta_\iota u)\le C_AC_\eta\frac{r_\iota}{\rho_\iota}E(u),\qquad \frac{r_\iota}{\rho_\iota}=\gamma(\iota+M)^{1/d}2^{-\iota}\le\gamma2^{\ell_1}(\ell+M)^{1/d}2^{-\ell}.
+\]
+With $r_\ell^{2s}=(\gamma L)^{d+1}(\ell+M)^{(d+1)/d}$ this yields
+\[
+\|u\|_{L^2(\mathcal A_\ell)}^2\le CL^{d+1}2^{-\ell}(\ell+M)^{p_d}E(u).
+\]
+
+\emph{Summation.} Since $\ell+M\le M(\ell+1)$, $\sum_{\ell\ge0}2^{-\ell}(\ell+M)^{p_d}\le M^{p_d}\sum_{\ell\ge0}2^{-\ell}(\ell+1)^{p_d}\le CM^{p_d}$. Adding the inner ball and using $M^{(d+1)/d}\le M^{p_d}$ proves the lemma.
+\end{proof}
+
+\paragraph{Step 7: energy of the cardinal functions.}
+For distinct $X$ let $\delta_i:=\min_{i'\ne i}\operatorname{dist}(X_i,X_{i'})$ and $t_i:=\min(L,\delta_i/2)$.
+
+\begin{lemma}[Competitor bound]
+\label{lem:ext12-competitor}
+$E(\psi_i)\le C_\phi\,t_i^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Fix $\phi\in C_c^\infty(B(0,1))$ with $\phi(0)=1$, and write $t:=t_i\le L<1$. Let $g(x):=\phi((x-X_i)/t)$ in the chart about $X_i$, extended by zero; $g$ is smooth on $\T^d$, $g(X_i)=1$, and $g(X_{i'})=0$ for $i'\ne i$ because $\operatorname{dist}(X_i,X_{i'})\ge\delta_i\ge2t$. By the minimality in \cref{lem:ext12-kernel}(c), $E(\psi_i)\le E(g)$. With $\hat\phi(\xi):=\int_{\mathbb R^d}\phi(y)e^{-i\xi\cdot y}dy$ and a lift $\tilde X_i\in\mathbb R^d$ of $X_i$, one has $\hat g_k=V_{\T}^{-1}t^de^{-ik\cdot\tilde X_i}\hat\phi(tk)$, and $|\hat\phi(\xi)|\le C(1+|\xi|)^{-(d+1)}$ since $\phi$ is a Schwartz function. With $\kappa_1:=\max(\kappa,1)$ and $t\le1$, $\kappa^2+|k|^2\le\kappa_1^2(1+|k|^2)\le\kappa_1^2t^{-2}(1+t|k|)^2$. Hence, as $2(d+1)-2s=d+1$,
+\[
+E(g)=V_{\T}\sum_k(\kappa^2+|k|^2)^s|\hat g_k|^2\le Ct^{2d-2s}\sum_k(1+t|k|)^{-(d+1)} .
+\]
+The cube $[-R,R]^d$ contains at most $(2R+1)^d$ lattice points. The set $\{|k|<1/t\}$ thus has at most $(3/t)^d$ points, each contributing at most $1$; for $a\ge1$ the shell $\{2^{a-1}/t\le|k|<2^a/t\}$ has at most $(3\cdot2^a/t)^d$ points, each contributing at most $2^{-(a-1)(d+1)}$. Summing, $\sum_k(1+t|k|)^{-(d+1)}\le Ct^{-d}$, and therefore $E(\psi_i)\le E(g)\le Ct^{d-2s}=Ct^{-1}$.
+\end{proof}
+
+\paragraph{Step 8: conclusion of the proof.}
+Let $n\ge2$ and fix $i$. Condition on $X_i$. The remaining points $Z:=X\setminus\{X_i\}$ are $n-1\ge n/2$ independent uniform points, independent of $X_i$. \Cref{lem:ext12-fill} with $z=X_i$ therefore provides an integer $M\ge1$, a measurable function of $(X_i,Z)$, such that the fill bound in \eqref{eq:ext12-fill} holds for every $\ell\ge0$ and
+\[
+\E\bigl[M^{3p_d}\mid X_i\bigr]\le C .
+\]
+Almost surely the points are distinct, and then \cref{lem:ext12-loc,lem:ext12-competitor} give
+\begin{equation}
+\label{eq:ext12-psi}
+\|\psi_i\|_{L^2(\T^d)}^2\le CL^{d+1}M^{p_d}\,t_i^{-1}.
+\end{equation}
+
+\emph{Moments of $t_i$.} For $0<\tau\le L$ one has $\{t_i<\tau\}=\{\delta_i<2\tau\}$, and a union bound over the other $n-1$ points gives $\P(t_i<\tau\mid X_i)\le n|B_1|(2\tau)^d/V_{\T}=:C_1n\tau^d$. Since $t_i\le L$, the layer-cake formula and the substitution $\tau=\lambda^{-2/3}$ give
+\[
+\E\bigl[t_i^{-3/2}\mid X_i\bigr]\le L^{-3/2}+\int_{L^{-3/2}}^\infty\P\bigl(t_i<\lambda^{-2/3}\mid X_i\bigr)d\lambda\le L^{-3/2}+C_1n\int_{L^{-3/2}}^\infty\lambda^{-2d/3}d\lambda=L^{-3/2}\Bigl(1+\frac{C_1nL^d}{2d/3-1}\Bigr),
+\]
+which is at most $CL^{-3/2}$ because $2d/3>1$ for $d\ge2$ and $nL^d=1$. The exponent $3/2$ is chosen below $d$; for $d=2$ the exponent $2$ would give a divergent integral.
+
+\emph{Expectation.} By H\"older's inequality with exponents $3$ and $3/2$, which requires no independence between $M$ and $t_i$,
+\[
+\E\bigl[M^{p_d}t_i^{-1}\mid X_i\bigr]\le\E\bigl[M^{3p_d}\mid X_i\bigr]^{1/3}\,\E\bigl[t_i^{-3/2}\mid X_i\bigr]^{2/3}\le CL^{-1}.
+\]
+Together with \eqref{eq:ext12-psi}, $\E\|\psi_i\|_{L^2(\T^d)}^2\le CL^d=C/n$. By \cref{lem:ext12-kernel}(d) and the tower property for the nonnegative variable $R_n$,
+\[
+\E R_n=\E\bigl[\E[R_n\mid X]\bigr]=V_{\T}^{-1}\sum_{i=1}^n\E\|\psi_i\|_{L^2(\T^d)}^2\le C_{d,\kappa},
+\]
+where $C_{d,\kappa}<\infty$ depends only on $d$ and $\kappa$ (through the fixed auxiliary choices), and not on $n\ge2$ or on the law of the labels beyond the stated second-moment assumptions.
+
+\emph{Medians.} If $\mu$ is a median of $R_n$ and $\mu>3C_{d,\kappa}$, then Markov's inequality gives $\frac12\le\P(R_n\ge\mu)\le\E R_n/\mu<\frac13$, a contradiction. Hence every median of $R_n$ is at most $3C_{d,\kappa}$. This proves \cref{thm:ext-nu12}. \qed
+
+\paragraph{Remarks on scope.}
+The argument proves upper bounds only. In the case of odd $d$ the cutoff estimate holds with the stronger factor $(r/\rho)^2$, but the factor $r/\rho$ suffices for the summation in \cref{lem:ext12-loc} in both parities. The Gaussianity of the labels is not used; only $\E y_i=0$, $\E y_iy_{i'}=\delta_{ii'}$ and independence from the design enter, through \cref{lem:ext12-kernel}(d).
