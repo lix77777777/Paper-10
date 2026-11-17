@@ -1,0 +1,77 @@
+\section{Additional numerical tables}
+\label{app:extra-numerics}
+
+This appendix records the Monte Carlo table for the one-dimensional L\'evy comparison, the three-dimensional Mat\'ern table, and the two-dimensional exact-risk all-seed medians discussed in \cref{sec:experiments}.
+
+\paragraph{Phase-diagram notes.}
+The descriptive numbers shown in \cref{fig:phase} and not proved elsewhere are recorded here. In $d=1$, $\nu=5/2$, a log--log OLS slope of the exact-risk median versus $n$ on $n\in[50,400]$ with $12$ seeds equals $1.35$. In $d=2$, $\nu=1/2$, an exact-risk OLS slope versus $\ln n$ equals $0.030$; the all-seed medians themselves are $0.414$ at $n=4000$ and $0.417$ at $n=8000$ (\cref{tab:d2-allseed}), and \cref{app:general-ext} gives only an upper bound in this cell. In $d=2$, $\nu=5/2$, the residual gate fails at $n=2000$ and $n=4000$. These entries are numerical descriptions, not theorems.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/mc_levy.pdf}
+\caption{The one-dimensional L\'evy limit versus periodic-cubic Monte Carlo. Left: empirical medians of $R_n/n$ with bootstrap $95\%$ intervals, and the predicted median $\hat\lambda=0.39543$ (the grey band is the empirical $95\%$ interval $0.3924$--$0.3985$ for $\hat\lambda$ itself). Right: predicted L\'evy quantiles versus combined Monte Carlo at $n=3200$ and $n=6400$ ($8000$ seeds in total at each $n$).}
+\label{fig:mc}
+\end{figure*}
+
+
+\begin{table}[t]
+\caption{High-seed periodic-cubic Monte Carlo of $R_n/n$, versus the predicted L\'evy law with median $0.39543$, $q_{10}=0.0665$, $q_{25}=0.1359$, $q_{75}=1.772$, and $\P(\Lambda>1)=0.3285$. Intervals are bootstrap $95\%$ intervals for the median. The $n=3200$ and $n=6400$ rows have $8000$ seeds in total, obtained by combining two independent streams ($2000+6000$ at $n=3200$, $1500+6500$ at $n=6400$). A recomputation of the stored samples reproduced them with absolute difference $0$. Empirical $q_{75}$ at these two rows is $1.792$ and $1.755$.}
+\label{tab:mc}
+\vskip 0.1in
+\centering
+\begin{tabular}{rccccccc}
+\toprule
+$n$ & seeds & median & $95\%$ CI & $q_{10}$ & $q_{25}$ & $q_{75}$ & $\P(>1)$ \\
+\midrule
+$400$ & $2000$ & $0.4326$ & $(0.3784,0.4690)$ & $0.0742$ & $0.1530$ & $2.093$ & $0.344$ \\
+$800$ & $2000$ & $0.3851$ & $(0.3493,0.4290)$ & $0.0720$ & $0.1396$ & $1.800$ & $0.318$ \\
+$1600$ & $1500$ & $0.3636$ & $(0.3147,0.4149)$ & $0.0704$ & $0.1401$ & $1.810$ & $0.329$ \\
+$3200$ & $8000$ & $0.4041$ & $(0.3848,0.4247)$ & $0.0681$ & $0.1392$ & $1.792$ & $0.330$ \\
+$6400$ & $8000$ & $0.3877$ & $(0.3699,0.4106)$ & $0.0670$ & $0.1346$ & $1.755$ & $0.327$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Dimension $3$, periodised Mat\'ern, $\kappa=3$, random points on $\T^3$, Monte Carlo risk from $8000$ test points, versus the frozen eigenframework prediction. $R_{\mathrm{med}}$ is the ratio of the measured median to the prediction. At $n=4000$ one has $k=2$ seeds, so the mean and median coincide.}
+\label{tab:d3}
+\vskip 0.1in
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$\nu$ & $n$ & $k$ & mean & median & pred & $R_{\mathrm{med}}$ \\
+\midrule
+$1/2$ & $1000$ & $4$ & $0.1711$ & $0.1702$ & $0.173$ & $0.984$ \\
+$1/2$ & $2000$ & $4$ & $0.1980$ & $0.1995$ & $0.217$ & $0.919$ \\
+$1/2$ & $4000$ & $2$ & $0.2261$ & $0.2261$ & $0.254$ & $0.890$ \\
+$3/2$ & $1000$ & $4$ & $0.6780$ & $0.6713$ & $0.671$ & $1.000$ \\
+$3/2$ & $2000$ & $4$ & $0.7695$ & $0.7734$ & $0.774$ & $0.999$ \\
+$3/2$ & $4000$ & $2$ & $0.8223$ & $0.8223$ & $0.849$ & $0.969$ \\
+$5/2$ & $1000$ & $4$ & $1.559$ & $1.562$ & $1.196$ & $1.306$ \\
+$5/2$ & $2000$ & $4$ & $1.837$ & $1.852$ & $1.346$ & $1.376$ \\
+$5/2$ & $4000$ & $2$ & $1.860$ & $1.860$ & $1.454$ & $1.279$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Exact $c^\top Mc$ risk for periodised Mat\'ern on $\T^2$, $\kappa=3$, float64 with eight refinement steps, new seeds $3000+$. The primary summary is the all-seed median. The residual gate $\mathrm{relres}<10^{-10}$ is a sensitivity only: it leaves $2/16$ valid seeds at $n=4000$ and $0/8$ at $n=6000$ and $n=8000$. The $n=4000$ all-seed median therefore rests on $14$ of $16$ seeds that fail the gate. The gate selects against close-pair designs and may bias valid-only medians downward. The $n=8000$, $\nu=3/2$ series includes one unresolved spike of risk $246.66$; the median of the other seven seeds is $3.435$. Values at $n\ge 4000$ are not numerically certified, and the rise after $n=4000$ is not interpreted as evidence for or against the logarithmic law of \cref{thm:d2}.}
+\label{tab:d2-allseed}
+\vskip 0.1in
+\centering
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & $\nu$ & seeds & all-seed median & valid ($<10^{-10}$) & valid median \\
+\midrule
+$2000$ & $3/2$ & $16$ & $2.2387$ & $14/16$ & $2.1977$ \\
+$4000$ & $3/2$ & $16$ & $2.3984$ & $2/16$ & $2.2589$ \\
+$6000$ & $3/2$ & $8$ & $3.0304$ & $0/8$ & --- \\
+$8000$ & $3/2$ & $8$ & $3.5770$ & $0/8$ & --- \\
+$4000$ & $1/2$ & $4$ & $0.4143$ & $4/4$ & $0.4143$ \\
+$8000$ & $1/2$ & $4$ & $0.4171$ & $4/4$ & $0.4171$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
