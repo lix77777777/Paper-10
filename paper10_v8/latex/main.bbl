@@ -1,0 +1,123 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Barzilai \& Shamir(2024)Barzilai and Shamir]{barzilai2024}
+Barzilai, D. and Shamir, O.
+\newblock Generalization in kernel regression under realistic assumptions.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  3096--3132. PMLR, 2024.
+
+\bibitem[Beaglehole et~al.(2023)Beaglehole, Belkin, and Pandit]{beaglehole2022}
+Beaglehole, D., Belkin, M., and Pandit, P.
+\newblock On the inconsistency of kernel ridgeless regression in fixed
+  dimensions.
+\newblock \emph{SIAM Journal on Mathematics of Data Science}, 5\penalty0
+  (4):\penalty0 854--872, 2023.
+
+\bibitem[Belkin et~al.(2018)Belkin, Hsu, and Mitra]{belkin2018}
+Belkin, M., Hsu, D., and Mitra, P.
+\newblock Overfitting or perfect fitting? risk bounds for classification and
+  regression rules that interpolate.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+
+\bibitem[Brenner \& Scott(2008)Brenner and Scott]{brenner2008}
+Brenner, S.~C. and Scott, L.~R.
+\newblock \emph{The Mathematical Theory of Finite Element Methods}, volume~15
+  of \emph{Texts in Applied Mathematics}.
+\newblock Springer, third edition, 2008.
+
+\bibitem[Buchholz(2022)]{buchholz2022}
+Buchholz, S.
+\newblock Kernel interpolation in {S}obolev spaces is not consistent in low
+  dimensions.
+\newblock In \emph{Proceedings of the Thirty-Fifth Conference on Learning
+  Theory}, volume 178 of \emph{Proceedings of Machine Learning Research}, pp.\
+  3410--3440. PMLR, 2022.
+
+\bibitem[Cheng et~al.(2024)Cheng, Lucchi, Kratsios, and Belius]{cheng2024}
+Cheng, T.~S., Lucchi, A., Kratsios, A., and Belius, D.
+\newblock Characterizing overfitting in kernel ridgeless regression through the
+  eigenspectrum.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  8141--8162. PMLR, 2024.
+
+\bibitem[Di~Nezza et~al.(2012)Di~Nezza, Palatucci, and Valdinoci]{dinezza2012}
+Di~Nezza, E., Palatucci, G., and Valdinoci, E.
+\newblock Hitchhiker's guide to the fractional {S}obolev spaces.
+\newblock \emph{Bulletin des Sciences Math{\'e}matiques}, 136\penalty0
+  (5):\penalty0 521--573, 2012.
+
+\bibitem[Haas et~al.(2023)Haas, Holzm{\"u}ller, von Luxburg, and
+  Steinwart]{haas2023}
+Haas, M., Holzm{\"u}ller, D., von Luxburg, U., and Steinwart, I.
+\newblock Mind the spikes: Benign overfitting of kernels and neural networks in
+  fixed dimension.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Hangelbroek et~al.(2010)Hangelbroek, Narcowich, and
+  Ward]{hangelbroek2010}
+Hangelbroek, T., Narcowich, F.~J., and Ward, J.~D.
+\newblock Kernel approximation on manifolds {I}: Bounding the {L}ebesgue
+  constant.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 42\penalty0
+  (4):\penalty0 1732--1760, 2010.
+
+\bibitem[Joshi et~al.(2024)Joshi, Vardi, and Srebro]{joshi2024}
+Joshi, N., Vardi, G., and Srebro, N.
+\newblock Noisy interpolation learning with shallow univariate {R}e{LU}
+  networks.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Mallinar et~al.(2022)Mallinar, Simon, Abedsoltan, Pandit, Belkin, and
+  Nakkiran]{mallinar2022}
+Mallinar, N., Simon, J.~B., Abedsoltan, A., Pandit, P., Belkin, M., and
+  Nakkiran, P.
+\newblock Benign, tempered, or catastrophic: Toward a refined taxonomy of
+  overfitting.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pp.\  1182--1195, 2022.
+
+\bibitem[Narcowich \& Ward(1991)Narcowich and Ward]{narcowich1991}
+Narcowich, F.~J. and Ward, J.~D.
+\newblock Norms of inverses and condition numbers for matrices associated with
+  scattered data.
+\newblock \emph{Journal of Approximation Theory}, 64\penalty0 (1):\penalty0
+  69--94, 1991.
+
+\bibitem[Rakhlin \& Zhai(2019)Rakhlin and Zhai]{rakhlin2019}
+Rakhlin, A. and Zhai, X.
+\newblock Consistency of interpolation with {L}aplace kernels is a
+  high-dimensional phenomenon.
+\newblock In \emph{Proceedings of the Thirty-Second Conference on Learning
+  Theory}, volume~99 of \emph{Proceedings of Machine Learning Research}, pp.\
+  2595--2623. PMLR, 2019.
+
+\bibitem[Schaback(1995)]{schaback1995}
+Schaback, R.
+\newblock Error estimates and condition numbers for radial basis function
+  interpolation.
+\newblock \emph{Advances in Computational Mathematics}, 3:\penalty0 251--264,
+  1995.
+
+\bibitem[Tomasini et~al.(2022)Tomasini, Sclocchi, and Wyart]{tomasini2022}
+Tomasini, U.~M., Sclocchi, A., and Wyart, M.
+\newblock Failure and success of the spectral bias prediction for {L}aplace
+  kernel ridge regression: The case of low-dimensional data.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  21548--21583. PMLR, 2022.
+
+\bibitem[Wendland(2005)]{wendland2005}
+Wendland, H.
+\newblock \emph{Scattered Data Approximation}, volume~17 of \emph{Cambridge
+  Monographs on Applied and Computational Mathematics}.
+\newblock Cambridge University Press, 2005.
+
+\end{thebibliography}

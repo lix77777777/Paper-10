@@ -1,0 +1,246 @@
+\section{Proof of the one-dimensional results}
+\label{app:levy}
+
+\paragraph{Roadmap.}
+We prove \cref{thm:levy} first for the periodic cubic interpolant and then transfer it to the other kernels.
+\begin{enumerate}
+\item \emph{Exact coordinates} (\cref{lem:spacing,lem:hermite}). Starting the cyclic order at a sample point, the gaps are $2\pi(E_0,\dots,E_{n-1})/S_n$ with $E_i$ i.i.d.\ $\mathrm{Exp}(1)$ and $S_n=\sum_iE_i$. The cubic interpolant is determined by its vertex slopes, which solve a linear system whose off-diagonal part has $\ell^\infty$ norm $1/2$ for \emph{every} gap sequence. Hence the slope response to the source on gap $i$ decays like $2^{-\mathrm{dist}}$. The energy on each interval is an explicit quadratic form.
+\item \emph{Bulk removal} (\cref{lem:bulk}). The part of the interpolant driven by the endpoint values, and the slope field driven by gaps with $nE_i>M$, have expected squared norm $O(n)$ and $O(n^2/M)$, respectively. After division by $n^2$ only gaps with $nE_i\le M$ matter.
+\item \emph{One collapsed gap} (\cref{lem:collapsed}). When one gap shrinks to $0$, the slope response converges to the bounded solution of a half-line recurrence on each side. Its energy is the random variable $A$ of \cref{thm:levy}.
+\item \emph{Localisation and Poisson limit} (\cref{lem:localise,lem:poisson}). Truncating each response to $K$ neighbours costs $O(K4^{-K})$ in energy. The rare gaps $nE_i\in[\varepsilon,M]$, with their local spacings and label differences as marks, converge to a marked Poisson process of rate $du$.
+\item \emph{Convergence and identification} (\cref{lem:energy-limit,lem:identify}). The cubic energy divided by $n^2$ converges to $\sum_\ell A_\ell D_\ell^2/U_\ell^2$, and its Laplace transform is $\exp(-2a\sqrt s)$.
+\item \emph{Transfer} (\cref{lem:transfer}). A variational perturbation estimate shows that the Mat\'ern and $(1+k^4)^{-1}$ interpolants differ from the cubic one by a relative $L^2$ error $O_{\mathbb P}(\log^3n/n)$.
+\end{enumerate}
+\emph{Probability budget.} Only four kinds of exceptional events occur: a gap with $nE_i<\varepsilon$ (probability at most $\varepsilon$); more than $N^\star$ rare gaps (probability at most $M/N^\star$); overlapping finite-range responses (probability $O_{K,M}(1/n)$); and Markov bounds for the discarded fields. They are removed in the order $n\to\infty$, then $K\to\infty$ and $N^\star\to\infty$, then $\varepsilon\to0$ and $M\to\infty$.
+
+\subsection{Exact coordinates}
+
+\begin{lemma}[Spacing coordinates and spline slopes]
+\label{lem:spacing}
+Let $E_0,\dots,E_{n-1}$ be i.i.d.\ $\mathrm{Exp}(1)$, $S_n=\sum_iE_i$, and consider a circle of length $S_n$ whose consecutive vertices are separated by $E_0,\dots,E_{n-1}$ and carry i.i.d.\ $\mathcal N(0,1)$ values $Y_i$. Let $g_n$ be the periodic cubic interpolant on this circle. Then, for the cubic interpolant on $\T$,
+\begin{equation}\label{eq:A-dist}
+\frac{R_n}{n}\ \stackrel d=\ \frac{\|g_n\|_{L^2(0,S_n)}^2}{nS_n}.
+\end{equation}
+Write $\Delta_i=Y_{i+1}-Y_i$, $d_i=\Delta_i/E_i$, let $s_i=g_n'$ at vertex $i$ (cyclic indices), and set $a_i=E_i/(E_{i-1}+E_i)$, $b_i=E_{i-1}/(E_{i-1}+E_i)$. Then
+\begin{equation}\label{eq:A-slopes}
+s_i+\tfrac{a_i}{2}s_{i-1}+\tfrac{b_i}{2}s_{i+1}=\tfrac32(a_id_{i-1}+b_id_i).
+\end{equation}
+If $F$ denotes the off-diagonal part of the matrix on the left, then $\|F\|_{\ell^\infty\to\ell^\infty}=\frac12$ and $(I+F)^{-1}=\sum_{r\ge0}(-F)^r$.
+\end{lemma}
+
+\begin{proof}
+The gaps between the order statistics measured from the fixed origin are not exchangeable, because the gap containing a fixed point is length-biased. Instead, start the cyclic order at the sample point $X_1$. The risk is invariant under rotations of $\T$ and cyclic relabelling, so this does not change the law of $R_n$. Given $X_1$, the other $n-1$ points are i.i.d.\ uniform; their order statistics have constant density on the ordered simplex, and the map to the $n$ circular spacings (including the gap from the last point back to $X_1$) has Jacobian $1$. Hence the spacings are uniform on $\{s_i>0:\sum_is_i=2\pi\}$, i.e.\ equal in law to $2\pi(E_0,\dots,E_{n-1})/S_n$. The labels are i.i.d.\ and independent of the design, so they remain i.i.d.\ $\mathcal N(0,1)$ and independent of the spacings. Rescaling the circle of length $S_n$ by $2\pi/S_n$ multiplies $\int g_n^2$ by $2\pi/S_n$, and $R_n=\frac1{2\pi}\int f^2$; this gives \eqref{eq:A-dist}.
+
+On an interval of length $h$ with endpoint slopes $s_{\rm l},s_{\rm r}$ and value increment $\Delta$, the Hermite cubic has $p''(0)=6\Delta/h^2-(4s_{\rm l}+2s_{\rm r})/h$ and $p''(h)=-6\Delta/h^2+(2s_{\rm l}+4s_{\rm r})/h$. Equating second derivatives at each vertex and dividing by $4(E_{i-1}+E_i)/(E_{i-1}E_i)$ gives \eqref{eq:A-slopes}. Since $a_i+b_i=1$, each row of $F$ has absolute sum $1/2$, and the Neumann series converges.
+\end{proof}
+
+By linearity, $s=\sum_id_iv^{(i)}$ with $v^{(i)}=(I+F)^{-1}b^{(i)}$, where $b^{(i)}$ has entries $\frac32b_i$ at vertex $i$, $\frac32a_{i+1}$ at vertex $i+1$, and $0$ elsewhere. Multiplication by $F$ moves support by at most one vertex, and $\|b^{(i)}\|_\infty\le\frac32$, so with cyclic graph distance,
+\begin{equation}\label{eq:A-decay}
+|v^{(i)}_j|\le\tfrac32\sum_{r\ge\operatorname{dist}(j,\{i,i+1\})}2^{-r}= 3\cdot 2^{-\operatorname{dist}(j,\{i,i+1\})}.
+\end{equation}
+
+\begin{lemma}[Exact interval energy]
+\label{lem:hermite}
+Let $p$ be the cubic on $[0,h]$ with endpoint values $u,v$ and endpoint slopes $s,t$, and $z=(u,v,hs,ht)^\top$. Then
+\begin{equation}\label{eq:A-gram}
+\int_0^hp^2=\frac h{420}z^\top\!
+\begin{pmatrix}156&54&22&-13\\54&156&13&-22\\22&13&4&-3\\-13&-22&-3&4\end{pmatrix}\!z .
+\end{equation}
+The slope-only part equals $h^3Q(s,t)$ with $Q(s,t)=(2s^2-3st+2t^2)/210$, and $(s^2+t^2)/420\le Q(s,t)\le(s^2+t^2)/60$.
+\end{lemma}
+
+\begin{proof}
+Write $p(hx)=uH_{00}(x)+vH_{01}(x)+hsH_{10}(x)+htH_{11}(x)$ with $H_{00}=2x^3-3x^2+1$, $H_{01}=-2x^3+3x^2$, $H_{10}=x^3-2x^2+x$, $H_{11}=x^3-x^2$, and integrate the ten products over $[0,1]$. The slope block $\frac1{420}\bigl(\begin{smallmatrix}4&-3\\-3&4\end{smallmatrix}\bigr)$ has eigenvalues $1/420$ and $7/420=1/60$.
+\end{proof}
+
+Write $g_n=V_n+\mathcal H_E(s)$, where $V_n$ collects the value terms $uH_{00}+vH_{01}$ on every interval and $\mathcal H_E(s)$ the slope terms. By \eqref{eq:A-gram}, $\E\int_{\rm interval}(uH_{00}+vH_{01})^2=\frac{h}{420}(156+156)$ for independent standard values, so
+\begin{equation}\label{eq:A-values}
+\E\|V_n\|_2^2=\tfrac{26}{35}\,\E\textstyle\sum_iE_i=\tfrac{26}{35}n .
+\end{equation}
+
+\begin{lemma}[Removal of the bulk]
+\label{lem:bulk}
+For $M>0$, let $s^{>M}=\sum_{i:\,E_i>M/n}d_iv^{(i)}$. Then
+\begin{equation}\label{eq:A-bulk}
+\E\,\frac{\|\mathcal H_E(s^{>M})\|_2^2}{n^2}\le60\Bigl(\frac1n+\frac1M\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $k_{ji}=2^{-\operatorname{dist}(j,\{i,i+1\})}$; then $\sum_ik_{ji}\le4$ for every $j$. For any index set $J$, \eqref{eq:A-decay} and Cauchy--Schwarz give $|s^J_j|^2\le9(\sum_{i\in J}k_{ji}|d_i|)^2\le36\sum_{i\in J}k_{ji}d_i^2$. With \cref{lem:hermite},
+\[
+\|\mathcal H_E(s^J)\|_2^2\le\sum_jE_j^3\frac{(s_j^J)^2+(s_{j+1}^J)^2}{60}\le\frac35\sum_{i\in J}d_i^2\sum_jE_j^3(k_{ji}+k_{j+1,i}).
+\]
+For fixed $i$ the weights $k_{ji}+k_{j+1,i}$ sum over $j$ to at most $8$, and the weight at $j=i$ equals $2$. Take $J=\{i:E_i>M/n\}$. Distinct spacings are independent, $\E\Delta_i^2=2$, $\E E_j^3=6$, and $\E[E^{-2}\mathbf 1_{\{E>x\}}]\le\int_x^\infty t^{-2}dt=1/x$. The term $j=i$ contributes at most $\frac35\cdot2\cdot\E[\Delta_i^2E_i]=\frac{12}5$ per $i$, and the terms $j\ne i$ at most $\frac35\cdot8\cdot6\cdot2\cdot\frac nM$ per $i$. Summing over $i$ gives at most $\frac65n(2+48n/M)\le60(n+n^2/M)$.
+\end{proof}
+
+\subsection{The collapsed-gap response and localisation}
+
+\begin{lemma}[Response to one collapsed gap]
+\label{lem:collapsed}
+Consider two independent half-lines of i.i.d.\ $\mathrm{Exp}(1)$ spacings $(L_k^\pm)_{k\ge0}$ meeting at a gap of length $0$ between vertices $0$ and $1$. The limiting source response $v^{(0)}$ satisfies $v^{(0)}_0=v^{(0)}_1=1$, and on either side its outward slopes are $1,-w_1,w_2,-w_3,\dots$, where $w$ is the unique bounded solution of \eqref{eq:levy-rec} with $w_0=1$. Moreover $0<w_j\le2^{-j}$, the slope-only energy of the response is $A=A_-+A_+$ of \eqref{eq:levy-A}, $\E A\le32/105$, and $A\ge((L_0^-)^3+(L_0^+)^3)/105>0$.
+\end{lemma}
+
+\begin{proof}
+As the central gap $E_0\downarrow0$ with the other gaps fixed, $a_0,b_1\to0$ and $b_0,a_1\to1$. The source $b^{(0)}$ tends to $\frac32$ at vertices $0$ and $1$, and the two central rows of \eqref{eq:A-slopes} become $v_0+\frac12v_1=\frac32$ and $v_1+\frac12v_0=\frac32$, whose solution is $v_0=v_1=1$. All other equations are homogeneous. On the left half-line, vertex $-j$ is joined to $-j-1$ by the gap $L^-_j$; the row at vertex $-j$ ($j\ge1$) reads $v_{-j}+\frac{L_{j-1}}{2(L_{j-1}+L_j)}v_{-j-1}+\frac{L_j}{2(L_{j-1}+L_j)}v_{-j+1}=0$. Writing $v_{-j}=(-1)^jw_j$ (and symmetrically on the right) turns these rows into
+\[
+w_j=\tfrac12\Bigl(\tfrac{L_j}{L_{j-1}+L_j}w_{j-1}+\tfrac{L_{j-1}}{L_{j-1}+L_j}w_{j+1}\Bigr),\qquad j\ge1,
+\]
+which is \eqref{eq:levy-rec}. With $w_0=1$ fixed, the right side defines a map on bounded sequences $(w_j)_{j\ge1}$ that is a contraction with constant $\frac12$, so there is a unique bounded solution. The map preserves $\{0\le w_j\le2^{-j}\}$, because for $a+b=1$, $\frac12(a2^{-(j-1)}+b2^{-(j+1)})=2^{-j}(a+b/4)\le2^{-j}$. Hence $0\le w_j\le2^{-j}$, and $w_j\ge\frac{L_j}{2(L_{j-1}+L_j)}w_{j-1}>0$ by induction. The finite-boundary solutions $w^{(K)}$ (with $w^{(K)}_{K+1}=0$) also lie in this set, and the maximum principle on $\{1,\dots,K\}$ gives $\|w-w^{(K)}\|_{\ell^\infty[1,K]}\le w_{K+1}\le2^{-K-1}$.
+
+Adjacent slopes $(-1)^kw_k,(-1)^{k+1}w_{k+1}$ have opposite signs, so by \cref{lem:hermite} the energy on the $k$-th interval is $(L_k)^3(2w_k^2+3w_kw_{k+1}+2w_{k+1}^2)/210$; summing gives \eqref{eq:levy-A}. Using $w_k\le 2^{-k}$,
+\begin{equation}\label{eq:A-Abound}
+A_\pm\le\tfrac2{105}\textstyle\sum_{k\ge0}4^{-k}(L_k^\pm)^3,
+\end{equation}
+so $\E A\le2\cdot\frac2{105}\cdot6\cdot\frac43=\frac{32}{105}$. The $k=0$ term gives $A_\pm\ge2(L_0^\pm)^3/210$.
+\end{proof}
+
+\begin{lemma}[Localisation]
+\label{lem:localise}
+Let $v^{(i,K)}=\sum_{r=0}^K(-F)^rb^{(i)}$. It is supported within graph distance $K$ of $\{i,i+1\}$, and
+\begin{equation}\label{eq:A-trunc}
+|v^{(i)}_j-v^{(i,K)}_j|\le3\cdot2^{-\max\{K+1,\operatorname{dist}(j,\{i,i+1\})\}}.
+\end{equation}
+Fix $0<\varepsilon<M$, and let $I_n=\{i:\varepsilon\le nE_i\le M\}$, $N_n=|I_n|$. For $n\ge M$, all $N^\star,\eta>0$ and $n>2K+3$ (so that a response of range $K$ does not wrap around the circle),
+\begin{equation}\label{eq:A-localise}
+\P\Bigl(\tfrac1n\bigl\|\mathcal H_E\bigl(\textstyle\sum_{i\in I_n}d_i(v^{(i)}-v^{(i,K)})\bigr)\bigr\|_2>\eta\Bigr)\le\frac M{N^\star}+\frac{4N^\star M}{\varepsilon^2\eta^2}(K+2)4^{-K}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The support statement is clear, and \eqref{eq:A-trunc} follows as in \eqref{eq:A-decay}, with the Neumann series starting at $r=K+1$. Let $e^{(i)}=v^{(i)}-v^{(i,K)}$. Summing $4^{-\max\{K+1,\operatorname{dist}(j,\{i,i+1\})\}}$ over $j$ gives at most $(K+2)4^{-K}$. By \cref{lem:hermite} and \eqref{eq:A-trunc}, and because every length other than the source has third moment $6$ while the source length is at most $M/n\le1$,
+\[
+\E\bigl[\|\mathcal H_E(e^{(i)})\|_2^2\,\big|\,i\in I_n\bigr]\le\tfrac95(K+2)4^{-K}.
+\]
+On $\{N_n\le N^\star\}$, Cauchy--Schwarz gives $n^{-2}\|\sum_{i\in I_n}d_i\mathcal H_E(e^{(i)})\|_2^2\le\frac{N^\star}{\varepsilon^2}\sum_{i\in I_n}\Delta_i^2\|\mathcal H_E(e^{(i)})\|_2^2$, using $|d_i|\le n|\Delta_i|/\varepsilon$. Since $\E N_n\le M$ and $\Delta_i$ is independent of the spacings with $\E\Delta_i^2=2$, the expectation of the last sum is at most $4M(K+2)4^{-K}$. Markov's inequality for $N_n$ and for this sum proves \eqref{eq:A-localise}.
+\end{proof}
+
+\subsection{Poisson limit, convergence and identification}
+
+\begin{lemma}[Marked rare gaps]
+\label{lem:poisson}
+For fixed $0<\varepsilon<M$ and a fixed window radius $J$, the point process of rescaled rare gaps $nE_i\in[\varepsilon,M]$, marked by the $2J$ neighbouring spacings and by $\Delta_i$, converges to a marked Poisson process on $[\varepsilon,M]$ with intensity $du$, i.i.d.\ $\mathrm{Exp}(1)$ neighbouring spacings, and an independent $\mathcal N(0,2)$ difference mark; marks at distinct points are independent.
+\end{lemma}
+
+\begin{proof}
+A gap is rare with probability $p_n=e^{-\varepsilon/n}-e^{-M/n}\le M/n$. For a bounded measurable $\varphi\ge0$ of the rescaled gap and its marks, expand
+\begin{equation}\label{eq:A-laplace}
+\E\prod_i\bigl[1-\mathbf 1_{\{i\in I_n\}}(1-e^{-\varphi_i})\bigr]
+\end{equation}
+as a sum over ordered tuples of distinct indices; the order-$m$ term has absolute value at most $M^m/m!$. Call two indices overlapping if their cyclic distance is at most $2J+1$. For $n>2J+1$, non-overlapping windows use disjoint spacings and disjoint label pairs $\{i,i+1\}$, so their marks are independent. The number of overlapping ordered $m$-tuples is at most $\binom m2(4J+3)n^{m-1}$, and each has probability at most $(M/n)^m$, so their contribution vanishes. For a single window, $n\P(nE_i\in du)=e^{-u/n}du\to du$, the neighbouring spacings keep their law, and $\Delta_i\sim\mathcal N(0,2)$. Dominated convergence for each fixed $m$ and the bound $M^m/m!$ give convergence of \eqref{eq:A-laplace} to $\exp[-\int_\varepsilon^M\E(1-e^{-\varphi(u,\mathrm{marks})})du]$, the Laplace functional of the stated process.
+\end{proof}
+
+\begin{lemma}[Convergence of the cubic energy]
+\label{lem:energy-limit}
+Let $\{U_\ell\}$ be a rate-one Poisson process on $(0,\infty)$ with independent marks $A_\ell\stackrel d=A$ and $D_\ell\sim\mathcal N(0,2)$. Then
+\begin{equation}\label{eq:A-limit}
+\frac{\|g_n\|_2^2}{n^2}\ \Rightarrow\ \Lambda:=\sum_\ell\frac{A_\ell D_\ell^2}{U_\ell^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the following elementary approximation principle: if $X_n$, $X_{n}^{(k)}$, $Y^{(k)}$, $Y$ are real random variables with $X_n^{(k)}\Rightarrow Y^{(k)}$ as $n\to\infty$, $Y^{(k)}\Rightarrow Y$ as $k\to\infty$, and $\lim_k\limsup_n\P(|X_n-X_n^{(k)}|>\eta)=0$ for every $\eta>0$, then $X_n\Rightarrow Y$. (For bounded Lipschitz $\phi$, $|\E\phi(X_n)-\E\phi(X_n^{(k)})|\le\mathrm{Lip}(\phi)\eta+2\|\phi\|_\infty\P(|X_n-X_n^{(k)}|>\eta)$.) We apply it to the norms $\|g_n\|_2/n$, which by the triangle inequality differ from the norm of an approximating field by at most the norm of the discarded field.
+
+\emph{Restricted, finite-range energy.} Keep only sources in $I_n$ and replace each response by $v^{(i,K)}$. Two retained responses interact only if their vertex supports are at cyclic distance at most $1$ (the form $Q$ couples $s_j$ and $s_{j+1}$); this has probability $O_K(M^2/n)$. Outside this event the energies add, and the energy of source $i$, divided by $n^2$, is
+\begin{equation}\label{eq:A-single}
+\frac{\Delta_i^2}{(nE_i)^2}\,\bigl\|\mathcal H_E(v^{(i,K)})\bigr\|_2^2 ,
+\end{equation}
+a function of the rescaled gap, of $\Delta_i$, and of the $2J$ neighbouring spacings, where $J$ (depending on $K$) is large enough that the window contains every spacing on which $v^{(i,K)}$ and its energy depend. Conditional on $nE_i=u$, the central gap tends to $0$, and all coefficients of the finite Neumann response are continuous in that limit when the neighbouring lengths are positive. \Cref{lem:poisson} gives convergence for bounded continuous test functions of the marks. To pass to the unbounded functional \eqref{eq:A-single}, fix a compact mark set $C_{\delta,R}=[\delta,R]^{2J}\times[-R,R]$, chosen (as the mark law is absolutely continuous) with no limiting mass on its boundary. On $[\varepsilon,M]\times C_{\delta,R}$ the convergence of \eqref{eq:A-single} to its collapsed-gap counterpart is uniform, and $\E N_n\le M$ bounds the resulting error. Outside, a union bound gives $\P(\exists i\in I_n:\mathrm{marks}_i\notin C_{\delta,R})\le M\,\P(\mathrm{marks}\notin C_{\delta,R})$ uniformly in $n$, which tends to $0$ as $\delta\downarrow0$, $R\uparrow\infty$. (The expansion \eqref{eq:A-laplace} applies verbatim to the unbounded, $n$-dependent $\varphi_n=t\cdot\eqref{eq:A-single}\ge0$, since $1-e^{-\varphi}\in[0,1]$.) Hence the restricted finite-range energy converges to the corresponding marked Poisson sum with finite-range energies.
+
+\emph{Removing $K$.} By \eqref{eq:A-localise}, choosing first $N^\star$ and then $K$ large makes the difference between the finite-range and full restricted fields small in probability in $L^2/n$, uniformly in large $n$. In the limiting environment, \cref{lem:collapsed} and the same Neumann bounds show that the finite-range energies converge to $A$. The restricted limit is therefore $\Lambda_{\varepsilon,M}=\sum_{\varepsilon\le U_\ell\le M}A_\ell D_\ell^2/U_\ell^2$.
+
+\emph{Removing $\varepsilon$ and $M$.} $\P(\min_inE_i<\varepsilon)=1-e^{-\varepsilon}\le\varepsilon$, and the Poisson process has a point below $\varepsilon$ with the same probability. The field from gaps with $nE_i>M$ is small in $L^2/n$ by \cref{lem:bulk}, uniformly in $n$, and the value field is negligible by \eqref{eq:A-values}. In the limit, $\E\sum_{U_\ell>M}A_\ell D_\ell^2/U_\ell^2=2\E A/M\le64/(105M)$. The full sum $\Lambda$ is a.s.\ finite: there are finitely many points below $1$, their minimum is a.s.\ positive, and the rest has finite mean. The approximation principle gives $\|g_n\|_2/n\Rightarrow\sqrt\Lambda$, and squaring gives \eqref{eq:A-limit}.
+\end{proof}
+
+In particular, the moderately small gaps form the tail of the Poisson sum: they produce no separate deterministic term, and the limit is not the contribution of the closest pair alone. Since $S_n/n\to1$ in probability, \eqref{eq:A-dist} and \eqref{eq:A-limit} give $R_n/n\Rightarrow\Lambda$ for the cubic interpolant.
+
+\begin{lemma}[Identification of the law]
+\label{lem:identify}
+$\E e^{-s\Lambda}=\exp(-2a\sqrt s)$ for $s\ge0$, with $a=\E\sqrt A$. Equivalently $\Lambda\stackrel d=2a^2/Z^2$ with $Z\sim\mathcal N(0,1)$, and $\P(\Lambda\le x)=\operatorname{erfc}(a/\sqrt x)$ for $x>0$.
+\end{lemma}
+
+\begin{proof}
+The Poisson Laplace functional gives $-\log\E e^{-s\Lambda}=\int_0^\infty\E[1-\exp(-sAD^2/u^2)]du$. For $b\ge0$, the substitution $u=\sqrt b/x$ and an integration by parts give $\int_0^\infty(1-e^{-b/u^2})du=\sqrt{\pi b}$. Hence $-\log\E e^{-s\Lambda}=\sqrt{\pi s}\,\E\sqrt A\,\E|D|=2a\sqrt s$, since $\E|D|=2/\sqrt\pi$ for $D\sim\mathcal N(0,2)$. On the other hand, $\int_0^\infty e^{-x^2-b^2/x^2}dx=\frac{\sqrt\pi}2e^{-2b}$ (differentiate in $b$, substitute $x=b/t$ in the derivative, and use the value at $b=0$), which gives $\E\exp(-2sa^2/Z^2)=e^{-2a\sqrt s}$. Laplace transforms determine laws on $[0,\infty)$. Finally $\P(2a^2/Z^2\le x)=\P(|Z|\ge a\sqrt{2/x})=\operatorname{erfc}(a/\sqrt x)$. In particular $\E\Lambda=2a^2\E Z^{-2}=\infty$, since $Z$ has a density bounded below near $0$.
+\end{proof}
+
+\subsection{Transfer to the other kernels}
+
+\begin{lemma}[Transfer]
+\label{lem:transfer}
+Let a periodic interpolant minimise $\int_0^{2\pi}(f''^2+\beta f'^2+\gamma f^2)$ with fixed $\beta,\gamma\ge0$, or the same functional with $\gamma f^2$ replaced by $\gamma(P_0f)^2$, where $P_0$ is the projection onto constants. Then its risk divided by the cubic risk tends to $1$ in probability.
+\end{lemma}
+
+\begin{proof}
+In the exponential coordinates of \cref{lem:spacing}, the problem becomes the minimisation of $\|g''\|_2^2+b_n\|g'\|_2^2+c_n\|g\|_2^2$ on the circle of length $S_n$, with $b_n=\beta(2\pi/S_n)^2$ and $c_n=\gamma(2\pi/S_n)^4$. Let $g_0$ be the cubic interpolant, $g_1$ the minimiser, and $v=g_1-g_0$, which vanishes at the knots. Integrating by parts twice on each interval, using $g_0''''=0$, $v=0$ at the knots, and continuity and periodicity of $g_0''$, gives $\langle g_0'',v''\rangle=0$. Let $H_{\max}=\max_iE_i$ and $H_{\min}=\min_iE_i$. The Dirichlet Poincar\'e inequality on each interval (expand in sines) gives $\|v\|_2\le\frac{H_{\max}}\pi\|v'\|_2$, and with $\|v'\|_2^2=-\langle v,v''\rangle$ this yields
+\[
+\|v'\|_2\le\tfrac{H_{\max}}{\pi}\|v''\|_2,\qquad\|v\|_2\le\tfrac{H_{\max}^2}{\pi^2}\|v''\|_2 .
+\]
+Testing the Euler--Lagrange equation of $g_1$ against $v$ and using $\langle g_0'',v''\rangle=0$ gives $\|v''\|_2^2+b_n\|v'\|^2_2+c_n\|v\|_2^2=-b_n\langle g_0',v'\rangle-c_n\langle g_0,v\rangle$, hence $\|v''\|_2\le b_n\frac{H_{\max}}\pi\|g_0'\|_2+c_n\frac{H_{\max}^2}{\pi^2}\|g_0\|_2$. For a cubic $p$ on an interval of length $h$, $\|p'\|_2\le\sqrt{240}\,h^{-1}\|p\|_2$: in shifted orthonormal Legendre polynomials of degrees $0,\dots,3$ the derivatives have squared norms $0,12,60,168$, whose sum bounds the squared operator norm. Applied interval by interval, $\|g_0'\|_2\le\sqrt{240}H_{\min}^{-1}\|g_0\|_2$, so
+\[
+\frac{\|g_1-g_0\|_2}{\|g_0\|_2}\le\frac{\sqrt{240}\,b_nH_{\max}^3}{\pi^3H_{\min}}+\frac{c_nH_{\max}^4}{\pi^4}.
+\]
+Now $S_n/n\to1$ in probability, $\P(H_{\max}>t)\le ne^{-t}$ gives $H_{\max}=O_{\mathbb P}(\log n)$, and $\P(nH_{\min}>t)=e^{-t}$ gives $H_{\min}^{-1}=O_{\mathbb P}(n)$. As $b_n=O_{\mathbb P}(n^{-2})$ and $c_n=O_{\mathbb P}(n^{-4})$, the right side is $O_{\mathbb P}(\log^3n/n)$, and the triangle inequality gives the claim. With $\gamma(P_0f)^2$ the same bounds hold, since $P_0$ is an orthogonal contraction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:levy}]
+For the cubic interpolant, combine \cref{lem:energy-limit,lem:identify} with \eqref{eq:A-dist}. The one-dimensional Mat\'ern profile has Fourier transform $\int_{\mathbb R}(1+\kappa|x|)e^{-\kappa|x|}e^{-i\omega x}dx=4\kappa^3/(\kappa^2+\omega^2)^2$ (differentiate the transform of $e^{-\kappa|x|}$ in $\kappa$), so by Poisson summation the periodised kernel has Fourier weights proportional to $(\kappa^2+k^2)^{-2}$. Its RKHS norm is therefore a positive multiple of $\int(f''^2+2\kappa^2f'^2+\kappa^4f^2)$, and the minimum-norm interpolant minimises this functional among interpolants (orthogonal projection onto the span of the representers). \Cref{lem:transfer} applies with $\beta=2\kappa^2$, $\gamma=\kappa^4$. The weights $(1+k^4)^{-1}$ give $\int(f''^2+f^2)$, and nonzero weights proportional to $k^{-4}$ with a positive weight at $k=0$ give $\int f''^2$ plus a multiple of $(P_0f)^2$. A ratio tending to $1$ in probability preserves the limit. The bounds on $a$: $a\le(\E A)^{1/2}\le\sqrt{32/105}$ by \cref{lem:collapsed}. For the lower bound, $a\ge105^{-1/2}\E\sqrt{(L_0^-)^3+(L_0^+)^3}$; write $L_0^-=TU$, $L_0^+=T(1-U)$ with $T\sim\mathrm{Gamma}(2,1)$ independent of $U\sim\mathrm{Unif}(0,1)$. Then $\E T^{3/2}=\Gamma(7/2)=15\sqrt\pi/8$ and $\E\sqrt{U^3+(1-U)^3}=\int_0^1\sqrt{1-3u+3u^2}\,du=\frac12+\frac{\operatorname{arsinh}\sqrt3}{4\sqrt3}$, which gives $a_0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:quantile}]
+By \cref{lem:identify}, $F_\Lambda(x)=\operatorname{erfc}(a/\sqrt x)$ is continuous and strictly increasing on $(0,\infty)$, with $F_\Lambda(\lambda_q)=q$ for $\lambda_q=2a^2/[\Phi^{-1}(1-q/2)]^2$. Recall that $m$ is a $q$-quantile of $R$ if $\P(R\le m)\ge q$ and $\P(R\ge m)\ge1-q$. Fix $\delta\in(0,1/2]$ and put $c=\lambda_\delta/2$, $C=2\lambda_{1-\delta}$. By \cref{thm:levy} and continuity of $F_\Lambda$, $\P(R_n<cn)\to F_\Lambda(c)<\delta$ and $\P(R_n>Cn)\to1-F_\Lambda(C)<\delta$. Choose $N_0$ such that both probabilities are below $\delta$ for $n\ge N_0$. If $q\in[\delta,1-\delta]$ and $m<cn$ were a $q$-quantile, then $q\le\P(R_n\le m)\le\P(R_n<cn)<\delta$, a contradiction; similarly $m>Cn$ would give $1-q\le\P(R_n>Cn)<\delta$. The same argument with $c=(1-\epsilon)\lambda_q$ and $C=(1+\epsilon)\lambda_q$ for a single $q$ shows that every $q$-quantile of $R_n/n$ converges to $\lambda_q$. For $q=1/2$, $\lambda_{1/2}=\lambda$ and the bounds on $a$ give $2a_0^2/[\Phi^{-1}(3/4)]^2\le\lambda\le64/(105[\Phi^{-1}(3/4)]^2)$.
+\end{proof}
+
+\subsection{Certified evaluation of \texorpdfstring{$a$}{a}}
+\label{app:recipe}
+For one side, draw $L_0,\dots,L_K$, set $r_{K+1}=0$ and $r_j=L_j/(2(L_{j-1}+L_j)-L_{j-1}r_{j+1})$ for $j=K,\dots,1$; then $w^{(K)}_0=1$, $w^{(K)}_j=\prod_{\ell\le j}r_\ell$, $w^{(K)}_{K+1}=0$ is the finite-boundary solution of \eqref{eq:levy-rec}. Let $A^{(K)}=A^{(K)}_-+A^{(K)}_+$ be \eqref{eq:levy-A} with $w^{(K)}$ and the sum truncated at $k=K$. Then
+\begin{equation}\label{eq:A-trunc-cert}
+0\le\E\bigl(\sqrt A-\sqrt{A^{(K)}}\bigr)\le\sqrt{K+2}\,2^{-K}.
+\end{equation}
+Indeed, $2^{-2K-2+j}$ is a supersolution of the homogeneous difference equation that dominates the boundary values of $w-w^{(K)}$, so the maximum principle gives $0\le w_j-w^{(K)}_j\le2^{-2K-2+j}$ for $0\le j\le K+1$. The partial derivatives of $Q_+(u,v)=(2u^2+3uv+2v^2)/210$ on $0\le u\le2^{-k}$, $0\le v\le2^{-k-1}$ are at most $2^{-k}/30$. With $\E L_k^3=6$ and the tail bound \eqref{eq:A-Abound} this gives $0\le\E(A-A^{(K)})\le(K+2)4^{-K}$, and $\sqrt x-\sqrt y\le\sqrt{x-y}$ gives \eqref{eq:A-trunc-cert}. For $m$ independent copies, $\hat a_{K,m}=\frac1m\sum_\ell\sqrt{A_\ell^{(K)}}$, and $\operatorname{Var}\sqrt{A^{(K)}}\le\E A\le32/105$; Chebyshev's inequality gives, with probability at least $1-\delta$,
+\begin{equation}\label{eq:A-cheb}
+|\hat a_{K,m}-a|\le\sqrt{K+2}\,2^{-K}+\sqrt{32/(105m\delta)} .
+\end{equation}
+
+\subsection{Infinite mean for the cubic spline}
+\label{app:infmean}
+
+\begin{lemma}[Jet identity]
+\label{lem:jet}
+For every polynomial $p$ of degree at most four on $[x_a,x_b]$, with $h=x_b-x_a$,
+\[
+p(x_b)-p(x_a)=\tfrac h2\bigl(p'(x_a)+p'(x_b)\bigr)-\tfrac{h^2}{12}\bigl(p''(x_b)-p''(x_a)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are linear in $p$, so it suffices to check $p(x)=(x-x_a)^k$, $k=0,\dots,4$. For $k=0,1,2$ both sides equal $0,h,h^2$. For $k=3$ the right side is $\frac32h^3-\frac12h^3=h^3$, and for $k=4$ it is $2h^4-h^4=h^4$.
+\end{proof}
+
+\begin{lemma}[Endpoint inverse inequality]
+\label{lem:inverse}
+There are absolute constants $C_1,C_2$ such that every cubic $p$ on an interval $I$ of length $\ell$ satisfies $|p'(e)|\le C_1\ell^{-3/2}\|p\|_{L^2(I)}$ and $|p''(e)|\le C_2\ell^{-5/2}\|p\|_{L^2(I)}$ at either endpoint $e$ of $I$.
+\end{lemma}
+
+\begin{proof}
+On $[0,1]$, $p\mapsto p'(e)$ and $p\mapsto p''(e)$ are linear functionals on the four-dimensional space of cubics, hence bounded with respect to the $L^2(0,1)$ norm. The change of variables $x=\ell t$ gives the powers of $\ell$.
+\end{proof}
+
+\begin{lemma}[Deterministic lower bound]
+\label{lem:det-lower}
+Let $n\ge3$, let $f$ be the periodic cubic spline interpolant at distinct points of $\T$, and let $x_a,x_b$ be consecutive points with gap $h$ whose two neighbouring gaps both have length at least $\ell\ge h$. Then, with $C'=\sqrt2(C_1/2+C_2/12)$,
+\[
+\int_{\T}f^2\ge\frac{|f(x_b)-f(x_a)|^2\,\ell^3}{(C')^2h^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$f$ is a cubic on $[x_a,x_b]$, on $I_-=[x_a-\ell,x_a]$ and on $I_+=[x_b,x_b+\ell]$, since these lie in single gaps; $I_-$ and $I_+$ lie in different gaps (as $n\ge3$), so they have disjoint interiors. As $f\in C^2$, $f'(x_a),f''(x_a)$ are the endpoint values of the cubic on $I_-$, and $f'(x_b),f''(x_b)$ those of the cubic on $I_+$. By \cref{lem:inverse}, $|f'(x_a)|+|f'(x_b)|\le C_1\ell^{-3/2}(\|f\|_{L^2(I_-)}+\|f\|_{L^2(I_+)})\le\sqrt2C_1\ell^{-3/2}\|f\|_{L^2(\T)}$, and similarly $|f''(x_a)|+|f''(x_b)|\le\sqrt2C_2\ell^{-5/2}\|f\|_{L^2(\T)}$. \Cref{lem:jet} and $h\le\ell$ give $|f(x_b)-f(x_a)|\le\sqrt2\,h\ell^{-3/2}\|f\|_{L^2(\T)}(C_1/2+C_2h/(12\ell))\le C'h\ell^{-3/2}\|f\|_{L^2(\T)}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:infmean}]
+As in the proof of \cref{lem:spacing}, start the cyclic order at $X_1$ and let $G_1,\dots,G_n$ be the consecutive gaps, $G_1$ being the gap from $X_1$ to the next point; $(G_1,\dots,G_n)$ is uniform on $\{g_i>0,\sum_ig_i=2\pi\}$, and the label difference $\Delta y$ across $G_1$ is $\mathcal N(0,2)$ and independent of the gaps. Let $\ell=\pi/n$ and $F=\{G_1\le\ell,\ G_2\ge\ell,\ G_n\ge\ell\}$. On $F$, \cref{lem:det-lower} gives $R_n\ge(2\pi)^{-1}(\Delta y)^2\ell^3/((C')^2G_1^2)$, so
+\[
+\E R_n\ge\frac{\ell^3}{\pi(C')^2}\,\E\bigl[G_1^{-2}\mathbf 1_F\bigr].
+\]
+The vector $(G_1,\dots,G_{n-1})$ has the constant density $(n-1)!/(2\pi)^{n-1}$ on $\{g_i>0,\ \sum_{i<n}g_i<2\pi\}$. For $g_1\in(0,\ell)$, every $(g_2,\dots,g_{n-1})$ with $g_2\in[\ell,2\ell]$ and $g_i\in(0,\ell/n)$ for $3\le i\le n-1$ satisfies $g_n=2\pi-\sum_{i<n}g_i\ge2\pi-4\ell\ge\ell$ (as $n\ge3$), hence lies in $F$. This box has volume $v_n=\ell(\ell/n)^{n-3}>0$, so the density of $G_1$ on $F$ is at least $(n-1)!\,v_n/(2\pi)^{n-1}>0$ on $(0,\ell)$, and $\E[G_1^{-2}\mathbf 1_F]\ge c_n\int_0^\ell g^{-2}dg=\infty$.
+\end{proof}
