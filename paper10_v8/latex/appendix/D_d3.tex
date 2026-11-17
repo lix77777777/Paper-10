@@ -1,0 +1,67 @@
+\section{Proof of the three-dimensional bound}
+\label{app:d3}
+
+\paragraph{Roadmap.}
+Here $d=3$, $s=3$, $L=n^{-1/3}$, and by \eqref{eq:B-integer} the energy is local: $\mathcal E(u,v)=\sum_{m=0}^3c_m\int D^mu\cdot D^mv$ with $c_m=\binom3m\kappa^{6-2m}$. The proof follows the upper-bound scheme of \cref{app:d2-upper} with two simplifications. (i) \Cref{lem:cutoff-identity}: for a cutoff $\eta$, $\mathcal E(\eta u)-\mathcal E(u,\eta^2u)$ is an integral over $\operatorname{supp}\nabla\eta$ in which every term carries at least two derivatives of $\eta$; there is no off-diagonal term. (ii) \Cref{lem:cutoff3}: with the sampling inequality on the transition shell, this gives $\mathcal E(\eta u)\le C(r/\rho)^2\mathcal E(u)$. \Cref{lem:localise3} sums dyadic annuli to obtain $\|\psi_i\|_2^2\le CL^6M^{8/3}\mathcal E(\psi_i)$, and \cref{lem:trace} gives $\E\sum_i\|\psi_i\|_2^2\le C$ with no separation event, because the pair integral is $\int dh$. \emph{Probability budget:} only Markov's inequality, $1/3$.
+
+\subsection{A squared-cutoff identity in \texorpdfstring{$H^3$}{H3}}
+For an index tuple $I=(i_1,\dots,i_m)$ and $P\subseteq[m]=\{1,\dots,m\}$ let $I_P$ be the subtuple in the positions $P$. For $\eta\in C^\infty(\T^3)$ define
+\[
+(R_mu)_I=\sum_{\emptyset\ne P\subseteq[m]}\partial_{I_P}\eta\,\partial_{I_{[m]\setminus P}}u,\qquad(T_mu)_I=\sum_{P\subseteq[m]}\ \sum_{\emptyset\ne K\subsetneq P}\partial_{I_K}\eta\,\partial_{I_{P\setminus K}}\eta\,\partial_{I_{[m]\setminus P}}u .
+\]
+Only $|P|\ge2$ contributes to $T_m$, and $R_0=T_0=T_1=0$.
+
+\begin{lemma}[Cutoff identity]
+\label{lem:cutoff-identity}
+For $u\in H^3(\T^3)$ and $m\le3$, almost everywhere,
+$|D^m(\eta u)|^2-D^mu\cdot D^m(\eta^2u)=|R_mu|^2-D^mu\cdot T_mu$. Consequently
+\[
+\mathcal E(\eta u)=\mathcal E(u,\eta^2u)+Q_\eta(u),\qquad Q_\eta(u)=\sum_{m=1}^3c_m\int_{\T^3}\bigl(|R_mu|^2-D^mu\cdot T_mu\bigr),
+\]
+and the integrand of $Q_\eta$ vanishes off $\operatorname{supp}\nabla\eta$.
+\end{lemma}
+
+\begin{proof}
+By Leibniz, $\partial_I(\eta u)=\eta\,\partial_Iu+(R_mu)_I$. For $P\ne\emptyset$, $\partial_{I_P}(\eta^2)=2\eta\,\partial_{I_P}\eta+\sum_{\emptyset\ne K\subsetneq P}\partial_{I_K}\eta\,\partial_{I_{P\setminus K}}\eta$, so $\partial_I(\eta^2u)=\eta^2\partial_Iu+2\eta(R_mu)_I+(T_mu)_I$. Expanding $(\eta\partial_Iu+(R_mu)_I)^2-\partial_Iu(\eta^2\partial_Iu+2\eta(R_mu)_I+(T_mu)_I)$, the terms $\eta^2(\partial_Iu)^2$ and $2\eta\,\partial_Iu(R_mu)_I$ cancel. Sum over $I$, weight by $c_m$, integrate, and use \eqref{eq:B-integer}. Every term of $R_m$ and $T_m$ contains a derivative of $\eta$.
+\end{proof}
+
+Fix $\chi\in C^\infty([0,\infty))$ with $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. For $z\in\T^3$ and $0<\rho\le1$ let $\eta(x)=\chi(d(x,z)/\rho)$. Since $2\rho<\pi$, $\eta$ is smooth; $\eta=0$ on $\overline B(z,\rho)$, $\eta=1$ off $B(z,2\rho)$, and $D^j\eta$ ($j\ge1$) vanishes off $N=\{\rho\le d(x,z)\le2\rho\}$. With $\alpha_j=\sup|D^j[\chi(|\cdot|)]|$, $|D^j\eta|\le \alpha_j\rho^{-j}$. After reordering slots, each array $I\mapsto\partial_{I_P}\eta\,\partial_{I_{[m]\setminus P}}u$ is a tensor product, whose Frobenius norm is the product of the norms. Counting position sets gives, pointwise,
+\begin{equation}\label{eq:D-coeff}
+|R_mu|\le\sum_{j=1}^m\tbinom mj\alpha_j\rho^{-j}|D^{m-j}u|,\qquad|T_mu|\le\sum_{j=2}^m\tbinom mj\beta_j\rho^{-j}|D^{m-j}u|,
+\end{equation}
+with $\beta_j=\sum_{l=1}^{j-1}\binom jl\alpha_l\alpha_{j-l}$.
+
+\begin{lemma}[Cutoff energy]
+\label{lem:cutoff3}
+Let $c_0,r_0$ be as in \cref{lem:sampling}, $X\subset\T^3$ finite, $z\in\T^3$, $0<\rho\le1$, and $0<r<r_0$ with $(c_0+1)r\le\rho/4$. Suppose $u\in H^3(\T^3)$ vanishes on $X\setminus B(z,\rho/2)$, $\mathcal E(u,v)=0$ for every $v\in H^3$ with $v|_X=0$, and every point of $\overline B(z,3\rho)$ is within distance $r$ of $X$. Then, with $\Sigma=\{\rho/2\le d(x,z)\le5\rho/2\}$,
+\[
+\mathcal E(\eta u)\le C(r/\rho)^2\|D^3u\|^2_{L^2(\Sigma)}\le C(r/\rho)^2\mathcal E(u).
+\]
+\end{lemma}
+
+\begin{proof}
+Every $y\in N_{c_0r}$ has a point $x\in X$ with $d(x,y)\le r$, and $d(x,z)\ge\rho-(c_0+1)r>\rho/2$, so $u(x)=0$. Since $N_{c_0r}\subset\Sigma$, \cref{lem:sampling} with $V=N$ gives $\|D^ju\|_{L^2(N)}\le Cr^{3-j}S$ for $j\le2$, where $S=\|D^3u\|_{L^2(\Sigma)}$; trivially also for $j=3$. By \eqref{eq:D-coeff} and Minkowski's inequality, $\|R_mu\|_{L^2(N)}\le Cr^{3-m}(r/\rho)S$ and $\|T_mu\|_{L^2(N)}\le Cr^{3-m}(r/\rho)^2S$, using $r\le\rho$. By Cauchy--Schwarz and $r\le1$, $|Q_\eta(u)|\le C\sum_mc_mr^{6-2m}(r/\rho)^2S^2\le C(r/\rho)^2S^2$. Finally $\eta^2u$ vanishes on $X$ ($\eta=0$ on $\overline B(z,\rho)$ and $u=0$ on $X$ outside $B(z,\rho/2)$), so $\mathcal E(u,\eta^2u)=0$, and \cref{lem:cutoff-identity} gives the first inequality; the second follows from \eqref{eq:B-integer}.
+\end{proof}
+
+\subsection{Localisation and conclusion}
+
+\begin{lemma}[Localisation in $d=3$]
+\label{lem:localise3}
+Let $u=\psi_i$, $z=X_i$, and let $M=M(z,Z)$ be the fill parameter of \cref{lem:fill} for some $Z\subset X\setminus\{X_i\}$. Then $\|u\|_2^2\le CL^6M^{8/3}\mathcal E(u)$.
+\end{lemma}
+
+\begin{proof}
+Let $r_j=aL(j+M)^{1/3}$, and fix $\varepsilon\le\min(1/(4(c_0+1)),r_0/(2D_{\T}))$. Exactly as in \eqref{eq:C-eps} (now with $(j+M)^{1/3}\le(j+M)^{1/2}$), there is a fixed $K_0$ such that $K=K_0+\lceil2\log_2(2+M)\rceil$ satisfies $r_j\le\varepsilon\rho_j$ for $j\ge K$, and $K+M\le CM$. The points of $Z$ are zeros of $u$, and fill $\overline B(z,8\rho_j)$ at radius $r_j$.
+
+\emph{Inner ball.} Let $R=\rho_{K+3}$ and $r=r_{K+3}$. If $r<r_0$, then $(B(z,R))_{c_0r}\subset\overline B(z,2R)$ and \cref{lem:sampling,eq:B-integer} give $\|u\|^2_{L^2(B(z,R))}\le Cr^6\mathcal E(u)$; this also applies when the ball is all of $\T^3$. If $r\ge r_0$, then $\|u\|_2^2\le\kappa^{-6}\mathcal E(u)\le\kappa^{-6}r_0^{-6}r^6\mathcal E(u)$. In both cases $\|u\|^2_{L^2(B(z,\rho_{K+3}))}\le CL^6M^2\mathcal E(u)$.
+
+\emph{Annuli.} Let $\mathcal A_j=\{\rho_j\le d(x,z)<2\rho_j\}$ and $U_j=\{\rho_j/2\le d(x,z)\le3\rho_j\}$, and consider $j\ge K+3$ with $\rho_j<D_{\T}$ (other annuli are null sets). Then $r_j<r_0$ and $(\mathcal A_j)_{c_0r_j}\subset U_j$, so $\|u\|^2_{L^2(\mathcal A_j)}\le Cr_j^6\|D^3u\|^2_{L^2(U_j)}$. Apply \cref{lem:cutoff3} with $k=j-3$, $\rho=\rho_k=\rho_j/8<D_{\T}/8<1$, $r=r_k\le\varepsilon\rho_k$, and the full set $X$ (here $u$ vanishes on $X\setminus\{X_i\}$, orthogonality holds by \cref{lem:cardinal}(c), and fill by $Z\subset X$ on $\overline B(z,8\rho_k)$ implies fill by $X$). As $\eta_k=1$ off $B(z,\rho_j/4)$, hence on $U_j$,
+\[
+\|u\|^2_{L^2(\mathcal A_j)}\le Cr_j^6\mathcal E(\eta_ku)\le Cr_j^6(r_k/\rho_k)^2\mathcal E(u)\le CL^6\,4^{-j}(j+M)^{8/3}\mathcal E(u).
+\]
+Since $\sum_j4^{-j}(j+M)^{8/3}\le M^{8/3}\sum_j4^{-j}(j+1)^{8/3}\le CM^{8/3}$, summing with the inner ball proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:d3}]
+\Cref{lem:localise3} is \eqref{eq:B-loc} with $d=3$ and $p=8/3$. For $n\ge6$, \cref{lem:cardinal}(d), Tonelli's theorem and \cref{lem:trace} give $\E R_n=(2\pi)^{-3}\E\sum_i\|\psi_i\|_2^2\le C_\kappa'$. Markov's inequality gives $\P(R_n>3C'_\kappa)\le1/3<1/2$, so $\Median(R_n)\le3C'_\kappa$. Take $C_\kappa=3C'_\kappa$.
+\end{proof}

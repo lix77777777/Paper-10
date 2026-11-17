@@ -1,0 +1,334 @@
+%%%%%%%% ICML 2027 anonymous submission %%%%%%%%
+\documentclass{article}
+\usepackage[T1]{fontenc}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Median}{\operatorname{Median}}
+
+\icmltitlerunning{Close-Pair Overfitting in Low Dimensions}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Close-Pair Overfitting in Low Dimensions:\\
+    A L\'evy Limit, a Logarithmic Law, and Bounded Risk}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+
+  \icmlkeywords{kernel interpolation, ridgeless regression, tempered overfitting, close pairs, L\'evy law}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+We study the noise-only $L^2$ risk $R_n$ of ridgeless kernel interpolation at $n$ i.i.d.\ uniform points on the torus $\T^d$, and how it depends on the dimension. The organising mechanism is close pairs of design points. For an interpolant of Mat\'ern smoothness $\nu=3/2$, a pair at distance $r$ in a design with typical spacing $L\asymp n^{-1/d}$ should create $L^2$ mass of order $L^{d+2}/r^2$, while pairs at distance about $r$ occur with density about $n^2r^{d-1}$. Balancing the two predicts a dimensional trichotomy, which we prove. In $d=1$, for periodic cubic splines and periodised Mat\'ern $\nu=3/2$ interpolants, $R_n/n$ converges in distribution to the positive $1/2$-stable (L\'evy) law $2a^2/Z^2$, where $Z\sim\mathcal N(0,1)$ and $a$ is the mean of an explicit functional of two exponential half-line spline responses; every quantile of $R_n$, including the median, therefore grows linearly in $n$. In $d=2$ the median of $R_n$ is of order $\log n$, with matching lower and upper bounds. In $d=3$ both the mean and the median of $R_n$ are bounded. The spectral (eigenframework) prediction at the same smoothness is a constant excess risk in $d=1$. Monte Carlo simulations up to $n=6400$ agree with the predicted L\'evy quantiles.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Interpolating noisy data need not be catastrophic. In the taxonomy of \citet{mallinar2022}, an interpolating method is \emph{benign} if its excess risk vanishes, \emph{tempered} if it stays bounded but nonzero, and \emph{catastrophic} if it diverges. In fixed dimension, ridgeless kernel interpolation is known to be inconsistent~\citep{rakhlin2019,buchholz2022,beaglehole2022,haas2023}, and \citet{barzilai2024} give upper bounds that allow polynomial growth of the variance. Much less is known about the \emph{size} of the inconsistency: whether the risk stays bounded and, if not, at which rate and with which fluctuations it grows.\footnote{The authors used AI tools to assist with developing and checking derivations and with drafting text. The authors verified all results and take full responsibility for the content.}
+
+We answer this question for a basic model: i.i.d.\ Gaussian noise observed at $n$ i.i.d.\ uniform points on the torus $\T^d$, $d\in\{1,2,3\}$, and the minimum-norm interpolant in a Sobolev-type RKHS of Mat\'ern smoothness $\nu=3/2$, i.e.\ of order $s=\nu+d/2$. Since interpolation is linear in the labels, the noise-only risk $R_n=\|f_n\|^2_{L^2}$ is exactly the variance part of the excess risk.
+
+\paragraph{The close-pair heuristic.}
+The main results are organised by one scale count. Let $L=n^{-1/d}$ be the typical spacing. If two design points at distance $r\ll L$ carry independent labels, the interpolant must have gradient of order $1/r$ between them. An interpolant of smoothness $\nu=3/2$ cannot bend this gradient away faster than the scale $L$ set by the other points, so it carries $L^2$ mass of order $r^{-2}L^{2}\cdot L^d$. Pairs at distance in $[r,r+dr]$ number about $n^2r^{d-1}dr$, and the smallest pair distance is of order $n^{-2/d}$. Hence
+the risk should behave like a sum over close pairs, of typical size
+\begin{equation}\label{eq:heuristic}
+R_n\approx\sum_{i<j:\,r_{ij}\lesssim L}\frac{L^{d+2}}{r_{ij}^2}\ \approx\ n^2L^{d+2}\int_{n^{-2/d}}^{L}r^{d-3}\,dr .
+\end{equation}
+In $d=1$ the integral is dominated by its lower end and gives order $n$; moreover the sum is dominated by a few closest pairs, so $R_n/n$ should have a heavy-tailed, non-degenerate limit. In $d=2$ the integral is $\int dr/r$ and gives $\log n$. In $d=3$ it converges at $0$ and gives $O(1)$.
+
+\paragraph{Contributions.}
+We prove the three behaviours predicted by \eqref{eq:heuristic}.
+\begin{itemize}
+\item \emph{A L\'evy limit in $d=1$ (\cref{thm:levy}).} For the periodic cubic spline, the periodised Mat\'ern $\nu=3/2$ kernel at any range $\kappa>0$, and the kernel with Fourier weights $(1+k^4)^{-1}$, $R_n/n\Rightarrow\Lambda=2a^2/Z^2$, a positive $1/2$-stable law. The scale $a$ is the mean of an explicit functional of two half-line spline responses in an exponential environment, with $0.2238\le a\le0.5521$. As a consequence (\cref{cor:quantile}), every quantile of $R_n$, in particular the median, is of order $n$, with explicit asymptotic constants.
+\item \emph{A logarithmic law in $d=2$ (\cref{thm:d2}).} For Mat\'ern $\nu=3/2$, $c_\kappa\log n\le\Median(R_n)\le C_\kappa\log n$.
+\item \emph{Bounded risk in $d=3$ (\cref{thm:d3}).} For Mat\'ern $\nu=3/2$, $\E R_n\le C_\kappa$ and $\Median(R_n)\le C_\kappa$.
+\item \emph{Techniques.} In $d=1$: exact exponential-spacing coordinates, a contraction for the spline slope system that holds without any separation assumption, and a marked Poisson limit for the rare small gaps. In $d=2,3$: localisation of the Lagrange (cardinal) functions driven by a random local fill parameter with exponential tails, via squared-cutoff identities (for the nonlocal $H^{5/2}$ energy in $d=2$), and, for the $d=2$ lower bound, a local Gagliardo--Nirenberg inequality combined with a global energy budget.
+\end{itemize}
+\emph{Scope.} All results concern the noise-only risk, uniform design on the torus, and ridgeless interpolation; in $d=2,3$ they are for Mat\'ern $\nu=3/2$ only, and in $d=3$ we prove an upper bound only (no matching lower constant). The median and quantile statements are essential: the limit law in $d=1$ has infinite mean.
+
+\subsection{Related work}
+\label{sec:related}
+
+\emph{Overfitting of kernel interpolation.} \citet{mallinar2022} introduced the benign/tempered/catastrophic taxonomy and a spectral (``eigenframework'') prediction of the risk. Inconsistency of Laplace-kernel interpolation in fixed dimension is due to \citet{rakhlin2019}; \citet{buchholz2022} extended it to Sobolev kernels with smoothness in $(d/2,3d/4)$, \citet{beaglehole2022} to translation-invariant kernels on grids, and \citet{haas2023} showed that specially designed spiky-smooth kernels can overfit benignly. \citet{barzilai2024} proved upper bounds under realistic assumptions; for eigenvalues $j^{-1-a}$ their \citep[Theorem~4]{barzilai2024} variance bound is $\widetilde O(n^{2a})$. The one-dimensional Mat\'ern $\nu=3/2$ spectrum has $a=3$, so that bound is compatible with, and sharpened by, our linear law. \citet{cheng2024} characterised tempered and catastrophic regimes under (sub-)Gaussian design, which is the regime of the eigenframework rather than of close pairs, and \citet{tomasini2022} showed that spectral-bias predictions for Laplace kernel ridge regression can fail for low-dimensional data. \citet{joshi2024} found that minimum-norm univariate ReLU networks are $L^1$-tempered but $L^2$-catastrophic because of tight spacings; we make the close-pair mechanism exact for spline and Mat\'ern interpolants, including the limit law, and quantify it in $d=2,3$.
+
+\emph{Stability of scattered-data interpolation.} In numerical analysis it is classical that the stability of kernel interpolation is governed by the separation distance $q$ of the centres: \citet{narcowich1991} bounded the norms of inverses of interpolation matrices in terms of $q$, and \citet{schaback1995} formulated the trade-off between error (controlled by the fill distance) and stability (controlled by $q$) as an uncertainty principle; see \citet{wendland2005}. \citet{hangelbroek2010} proved localisation of Lagrange functions and bounded Lebesgue constants for quasi-uniform centres. Random designs are not quasi-uniform: the separation distance is of order $n^{-2/d}$, much smaller than the typical spacing $n^{-1/d}$. Our results quantify what these close pairs do to the $L^2$ risk of interpolating noise. Our localisation lemmas are versions of Lagrange-function localisation adapted to random local fill and, in $d=2$, to a nonlocal energy.
+
+\section{Setup and the close-pair heuristic}
+\label{sec:setup}
+
+Let $\T=\mathbb R/2\pi\mathbb Z$. The points $X_1,\dots,X_n$ are i.i.d.\ uniform on $\T^d$ and the labels $y_1,\dots,y_n$ are i.i.d.\ $\mathcal N(0,1)$, independent of the $X$'s (general $\sigma^2$ follows by scaling); almost surely the points are distinct. For a positive definite kernel $K$ on $\T^d$, $f_n$ is the minimum-RKHS-norm interpolant of $(X_i,y_i)$, and
+\[
+R_n=(2\pi)^{-d}\textstyle\int_{\T^d}f_n(x)^2\,dx .
+\]
+$\Median(R_n)$ denotes any median of the law of $R_n$, and $\Rightarrow$ denotes convergence in distribution.
+
+\paragraph{Kernels.} The \emph{periodised Mat\'ern kernel of order $\nu$ and range $\kappa>0$} has Fourier weights proportional to $(\kappa^2+|k|^2)^{-(\nu+d/2)}$, so its RKHS is the Sobolev space $H^{\nu+d/2}(\T^d)$ with an equivalent norm. For $\nu=3/2$ it is the periodisation of $(1+\kappa|x|)e^{-\kappa|x|}$, with weights $(\kappa^2+|k|^2)^{-(d+3)/2}$. In $d=1$ its RKHS norm is a multiple of $\int(f''^2+2\kappa^2f'^2+\kappa^4f^2)$, and we also use the periodic cubic spline, the minimiser of $\int(f'')^2$ among periodic interpolants. Writing $f_n=\sum_iy_i\psi_i$ with cardinal (Lagrange) functions $\psi_i(X_j)=\delta_{ij}$, linearity gives
+\begin{equation}\label{eq:trace}
+\E[R_n\mid X]=(2\pi)^{-d}\textstyle\sum_i\|\psi_i\|_{L^2}^2 .
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/mechanism.pdf}
+\caption{The close-pair mechanism in $d=1$. A closest pair at gap $\Theta_{\mathbb P}(1/n^2)$ forces a secant slope of size $\Theta_{\mathbb P}(n^2)$. The $C^2$ spline or Mat\'ern structure transfers a definite fraction of that slope onto a neighbouring interval of typical length $\Theta_{\mathbb P}(1/n)$, producing $L^2$ mass of order $n$.}
+\label{fig:mechanism}
+\end{figure}
+
+\paragraph{The heuristic in more detail.}
+Consider an isolated pair $X_a,X_b$ at distance $r$, with no other sample point within distance of order $L=n^{-1/d}$. A competitor that equals $y_a$ at $X_a$, $y_b$ at $X_b$, is affine with slope $(y_b-y_a)/r$ along $X_b-X_a$, and is cut off at radius $L$ has energy of order $r^{-2}L^{d+2-2s}$ for the $H^s$ energy, $s=(d+3)/2$; its $L^2$ mass is of order $r^{-2}L^{d+2}$. The proofs make this rigorous in both directions. For the upper bounds, this competitor bounds the energy of the cardinal function $\psi_a$ (\cref{lem:classes}), and a localisation inequality $\|\psi_a\|_2^2\lesssim L^{2s}\mathcal E(\psi_a)$ converts energy into $L^2$ mass. For the lower bounds, an inverse (Gagliardo--Nirenberg) inequality shows that a slope $|y_b-y_a|/r$ cannot be produced with less $L^2$ mass. In $d=1$ the mechanism is explicit (\cref{fig:mechanism}): the secant slope across the closest pair is carried by the $C^2$ matching onto the neighbouring intervals. \Cref{tab:trichotomy} summarises the resulting scale count \eqref{eq:heuristic}.
+
+\begin{table}[t]
+\caption{The scale count \eqref{eq:heuristic} at Mat\'ern smoothness $\nu=3/2$: typical spacing $L$, closest-pair distance $r_{\min}$, the pair integral, and the proved behaviour.}
+\label{tab:trichotomy}
+\vskip 0.05in
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+$d$ & $L$ & $r_{\min}$ & $n^2L^{d+2}\int_{r_{\min}}^Lr^{d-3}dr$ & proved \\
+\midrule
+$1$ & $n^{-1}$ & $n^{-2}$ & $n^{-1}\int r^{-2}dr\asymp n$ & $R_n/n\Rightarrow\Lambda$ (\cref{thm:levy}) \\
+$2$ & $n^{-1/2}$ & $n^{-1}$ & $\int dr/r\asymp\log n$ & $\Median(R_n)\asymp\log n$ (\cref{thm:d2}) \\
+$3$ & $n^{-1/3}$ & $n^{-2/3}$ & $n^{1/3}\int dr\asymp1$ & $\E R_n=O(1)$ (\cref{thm:d3}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{One dimension: a L\'evy limit}
+\label{sec:d1}
+
+\begin{theorem}[L\'evy limit]
+\label{thm:levy}
+For the periodic cubic interpolant, the periodised Mat\'ern interpolant of order $\nu=3/2$ at any fixed $\kappa>0$, and the kernel with Fourier weights $(1+k^4)^{-1}$,
+\[
+\frac{R_n}{n}\ \Rightarrow\ \Lambda\ \stackrel d=\ \frac{2a^2}{Z^2},\qquad Z\sim\mathcal N(0,1),
+\]
+equivalently $\E e^{-s\Lambda}=e^{-2a\sqrt s}$, where $a$ is defined as follows. Let $(L_k^-)_{k\ge0}$, $(L_k^+)_{k\ge0}$ be independent sequences of i.i.d.\ $\mathrm{Exp}(1)$ variables. On each side let $w_0=1$ and let $(w_j)_{j\ge1}$ be the unique bounded solution of
+\begin{equation}\label{eq:levy-rec}
+2(L_{j-1}+L_j)\,w_j=L_j\,w_{j-1}+L_{j-1}\,w_{j+1},\qquad j\ge1 .
+\end{equation}
+Set $A=A_-+A_+$ and $a=\E\sqrt A$, where
+\begin{equation}\label{eq:levy-A}
+A_\pm=\sum_{k\ge0}\frac{(L_k^\pm)^3}{210}\bigl(2(w_k^\pm)^2+3w_k^\pm w_{k+1}^\pm+2(w_{k+1}^\pm)^2\bigr).
+\end{equation}
+Moreover $a_0\le a\le\sqrt{32/105}$ with $a_0=\frac{15\sqrt\pi}{8\sqrt{105}}\bigl(\frac12+\frac{\operatorname{arsinh}\sqrt3}{4\sqrt3}\bigr)$; numerically $0.2238\le a\le0.5521$. The same holds for periodic kernels with nonzero Fourier weights proportional to $k^{-4}$ and a positive weight at $k=0$.
+\end{theorem}
+
+The quantity $A$ is the $L^2$ energy of the limiting response of the cubic spline to a single collapsed gap: $w_j$ is the absolute value of the slope at the $j$-th vertex away from the gap (the slopes alternate in sign), and \eqref{eq:levy-A} is the exact Hermite energy of the intervals. The series converge almost surely because $0<w_j\le2^{-j}$.
+
+\begin{corollary}[Linear quantile law]
+\label{cor:quantile}
+Under the assumptions of \cref{thm:levy}, for every $q\in(0,1)$ every $q$-quantile of $R_n/n$ converges to $\lambda_q=2a^2/[\Phi^{-1}(1-q/2)]^2$. For every $\delta\in(0,1/2]$ there is $N_0$ such that for $n\ge N_0$ and all $q\in[\delta,1-\delta]$, every $q$-quantile of $R_n$ lies in $[\frac12\lambda_\delta n,2\lambda_{1-\delta}n]$. In particular $\Median(R_n)/n\to\lambda=2a^2/[\Phi^{-1}(3/4)]^2$, and $0.220\le\lambda\le1.340$.
+\end{corollary}
+
+\begin{proposition}[Infinite mean at every $n$]
+\label{prop:infmean}
+For the periodic cubic spline interpolant, $\E R_n=\infty$ for every $n\ge3$.
+\end{proposition}
+
+\Cref{prop:infmean} follows from a deterministic estimate (\cref{lem:det-lower}): if a gap of length $h$ has both neighbouring gaps of length at least $\ell\ge h$, then $\int f^2\gtrsim(\Delta y)^2\ell^3/h^2$; the density of the smallest gap is bounded below near $0$. \Cref{prop:infmean} is stated for the cubic spline only. Together with \cref{cor:quantile}, it shows that in $d=1$ the median, not the mean, is the right summary of the risk.
+
+\subsection{Proof overview}
+The full proofs are in \cref{app:levy}; \cref{app:levy} begins with a roadmap.
+
+\emph{Exact coordinates.} Starting the circular order at a sample point, the gaps are $2\pi(E_0,\dots,E_{n-1})/S_n$ with $E_i$ i.i.d.\ $\mathrm{Exp}(1)$ and $S_n=\sum_iE_i$. The cubic interpolant is determined by its vertex slopes, which solve
+\[
+s_i+\tfrac{a_i}2s_{i-1}+\tfrac{b_i}2s_{i+1}=\tfrac32(a_id_{i-1}+b_id_i),\qquad a_i+b_i=1,
+\]
+with secant slopes $d_i=(Y_{i+1}-Y_i)/E_i$. The off-diagonal part has $\ell^\infty$ norm exactly $1/2$ for \emph{every} gap sequence, so no separation assumption is needed. The response to the source $d_i$ decays like $2^{-\text{distance}}$, and its energy is an explicit quadratic form.
+
+\emph{Bulk and rare gaps.} Gaps with $nE_i>M$ contribute $O(n^2/M)$ to $\E\|g_n\|_2^2$, and the value part of the interpolant contributes $O(n)$; after division by $n^2$ only gaps with $nE_i\le M$ matter. A gap with $nE_i=u$ contributes about $n^2\Delta_i^2A_i/u^2$, where $\Delta_i\sim\mathcal N(0,2)$ is the label difference and $A_i$ the energy of the normalised response. As the gap collapses, the response converges to the two half-line solutions of \eqref{eq:levy-rec}, with energy $A$. The rescaled rare gaps converge to a Poisson process of rate $du$ on $(0,\infty)$ with independent marks $(A,\Delta)$. After truncating each response to $K$ neighbours (cost $O(K4^{-K})$ in energy), the responses of distinct rare gaps have disjoint supports with high probability, so
+\[
+\frac{R_n}{n}\ \Rightarrow\ \sum_\ell\frac{A_\ell\Delta_\ell^2}{U_\ell^2},\qquad\{U_\ell\}\ \text{rate-one Poisson on }(0,\infty).
+\]
+
+\emph{Identification and transfer.} The Poisson Laplace functional and $\int_0^\infty(1-e^{-b/u^2})du=\sqrt{\pi b}$ give $\exp(-\sqrt{\pi s}\,\E\sqrt A\,\E|\Delta|)=\exp(-2a\sqrt s)$, the Laplace transform of $2a^2/Z^2$. For the Mat\'ern and $(1+k^4)^{-1}$ kernels, the interpolant minimises $\int(f''^2+\beta f'^2+\gamma f^2)$. Orthogonality $\langle g_0'',v''\rangle=0$ to the cubic spline $g_0$, Poincar\'e inequalities on each interval for the difference $v$, and an inverse inequality for cubics give a relative $L^2$ difference $O_{\mathbb P}(\max_iE_i^3/\min_iE_i\cdot n^{-2})=O_{\mathbb P}(\log^3n/n)$. \Cref{cor:quantile} follows because $\Lambda$ has the continuous, strictly increasing distribution function $\operatorname{erfc}(a/\sqrt x)$.
+
+\emph{Why a $1/2$-stable law.} If $\{U_\ell\}$ is a rate-one Poisson process, the points $x_\ell=c/U_\ell^2$ form a Poisson process with intensity $\frac12c^{1/2}x^{-3/2}dx$, and a Poisson sum with intensity $\propto x^{-1-\alpha}$ is $\alpha$-stable; here $\alpha=1/2$. The exponent $1/2$ is the $d=1$ instance of \eqref{eq:heuristic}: gaps near $u/n$ have density $du$ and contribute $\propto u^{-2}$. The limit is not the contribution of the closest pair alone: moderately small gaps form the tail of the Poisson sum, and the bulk estimate shows that they produce no additional deterministic term. A certified Monte Carlo evaluation of $a$ is described in \cref{sec:numerics}.
+
+\subsection{Two comparisons}
+
+\begin{remark}[Piecewise-linear interpolation is tempered]
+\label{rem:twothirds}
+Let $f$ be the periodic piecewise-linear interpolant of uncorrelated labels with mean $0$ and variance $\sigma^2$ at \emph{any} distinct points of $\T$. On an interval of length $\ell_i$ between consecutive points, $\int_0^1((1-t)y_i+ty_{i+1})^2dt=(y_i^2+y_{i+1}^2+y_iy_{i+1})/3$, whose mean is $\frac23\sigma^2$. Multiplying by $\ell_i$, summing, and using $\sum_i\ell_i=2\pi$ gives $\E R_n=\frac23\sigma^2$ for every design. This interpolant minimises $\int(f')^2$ (constants unpenalised), and \citet{mallinar2022} note that one-dimensional Laplace interpolation approaches it as $n\to\infty$~\citep{belkin2018}. One more derivative in the energy turns a design-independent constant into the $\Theta(n)$ law of \cref{cor:quantile}.
+\end{remark}
+
+\begin{remark}[Comparison with the eigenframework]
+\label{rem:eigen}
+The eigenframework of \citet{mallinar2022} predicts, for power-law spectra $\lambda_i\sim i^{-\alpha}$, a limiting ridgeless test error $\alpha\sigma^2$, i.e.\ excess risk $(\alpha-1)\sigma^2$. The one-dimensional Mat\'ern $\nu=3/2$ kernel has eigenvalues proportional to $(\kappa^2+k^2)^{-2}$, so $\alpha=4$ and the prediction is a constant excess risk $3\sigma^2$, whereas \cref{cor:quantile} gives a median of order $n$ and a limit law with infinite mean. The prediction depends on the design only through the kernel spectrum, which is appropriate for Gaussian-equivalent designs; here the risk is governed by the smallest spacings of the design, which the spectrum does not see. This adds to existing evidence \citep{barzilai2024,cheng2024,tomasini2022} that Gaussian-design heuristics fail for kernel interpolation in low dimension.
+\end{remark}
+
+\section{Two dimensions: a logarithmic law}
+\label{sec:d2}
+
+\begin{theorem}[Logarithmic median law]
+\label{thm:d2}
+Let $d=2$, $\kappa>0$, and let $f_n$ be the interpolant for the periodised Mat\'ern kernel with Fourier weights proportional to $(\kappa^2+|k|^2)^{-5/2}$. There are constants $0<c_\kappa\le C_\kappa<\infty$ and an integer $N_0$, depending only on $\kappa$, such that for $n\ge N_0$,
+\[
+c_\kappa\log n\le\Median(R_n)\le C_\kappa\log n .
+\]
+The upper bound holds for every $n\ge2$, with a possibly larger constant.
+\end{theorem}
+
+The full proof is in \cref{app:d2}, which begins with a roadmap; tools shared with $d=3$ are in \cref{app:common}. The RKHS is $H^{5/2}(\T^2)$. Its energy $\mathcal E$ is equivalent to $\|f\|_2^2+[D^2f]^2_{H^{1/2}}$, where $[\,\cdot\,]_{H^{1/2}}$ is the Gagliardo seminorm with kernel $|x-y|^{-3}$; it is nonlocal, which is the main technical difficulty.
+
+\paragraph{Lower bound.}
+Partition $\T^2$ into $\asymp n$ disjoint cells and let $S=\sum_\alpha W_\alpha$, where $W_\alpha=(\Delta y_\alpha)^2/(nh_\alpha)^2$ if cell $\alpha$ contains exactly one pair, at distance $h_\alpha\in[1/n,cn^{-1/2}]$, and no other point. A second-moment computation gives $\E S\asymp\log n$ and $\operatorname{Var}S=O(1)$; this is the $\int dr/r$ of \eqref{eq:heuristic}. A competitor interpolant made of bumps and close-pair dipoles shows $\mathcal E(f_n)=O(n^{5/2}\log n)$ with probability at least $0.89$. In a cell, the slope across the pair is controlled by local quantities:
+
+\begin{lemma}[Local Gagliardo--Nirenberg inequality; \cref{lem:gn}]
+\label{lem:gn-main}
+For a ball $B=B(z_0,R)\subset\T^2$ with $R<\pi/4$, $f\in H^{5/2}(\T^2)$, and $X_a,X_b\in B(z_0,R/2)$ at distance $h>0$,
+\begin{align*}
+\frac{|f(X_b)-f(X_a)|}{h}&\le C\|f\|_{L^2(B)}^{1/5}\,\Theta^{4/5},\\
+\Theta&=R^{-5/2}\|f\|_{L^2(B)}+[D^2f]_{H^{1/2}(B)}.
+\end{align*}
+\end{lemma}
+The proof uses a quadratic Poincar\'e step on the ball, a cutoff to $\mathbb R^2$, and the Fourier form of the Gagliardo seminorm. In a cell where $\|f_n\|^2_{L^2(B)}\le\varepsilon W_\alpha$, this forces $[D^2f_n]^2_{H^{1/2}(B)}\gtrsim\varepsilon^{-1/4}n^{5/2}W_\alpha$. The seminorm is superadditive over disjoint cells, so the energy budget allows at most a fraction $O(\varepsilon^{1/4})$ of $S$ in such cells. The rest gives $R_n\ge c\,\varepsilon\log n$ with probability above $1/2$.
+
+\paragraph{Upper bound.}
+By \eqref{eq:trace} it suffices to bound $\E\sum_i\|\psi_i\|_2^2$. Let $L=n^{-1/d}$ and $\rho_k=2^kL$. For a centre $z$ and a set $Z$ of $N\ge n/2$ i.i.d.\ uniform points, the \emph{local fill parameter} $M(z,Z)$ is the least integer $m\ge1$ such that
+\[
+\sup_{x\in\overline B(z,8\rho_k)}d(x,Z)\le a\,L\,(k+m)^{1/d}\qquad\text{for all }k\ge0 ;
+\]
+for a suitable constant $a$, $\P(M>m)\le Ce^{-m}$ (\cref{lem:fill}). The key estimate is:
+
+\begin{proposition}[Localisation; \cref{lem:localise2}]
+\label{prop:loc-main}
+Let $d=2$, let $\psi_i$ be the cardinal function at $X_i$, and let $M_i=M(X_i,Z)$ for some $Z\subset\{X_j\}_{j\ne i}$. Then
+\begin{equation}\label{eq:loc-main}
+\|\psi_i\|_2^2\le C\,L^{5}M_i^3\,\mathcal E(\psi_i).
+\end{equation}
+\end{proposition}
+ Its proof combines a sampling inequality for functions vanishing on a dense set (via stable $\mathcal P_2$-unisolvent arrays) with a squared-cutoff identity. With $\mathsf A=\kappa^2-\Delta$, $w=\mathsf A\psi_i$, $\mathcal E(u)=\mathcal B(\mathsf Au,\mathsf Au)$ for the $H^{1/2}$ form $\mathcal B$, and a cutoff $\eta$ vanishing near $X_i$, orthogonality of $\psi_i$ to $\eta^2\psi_i$ gives
+\begin{align*}
+\|\eta w\|^2_{\mathcal B}={}&\mathcal B(w,\Xi)\\
+&+\tfrac12\iint W_\kappa(x-y)w(x)w(y)(\eta(x)-\eta(y))^2 ,
+\end{align*}
+where $\Xi$ is a commutator and $W_\kappa(z)\asymp|z|^{-3}$ is the jump kernel of $\mathcal B$. The squared cutoff difference makes every term small, giving $\mathcal E(\eta\psi_i)\lesssim(r/\rho)\mathcal E(\psi_i)$ at cutoff radius $\rho$ and fill radius $r$; summing over dyadic annuli gives \eqref{eq:loc-main}. Competitors bound $\mathcal E(\psi_i)\lesssim h_i^{-2}t_i^{-1}$ when $X_i$ has an isolated nearest neighbour at distance $h_i$ and the next point at distance $\asymp t_i$. On the event $G$ that no pair is closer than $\delta/n$, H\"older's inequality (no independence between $M_i$ and $t_i$ is needed) and the pair density give
+\begin{align*}
+\E[R_n\mathbf 1_G]&\lesssim n^2L^5\,\E[M^3t^{-1}]\int_{\delta/n}^{L}\frac{dh}{h}\\
+&\lesssim n^2L^4\log n\asymp\log n ,
+\end{align*}
+and Markov's inequality concludes.
+
+\paragraph{Relation to Lagrange-function localisation.} For quasi-uniform centres, decay of Lagrange functions and bounded Lebesgue constants are known \citep{hangelbroek2010}. A uniform random design is not quasi-uniform: its mesh ratio grows polynomially in $n$, and arbitrarily close pairs occur. \Cref{prop:loc-main} therefore uses only the fill of the points \emph{other} than $X_i$, at all dyadic scales, through the random parameter $M_i$; it needs no separation, and a bound polynomial in $M_i$ suffices because $M_i$ has exponential tails. In $d=2$ the energy is nonlocal, and the cutoff argument is carried out with the heat-kernel (jump-kernel) representation of the $H^{1/2}$ form. The close pairs enter only through the competitor bound on $\mathcal E(\psi_i)$, which is where the pair integral of \eqref{eq:heuristic} appears.
+
+\section{Three dimensions: bounded risk}
+\label{sec:d3}
+
+\begin{theorem}[Bounded mean and median]
+\label{thm:d3}
+Let $d=3$, $\kappa>0$, and let $f_n$ be the interpolant for the periodised Mat\'ern kernel with Fourier weights proportional to $(\kappa^2+|k|^2)^{-3}$. There is $C_\kappa<\infty$ such that for every $n\ge6$, $\E R_n\le C_\kappa$ and $\Median(R_n)\le C_\kappa$.
+\end{theorem}
+
+\paragraph{Proof overview.}
+(Full proof in \cref{app:d3}.) The RKHS is $H^3(\T^3)$, whose energy $\mathcal E(u)=\sum_{m=0}^3\binom3m\kappa^{6-2m}\|D^mu\|_2^2$ is local. The scheme is the upper-bound scheme of $d=2$, with two simplifications. First, by the Leibniz rule,
+\[
+\mathcal E(\eta u)=\mathcal E(u,\eta^2u)+Q_\eta(u),
+\]
+where $Q_\eta(u)$ is an integral over the transition shell of $\eta$ in which every term carries at least two derivatives of $\eta$ (the cross terms with one derivative cancel exactly), and there is no off-diagonal term. Each derivative of $\eta$ costs $\rho^{-1}$ and is matched by a factor $r$ from the sampling inequality, so $\mathcal E(\eta\psi_i)\lesssim(r/\rho)^2\mathcal E(\psi_i)$ and $\|\psi_i\|_2^2\lesssim L^6M_i^{8/3}\mathcal E(\psi_i)$ with $L=n^{-1/3}$. Second, the pair sum is
+\[
+\E\sum_i\|\psi_i\|_2^2\lesssim n^2L^6\,\E[M^{8/3}t^{-1}]\int_0^{L}dh\asymp1,
+\]
+which converges down to $h=0$. No separation event is needed, so the mean itself is bounded; Markov's inequality bounds the median. The competitor, sampling, fill-parameter and trace estimates are shared with $d=2$ and proved once in \cref{app:common}. \Cref{tab:ingredients} compares the three proofs.
+
+\begin{table}[t]
+\caption{Ingredients of the proofs. ``Loc.'' is the localisation bound $\|\psi_i\|_2^2\lesssim L^{2s}M_i^p\mathcal E(\psi_i)$; ``sep.'' is whether a minimum-separation event is used.}
+\label{tab:ingredients}
+\vskip 0.05in
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cllll}
+\toprule
+$d$ & energy & key step & pair integral & sep. \\
+\midrule
+$1$ & $\int f''^2$ (+ lower order) & slope system, Poisson limit & --- & no \\
+$2$ & $H^{5/2}$, nonlocal & loc.\ $p=3$, factor $r/\rho$ & $\int_{\delta/n}^Ldh/h$ & yes \\
+$3$ & $H^3$, local & loc.\ $p=8/3$, factor $(r/\rho)^2$ & $\int_0^Ldh$ & no \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Numerical check of the L\'evy limit}
+\label{sec:numerics}
+
+\begin{table}[t]
+\caption{Periodic-cubic Monte Carlo of $R_n/n$ versus the L\'evy law of \cref{thm:levy} with $\hat a=0.299914$: predicted median $0.39543$, $q_{10}=0.0665$, $q_{25}=0.1359$, $q_{75}=1.772$, $\P(\Lambda>1)=0.3285$. CI: bootstrap $95\%$ interval for the median. The rows $n=3200,6400$ combine two independent streams ($2000+6000$ and $1500+6500$ seeds).}
+\label{tab:mc}
+\vskip 0.05in
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rccccccc}
+\toprule
+$n$ & seeds & median & $95\%$ CI & $q_{10}$ & $q_{25}$ & $q_{75}$ & $\P(>1)$ \\
+\midrule
+$400$ & $2000$ & $0.4326$ & $(0.3784,0.4690)$ & $0.0742$ & $0.1530$ & $2.093$ & $0.344$ \\
+$800$ & $2000$ & $0.3851$ & $(0.3493,0.4290)$ & $0.0720$ & $0.1396$ & $1.800$ & $0.318$ \\
+$1600$ & $1500$ & $0.3636$ & $(0.3147,0.4149)$ & $0.0704$ & $0.1401$ & $1.810$ & $0.329$ \\
+$3200$ & $8000$ & $0.4041$ & $(0.3848,0.4247)$ & $0.0681$ & $0.1392$ & $1.792$ & $0.330$ \\
+$6400$ & $8000$ & $0.3877$ & $(0.3699,0.4106)$ & $0.0670$ & $0.1346$ & $1.755$ & $0.327$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The scale $a$ was evaluated from the finite-window recursion of \cref{app:recipe} with window $K=40$ and $m=200000$ independent copies (seed $20261116$). This gives $\hat a=0.299914$ and the predicted median $\hat\lambda=0.39543$; the empirical $95\%$ Monte Carlo intervals are $[0.29876,0.30107]$ for $a$ and $[0.3924,0.3985]$ for $\lambda$. The truncation bias is at most $\sqrt{42}\,2^{-40}<5.9\cdot10^{-12}$, and the Chebyshev bound \eqref{eq:A-cheb} certifies $|\hat a-a|\le0.0056$ with probability at least $0.95$. \Cref{tab:mc} compares this prediction with the exact periodic-cubic risk at $n$ up to $6400$. At $n=3200$ and $6400$, with $8000$ seeds each, the bootstrap intervals for the median contain $0.39543$; at $n=6400$ the empirical $q_{25}$ is $0.1346$ (predicted $0.1359$) and $\P(R_n/n>1)=0.327$ (predicted $0.3285$). The finite-$n$ medians of this heavy-tailed law still move by a few hundredths. The agreement checks the theorem; it is not part of its proof.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Summary.} The three theorems confirm the scale count \eqref{eq:heuristic}. At Mat\'ern smoothness $\nu=3/2$, close pairs make interpolation of noise catastrophic in $d=1$ (linearly, with a L\'evy limit and infinite mean), mildly catastrophic in $d=2$ (logarithmically), and harmless in the mean in $d=3$. In the language of \citet{mallinar2022}, the same kernel family moves from catastrophic to at most tempered as the dimension grows, at fixed $\nu$, for a reason that is invisible to the spectrum: the geometry of the closest design points.
+
+\paragraph{Open problems.} (i) A matching lower bound in $d=3$, i.e.\ a positive limit of $\E R_n$. (ii) A distributional limit in $d=2$; the heuristic suggests a $1$-stable law after centring by a multiple of $\log n$. (iii) Other smoothness and $d\ge4$: the scale count \eqref{eq:heuristic} changes with $\nu$, and in $d=1$ the boundary between the tempered piecewise-linear case (\cref{rem:twothirds}) and the linear law is not settled. (iv) The bias term for smooth targets, which adds to the noise-only risk studied here. (v) Non-uniform densities bounded away from $0$ and $\infty$, and bounded domains; the proofs are local, but boundary effects would have to be handled. (vi) Small ridge penalties $\lambda_n\to0$: a ridge removes the singular dependence on the closest pair, and the threshold for $\lambda_n$ below which the close-pair regime appears is open.
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the theoretical understanding of overfitting in machine learning. We do not see societal consequences that need to be highlighted specifically.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix/A_levy}
+\input{appendix/B_common}
+\input{appendix/C_d2}
+\input{appendix/D_d3}
+\input{appendix/E_facts}
+
+\end{document}

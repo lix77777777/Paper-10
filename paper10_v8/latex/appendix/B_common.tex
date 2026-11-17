@@ -1,0 +1,150 @@
+\section{Tools shared by the proofs in dimensions two and three}
+\label{app:common}
+
+Throughout this appendix $d\in\{2,3\}$, $s=(d+3)/2$ (so $s=5/2$ for $d=2$ and $s=3$ for $d=3$), $L=n^{-1/d}\le1$, and $d(\cdot,\cdot)$ is the torus distance on $\T^d=(\mathbb R/2\pi\mathbb Z)^d$, with diameter $D_{\T}=\pi\sqrt d$. Balls $B(z,r)$ are torus balls; for $r\le\pi$ the projection of the Euclidean ball of radius $r$ onto $B(z,r)$ is injective and volume-preserving, and for $r\le\pi/2$ it is an isometry; we use local Euclidean coordinates in such balls. For $V\subset\T^d$ and $t>0$, $V_t=\{x:d(x,V)\le t\}$. Constants $C,c$ may depend on $d$, $\kappa$ and fixed auxiliary functions, never on $n$ or on the configuration.
+
+\subsection{Energy and cardinal functions}
+For $u\in L^2(\T^d)$ let $\hat u_k=(2\pi)^{-d}\int u\,e^{-ik\cdot x}dx$ and
+\[
+\mathcal E(u,v)=(2\pi)^d\sum_{k\in\mathbb Z^d}(\kappa^2+|k|^2)^s\,\hat u_k\overline{\hat v_k},\qquad \mathcal E(u)=\mathcal E(u,u),
+\]
+with $H^s(\T^d)=\{u:\mathcal E(u)<\infty\}$. For an integer $m$ let $\mathcal E_m$ be the same form with exponent $m$ in place of $s$. Since $\widehat{\partial_Iu}_k=i^{|I|}k^I\hat u_k$ and $\sum_{|I|=j}(k^I)^2=|k|^{2j}$ (sum over ordered index tuples $I$), Parseval gives
+\begin{equation}\label{eq:B-integer}
+\mathcal E_m(u)=\sum_{j=0}^m\tbinom mj\kappa^{2(m-j)}\|D^ju\|_{L^2(\T^d)}^2 ,
+\end{equation}
+where $|D^ju|^2=\sum_{|I|=j}(\partial_Iu)^2$. In particular $\mathcal E=\mathcal E_3$ when $d=3$, while for $d=2$ Cauchy--Schwarz on the Fourier side gives $\mathcal E(u)\le\mathcal E_2(u)^{1/2}\mathcal E_3(u)^{1/2}$.
+
+\begin{lemma}[Cardinal functions]
+\label{lem:cardinal}
+(a) Every $u\in H^s(\T^d)$ has $\sum_k|\hat u_k|<\infty$, hence is continuous, and $\|u\|_{L^2}^2\le\kappa^{-2s}\mathcal E(u)$.
+(b) For the kernel $K(x,y)=c_K\sum_k(\kappa^2+|k|^2)^{-s}e^{ik\cdot(x-y)}$, $c_K>0$, one has $\mathcal E(K(\cdot,y),v)=(2\pi)^dc_Kv(y)$; hence the RKHS norm of $K$ is $((2\pi)^dc_K)^{-1/2}\mathcal E^{1/2}$.
+(c) Let $X=\{X_1,\dots,X_n\}$ be distinct. There are unique $\psi_i\in\operatorname{span}\{K(\cdot,X_j)\}$ with $\psi_i(X_j)=\delta_{ij}$. Moreover $\mathcal E(\psi_i,v)=0$ for every $v\in H^s$ with $v|_X=0$, and every $g\in H^s$ with $g(X_j)=\delta_{ij}$ satisfies $\mathcal E(g)=\mathcal E(\psi_i)+\mathcal E(g-\psi_i)$.
+(d) The ridgeless interpolant is $f_n=\sum_iy_i\psi_i$, and for i.i.d.\ $\mathcal N(0,1)$ labels independent of $X$, $\E[R_n\mid X]=(2\pi)^{-d}\sum_i\|\psi_i\|_{L^2}^2$.
+\end{lemma}
+
+\begin{proof}
+(a) By Cauchy--Schwarz, $\sum_k|\hat u_k|\le((2\pi)^{-d}\mathcal E(u))^{1/2}(\sum_k(\kappa^2+|k|^2)^{-s})^{1/2}$, finite since $2s>d$; and $\|u\|_2^2=(2\pi)^d\sum_k|\hat u_k|^2$. (b) The coefficients of $K(\cdot,y)$ are $c_K(\kappa^2+|k|^2)^{-s}e^{-ik\cdot y}$, so $\mathcal E(K(\cdot,y),v)=(2\pi)^dc_K\sum_ke^{-ik\cdot y}\overline{\hat v_k}=(2\pi)^dc_Kv(y)$ for real $v$. (c) If $\sum_jc_jK(\cdot,X_j)=0$, then by (b) $\sum_jc_jv(X_j)=0$ for every trigonometric polynomial $v$; as trigonometric polynomials take arbitrary values on finitely many distinct points, $c=0$. So the kernel matrix is positive definite and $\psi_i$ exists uniquely. By (b), $\mathcal E(\psi_i,v)$ is a combination of the values $v(X_j)=0$. Applying this to $v=g-\psi_i$ gives the Pythagoras identity. (d) $\sum_iy_i\psi_i$ interpolates and, by (c), has smaller energy than any other interpolant; it is the minimum-norm interpolant \citep[Chapter~13]{wendland2005}. Expanding $\int f_n^2$ and taking the expectation over the labels gives the last formula.
+\end{proof}
+
+\subsection{Competitors}
+
+\begin{lemma}[Bumps and dipoles]
+\label{lem:bump}
+Fix $\phi\in C_c^\infty(B(0,1))$ with $\phi(0)=1$. Let $z\in\T^d$, $0<t\le1$, $b(x)=\phi((x-z)/t)$, and, for a unit vector $e$ and $0<h\le t/2$, $g(x)=\phi((x-z)/t)\,(1-e\cdot(x-z)/h)$. Then $g(z)=1$, $g(z+he)=0$, $\operatorname{supp}b,\operatorname{supp}g\subset B(z,t)$, and
+\[
+\mathcal E(b)\le Ct^{-3},\qquad\mathcal E(g)\le Ch^{-2}t^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By scaling, $\|D^j[\phi(\cdot/t)]\|_2^2=t^{d-2j}\|D^j\phi\|_2^2$. Since $g=\phi(\cdot/t)-(t/h)\tilde\phi(\cdot/t)$ with $\tilde\phi(\xi)=(e\cdot\xi)\phi(\xi)$, $\|D^jg\|_2^2\le2t^{d-2j}(\|D^j\phi\|_2^2+(t/h)^2\|D^j\tilde\phi\|_2^2)$. By \eqref{eq:B-integer} and $t\le1$, $\mathcal E_m(b)\le Ct^{d-2m}$ and $\mathcal E_m(g)\le Ct^{d-2m}(1+t^2/h^2)$. For $d=3$ take $m=3$; for $d=2$ use $\mathcal E\le\mathcal E_2^{1/2}\mathcal E_3^{1/2}$. In both cases $\mathcal E(b)\le Ct^{d-2s}=Ct^{-3}$ and $\mathcal E(g)\le Ct^{-3}(1+t^2/h^2)\le\frac54Ch^{-2}t^{-1}$, because $t^2/h^2\ge4$.
+\end{proof}
+
+For $i\le n$ let $h_i$ and $\varrho_i$ be the distances from $X_i$ to its nearest and second-nearest other sample points, and $t_i=\min(L,\varrho_i/2)$. Split the indices into the classes
+\[
+\mathrm I:\ h_i\ge L/8;\qquad\mathrm{II}:\ h_i<L/8,\ \varrho_i<4h_i;\qquad\mathrm{III}:\ h_i<L/8,\ \varrho_i\ge4h_i.
+\]
+
+\begin{lemma}[Energy of cardinal functions]
+\label{lem:classes}
+$\mathcal E(\psi_i)\le CL^{-3}$ for $i\in\mathrm I$, $\mathcal E(\psi_i)\le Ch_i^{-3}$ for $i\in\mathrm{II}$, and $\mathcal E(\psi_i)\le Ch_i^{-2}t_i^{-1}$ for $i\in\mathrm{III}$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:cardinal}(c) it suffices to exhibit $g$ with $g(X_j)=\delta_{ij}$. For $\mathrm I$ and $\mathrm{II}$ use the bump of \cref{lem:bump} at $z=X_i$ with $t=L/16$, resp.\ $t=h_i/2$; its support contains no other sample point. For $\mathrm{III}$, let $X_b$ be the nearest neighbour, write $X_b=X_i+h_ie$, and use the dipole with $t=t_i$, $h=h_i$. Since $h_i<L/8$ and $\varrho_i\ge4h_i$, $t_i\ge2h_i$; the support $B(X_i,t_i)$ contains $X_b$, where $g=0$, and no other sample point, because $\varrho_i\ge2t_i$.
+\end{proof}
+
+\subsection{Unisolvent arrays and a sampling inequality}
+
+Let $Q_1=[0,1]^d$, $v_0=(\frac14,\dots,\frac14)$, and $\xi_\theta=v_0+\theta/4$ for $\theta\in\mathbb Z_{\ge0}^d$ with $\theta_1+\dots+\theta_d\le2$. These $(d+1)(d+2)/2=\dim\mathcal P_2$ points are the vertices and edge midpoints of the simplex with vertices $v_0$ and $v_0+e_j/2$; they lie in $[\frac14,\frac34]^d$.
+
+\begin{lemma}[Stable $\mathcal P_2$-unisolvent arrays]
+\label{lem:array}
+There are $\rho_\star\in(0,\frac18)$ and $\Lambda<\infty$, depending only on $d$, such that if $|\xi'_\theta-\xi_\theta|\le\rho_\star$ for all $\theta$, then every $p\in\mathcal P_2$ (polynomials of degree at most two) satisfies $\sup_{Q_1}|p|\le\Lambda\max_\theta|p(\xi'_\theta)|$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_j(x)=2x_j-\frac12$ ($1\le j\le d$) and $\lambda_0=1-\sum_j\lambda_j$ be the barycentric coordinates of the simplex. At every node each $\lambda_j\in\{0,\frac12,1\}$. The quadratics $\lambda_j(2\lambda_j-1)$ (one per vertex) and $4\lambda_j\lambda_k$ (one per edge midpoint) equal $1$ at their own node and $0$ at all other nodes: at a vertex only one $\lambda$ is nonzero, and at a midpoint other than $m_{jk}$ one of $\lambda_j,\lambda_k$ vanishes. Call them $L_\theta$. The evaluation map $\mathcal P_2\to\mathbb R^{\dim\mathcal P_2}$ is onto, hence bijective, and $(L_\theta)$ is a basis. The $L_\theta$ are Lipschitz on $Q_1$ with a common constant $\mathrm{Lip}$. With $M_{\theta\theta'}=L_{\theta'}(\xi'_\theta)$, we get $\|M-I\|_{\ell^\infty\to\ell^\infty}\le\dim\mathcal P_2\cdot\mathrm{Lip}\cdot\rho_\star\le\frac12$ for $\rho_\star$ small, so $\|M^{-1}\|_{\ell^\infty\to\ell^\infty}\le2$. For $p=\sum_\theta c_\theta L_\theta$, $(p(\xi'_\theta))_\theta=Mc$, so $\|c\|_\infty\le2\max_\theta|p(\xi'_\theta)|$ and $\sup_{Q_1}|p|\le\Lambda_0\|c\|_\infty$ with $\Lambda_0=\sup_{Q_1}\sum_\theta|L_\theta|$. Take $\Lambda=2\Lambda_0$.
+\end{proof}
+
+\begin{lemma}[Zeros lemma on the unit cube]
+\label{lem:zeros}
+Let $u\in H^2(Q_1)$ vanish at points $\xi'_\theta$ with $|\xi'_\theta-\xi_\theta|\le\rho_\star$, and let $\mathcal S\ge0$ satisfy $\|\partial^\alpha u-\textstyle\int_{Q_1}\partial^\alpha u\|_{L^2(Q_1)}\le\mathcal S$ for all $|\alpha|=2$. Then $\|D^mu\|_{L^2(Q_1)}\le C_Z\mathcal S$ for $m=0,1,2$, with $C_Z$ depending only on $d$.
+\end{lemma}
+
+\begin{proof}
+Choose $p\in\mathcal P_2$ with $\int_{Q_1}\partial^\alpha(u-p)=0$ for all $|\alpha|\le2$ (fix the quadratic coefficients, then the linear ones, then the constant), and let $w=u-p$. Then $\|D^2w\|_2\le C\mathcal S$, and the Poincar\'e--Wirtinger inequality on $Q_1$ (constant $1/\pi$, by the Neumann cosine expansion), applied to the mean-zero functions $\partial_jw$ and $w$, gives $\|w\|_{H^2(Q_1)}\le C\mathcal S$. The Sobolev embedding $H^2(Q_1)\hookrightarrow C(Q_1)$, valid for $d\le3$ \citep[Chapter~1]{brenner2008}, gives $\sup_{Q_1}|w|\le C\mathcal S$. Since $u(\xi'_\theta)=0$, $p(\xi'_\theta)=-w(\xi'_\theta)$, so $\sup_{Q_1}|p|\le\Lambda C\mathcal S$ by \cref{lem:array}, and $\|p\|_{H^2(Q_1)}\le C\sup_{Q_1}|p|$ because all norms on $\mathcal P_2$ are equivalent. Hence $\|D^mu\|_2\le\|w\|_{H^2}+\|p\|_{H^2}\le C_Z\mathcal S$.
+\end{proof}
+
+For an open $U\subset\T^d$, define the \emph{top-order seminorm}
+\[
+\mathcal T_U(u)^2=\sum_{|\alpha|=2}\iint_{U\times U}\frac{|\partial^\alpha u(x)-\partial^\alpha u(y)|^2}{d(x,y)^3}\,dx\,dy\ \ (d=2),\qquad\mathcal T_U(u)^2=\|D^3u\|_{L^2(U)}^2\ \ (d=3).
+\]
+For $d=2$ we also write $[D^2u]_{H^{1/2}(U)}=\mathcal T_U(u)$. In both cases $\mathcal T_U(u)\le\mathcal T_{U'}(u)$ for $U\subset U'$, and $\sum_m\mathcal T_{U_m}(u)^2\le\mathcal T_{U}(u)^2$ for disjoint $U_m\subset U$ (the sets $U_m\times U_m$ are disjoint).
+
+\begin{lemma}[Sampling inequality]
+\label{lem:sampling}
+Let $\beta_\star=1/\rho_\star$, $c_0=2\sqrt d\,\beta_\star$ and $r_0=\pi/(4\sqrt d\beta_\star)$. If $0<r<r_0$, $V\subset\T^d$, $u\in H^s(\T^d)$, and every point of $V_{c_0r}$ lies within distance $r$ of a zero of $u$, then
+\[
+\|D^mu\|_{L^2(V)}^2\le C\,r^{2s-2m}\,\mathcal T_{V_{c_0r}}(u)^2,\qquad m=0,1,2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N=\lfloor2\pi/(\beta_\star r)\rfloor\ge1$ and $\ell=2\pi/N\in[\beta_\star r,2\beta_\star r]$, and partition $\T^d$ into $N^d$ cubes of side $\ell$. A cube has diameter $\sqrt d\,\ell<\pi/2$, so torus distance equals Euclidean distance on it. Let $Q=x_Q+\ell Q_1$ be a cube meeting $V$; then $Q\subset V_{\sqrt d\ell}\subset V_{c_0r}$. For each $\theta$, the point $x_Q+\ell\xi_\theta$ lies in $V_{c_0r}$, so some zero $z_\theta$ of $u$ satisfies $d(z_\theta,x_Q+\ell\xi_\theta)\le r\le\rho_\star\ell$; since $\xi_\theta\in[\frac14,\frac34]^d$ and $\rho_\star<\frac18$, $z_\theta\in Q$. Let $\tilde u(y)=u(x_Q+\ell y)$ on $Q_1$; it vanishes at $(z_\theta-x_Q)/\ell$, within $\rho_\star$ of $\xi_\theta$. For $d=3$, Poincar\'e--Wirtinger gives the hypothesis of \cref{lem:zeros} with $\mathcal S=\pi^{-1}\mathcal T_{Q_1}(\tilde u)$. For $d=2$, Jensen's inequality gives, for $g=\partial^\alpha\tilde u$,
+\[
+\|g-\textstyle\int_{Q_1}g\|_{L^2(Q_1)}^2\le\iint_{Q_1^2}|g(x)-g(y)|^2\le(\sqrt2)^3\iint_{Q_1^2}\frac{|g(x)-g(y)|^2}{|x-y|^3},
+\]
+so $\mathcal S=2^{3/4}\mathcal T_{Q_1}(\tilde u)$ works. By scaling, $\|D^m\tilde u\|_{L^2(Q_1)}^2=\ell^{2m-d}\|D^mu\|_{L^2(Q)}^2$ and $\mathcal T_{Q_1}(\tilde u)^2=\ell^{2s-d}\mathcal T_Q(u)^2$ (in both dimensions $2s-d=3$). \Cref{lem:zeros} gives $\|D^mu\|_{L^2(Q)}^2\le C\ell^{2s-2m}\mathcal T_Q(u)^2$. Summing over the cubes meeting $V$, using disjointness and $\ell\le2\beta_\star r$, proves the claim.
+\end{proof}
+
+\subsection{A random local fill parameter}
+
+\begin{lemma}[Fill parameter]
+\label{lem:fill}
+There are constants $a\ge2$ and $C$ with the following property. Let $z\in\T^d$ and let $Z$ consist of $N\ge n/2$ i.i.d.\ uniform points. Put $\rho_k=2^kL$. There is an integer $M=M(z,Z)\ge1$ such that
+\begin{equation}\label{eq:B-fill}
+\sup_{x\in\overline B(z,8\rho_k)}d(x,Z)\le aL(k+M)^{1/d}\quad\text{for all }k\ge0,\qquad\P(M>m)\le Ce^{-m}.
+\end{equation}
+In particular $\E M^p\le C_p$ for every $p>0$. The same holds conditionally on any points of the sample that are not in $Z$, provided $Z$ consists of the remaining points and $N\ge n/2$; we use this with at most three excluded indices and $n\ge6$.
+\end{lemma}
+
+\begin{proof}
+Take a periodic grid of mesh $\ell_g=2\pi/\lceil2\pi/L\rceil\in[L/2,L]$; every point is within $\sqrt d\,\ell_g/2\le L$ of the grid, and at most $C2^{dk}$ grid points lie within $L$ of $\overline B(z,8\rho_k)$. Fix $m\ge1$, $k\ge0$ and $h=aL(k+m)^{1/d}\ge2L$. If $h\ge D_{\T}$ the bound at $(k,m)$ holds trivially. Otherwise, if some $x\in\overline B(z,8\rho_k)$ has $d(x,Z)>h$, a grid point $g$ with $d(g,x)\le L\le h/2$ has $B(g,h/2)\cap Z=\emptyset$. As $h/2<\pi$, this ball has volume $\omega_d(h/2)^d$, so its emptiness has probability at most $\exp(-N\omega_dh^d/(2^d(2\pi)^d))\le\exp(-c_da^d(k+m))$, using $N\ge n/2$ and $nL^d=1$. Choosing $a$ with $c_da^d\ge d\log2+1$, a union bound over the grid points and over $k$ shows that the bound fails for some $k$ with probability at most $C\sum_k2^{dk}2^{-dk}e^{-k}e^{-m}\le C'e^{-m}$. Let $M$ be the least $m\ge1$ for which the bound holds for all $k$; it exists because the bound holds once $aLm^{1/d}\ge D_{\T}$, and it is monotone in $m$. Then $\{M>m\}$ is contained in the failure event at level $m$. The conditional statement holds because the points of $Z$ are i.i.d.\ uniform and independent of the excluded points.
+\end{proof}
+
+\subsection{Trace assembly}
+
+For an index $i$ and an index set $J\not\ni i$, let $M_{i,J}=M(X_i,\{X_j\}_{j\in J})$ be the fill parameter of \cref{lem:fill}.
+
+\begin{lemma}[Expected trace]
+\label{lem:trace}
+Let $n\ge6$ and $p>0$, and assume the localisation bound
+\begin{equation}\label{eq:B-loc}
+\|\psi_i\|_{L^2}^2\le C_{\rm loc}\,L^{d+3}M_{i,J}^p\,\mathcal E(\psi_i)\qquad\text{for all $i$ and all $J\subset\{1,\dots,n\}\setminus\{i\}$ with $|J|\ge n-3$.}
+\end{equation}
+If $d=3$, then $\E\sum_i\|\psi_i\|_2^2\le C$. If $d=2$ and $G=\{\min_{i\ne j}d(X_i,X_j)\ge\delta/n\}$ with $\delta\in(0,1]$, then $\E[\mathbf 1_G\sum_i\|\psi_i\|_2^2]\le C\log n$. Here $C$ depends on $\kappa,p,C_{\rm loc}$ and $\delta$.
+\end{lemma}
+
+\begin{proof}
+For $h<\pi$ the law of $d(X_i,X_b)$ has density at most $Ch^{d-1}$, and $\P(d(X_i,X_j)<r)\le Cr^d$. We use \cref{lem:classes} for $\mathcal E(\psi_i)$ and $nL^d=1$.
+
+\emph{Class $\mathrm I$.} With $J=\{1,\dots,n\}\setminus\{i\}$, \eqref{eq:B-loc} and \cref{lem:fill} give $\E\sum_{i\in\mathrm I}\|\psi_i\|_2^2\le C\,n\,L^{d+3}L^{-3}=C$.
+
+\emph{Class $\mathrm{II}$.} Let $b,b'$ be the nearest and second-nearest neighbours of $i$ and $J=\{1,\dots,n\}\setminus\{i,b,b'\}$. Bounding the sum over $i\in\mathrm{II}$ by the sum over ordered triples of distinct indices $(i,b,b')$ with $h=d(X_i,X_b)<L/8$ and $d(X_i,X_{b'})<4h$, and conditioning on $X_i,X_b,X_{b'}$ (given which $\E M_{i,J}^p\le C$),
+\[
+\E\sum_{i\in\mathrm{II}}\|\psi_i\|_2^2\le CL^{d+3}n^3\int_0^{L/8}h^{-3}\,h^{d-1}\,h^d\,dh\le CL^{d+3}n^3L^{2d-3}=C .
+\]
+
+\emph{Class $\mathrm{III}$.} For an ordered pair $(i,b)$ let $s_{ib}=\min_{j\ne i,b}d(X_i,X_j)$, $t_{ib}=\min(L,s_{ib}/2)$ and $J=\{1,\dots,n\}\setminus\{i,b\}$. If $b$ is the nearest neighbour of $i$, then $s_{ib}=\varrho_i$ and $t_{ib}=t_i$. For $0<\tau<L$, $\P(t_{ib}<\tau\mid X_i,X_b)\le Cn\tau^d$. With $q=(d+1)/2<d$,
+\[
+\E[t_{ib}^{-q}\mid X_i,X_b]=L^{-q}+q\int_0^L\tau^{-q-1}\P(t_{ib}<\tau\mid X_i,X_b)\,d\tau\le L^{-q}+\tfrac{Cqn}{d-q}L^{d-q}\le CL^{-q}.
+\]
+H\"older's inequality with exponents $q'=q/(q-1)$ and $q$ gives $\E[M_{i,J}^pt_{ib}^{-1}\mid X_i,X_b]\le(\E[M_{i,J}^{pq'}\mid X_i,X_b])^{1/q'}(CL^{-q})^{1/q}\le CL^{-1}$; no independence between $M_{i,J}$ and $t_{ib}$ is used. Summing over ordered pairs with $h=d(X_i,X_b)<L/8$ (and $h\ge\delta/n$ on $G$ when $d=2$),
+\[
+\E\Bigl[\mathbf 1_G\sum_{i\in\mathrm{III}}\|\psi_i\|_2^2\Bigr]\le CL^{d+3}n^2L^{-1}\int_{h_*}^{L/8}h^{-2}h^{d-1}\,dh ,
+\]
+where $h_*=\delta/n$ if $d=2$ and $h_*=0$ if $d=3$ (with $G$ the whole space). For $d=2$ the right side is $Cn^2L^4\log^+(nL/(8\delta))\le C\log n$; for $d=3$ it is $Cn^2L^5\cdot L/8=C$.
+\end{proof}
+
+The pair integral is $\int dh/h$ in $d=2$ and $\int dh$ in $d=3$; this is the only place where the two dimensions differ in the upper bounds, and it is the rigorous form of the heuristic \eqref{eq:heuristic}.

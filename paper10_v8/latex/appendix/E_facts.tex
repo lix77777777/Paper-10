@@ -1,0 +1,11 @@
+\section{Standard facts used}
+\label{app:facts}
+For the reader's convenience we list the external facts used in the proofs; all other steps are proved in full.
+\begin{enumerate}
+\item \emph{Poincar\'e--Wirtinger inequalities.} On the unit cube $Q_1=[0,1]^d$, $\|g-\int_{Q_1}g\|_{L^2(Q_1)}\le\pi^{-1}\|\nabla g\|_{L^2(Q_1)}$ (expand in the Neumann cosine basis). On the unit disk the same inequality holds with some finite constant. On an interval of length $h$, functions vanishing at both ends satisfy $\|v\|_2\le\frac h\pi\|v'\|_2$ (expand in sines). Used in \cref{lem:zeros,lem:sampling,lem:gn,lem:transfer}.
+\item \emph{Sobolev embedding.} For $d\le3$, $H^2(Q_1)\hookrightarrow C(Q_1)$ \citep[Chapter~1]{brenner2008}. Used in \cref{lem:zeros}.
+\item \emph{Fourier form of the Gagliardo seminorm.} For $\varphi\in L^2(\mathbb R^2)$, $\iint|\varphi(x)-\varphi(y)|^2|x-y|^{-3}dxdy=c_1\int|\xi||\hat\varphi(\xi)|^2d\xi$ with $0<c_1<\infty$ \citep[Proposition~3.4]{dinezza2012}. Used in \cref{lem:gn}.
+\item \emph{Minimum-norm interpolation} in an RKHS: the minimum-norm interpolant exists, is unique, and lies in the span of the representers $K(\cdot,X_j)$ \citep[Chapter~13]{wendland2005}. Used in \cref{lem:cardinal} and in the proof of \cref{thm:levy}.
+\item \emph{Heat kernel of the torus.} $p_t(z)=\sum_{m\in\mathbb Z^2}(4\pi t)^{-1}e^{-|z+2\pi m|^2/(4t)}$ on $\T^2$, and $e^{t\Delta}$ has Fourier multiplier $e^{-t|k|^2}$. Used in \cref{lem:fractional}.
+\item \emph{Poisson processes.} A Poisson process with intensity measure $\mu$ and i.i.d.\ marks has Laplace functional $\exp(-\int\E(1-e^{-\varphi(u,\mathrm{mark})})\mu(du))$, and convergence of Laplace functionals for bounded nonnegative test functions implies convergence in distribution of the marked point processes. Laplace transforms determine laws on $[0,\infty)$. Used in \cref{lem:poisson,lem:energy-limit,lem:identify}.
+\end{enumerate}

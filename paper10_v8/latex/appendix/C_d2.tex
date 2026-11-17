@@ -1,0 +1,177 @@
+\section{Proof of the two-dimensional law}
+\label{app:d2}
+
+\paragraph{Roadmap.}
+Here $d=2$, $s=5/2$, $L=n^{-1/2}$, and the RKHS norm is a constant multiple of $\mathcal E^{1/2}$ (\cref{lem:cardinal}).
+
+\emph{Lower bound} (\cref{app:d2-lower}). (i) \Cref{lem:seminorm}: $\mathcal E(u)$ is equivalent to $\|u\|_2^2+[D^2u]^2_{H^{1/2}(\T^2)}$, the seminorm is superadditive over disjoint balls, and subadditive (up to a factor $73$) for functions with separated supports. (ii) \Cref{lem:competitor}: an explicit interpolant built from bumps and close-pair dipoles gives $\E[\mathcal E(f_n)\mathbf 1\{h_{\min}\ge1/(2n)\}]\le Cn^{5/2}\log n$. (iii) A second-moment computation shows that the statistic $S=\sum_\alpha W_\alpha$, which sums $(\Delta y)^2/(nh)^2$ over isolated close pairs in $\asymp n$ disjoint cells, is at least $c_1\log n$ with probability $1-o(1)$. (iv) \Cref{lem:gn}: in a cell, the slope $|\Delta y|/h$ is controlled by the local $L^2$ mass $A$ and the local seminorm $T$. A cell with negligible $L^2$ mass therefore costs seminorm $T^2\gtrsim\varepsilon^{-1/4}n^{5/2}W_\alpha$. The energy budget from (ii) forces at least half of $S$ onto cells with $L^2$ mass $\ge\varepsilon W_\alpha$. \emph{Probability budget:} $0.01$ for $h_{\min}<1/(2n)$, $0.1$ for Markov's inequality on the energy, $o(1)$ for Chebyshev on $S$; total $<1/2$.
+
+\emph{Upper bound} (\cref{app:d2-upper}). By \cref{lem:cardinal}(d), $\E[R_n\mid X]=(2\pi)^{-2}\sum_i\|\psi_i\|_2^2$. \Cref{lem:localise2} proves the localisation bound $\|\psi_i\|_2^2\le CL^5M^3\mathcal E(\psi_i)$ with the fill parameter $M$ of \cref{lem:fill}. Its proof is a squared-cutoff identity for the nonlocal $H^{5/2}$ energy, written with the heat-kernel representation of \cref{lem:fractional}, together with the sampling inequality \cref{lem:sampling}. \Cref{lem:trace} then gives $\E[R_n\mathbf 1_G]\le C\log n$. \emph{Probability budget:} $\P(G^c)\le1/8$ and Markov's inequality $1/4$.
+
+\subsection{The lower bound}
+\label{app:d2-lower}
+Write $[D^2u]^2_{H^{1/2}(\Omega)}=\mathcal T_\Omega(u)^2$ as in \cref{app:common}, for any measurable $\Omega\subset\T^2$.
+
+\begin{lemma}[Seminorms]
+\label{lem:seminorm}
+(1) There are $0<c_*\le C_*$ with $c_*(\|u\|_2^2+[D^2u]^2_{H^{1/2}(\T^2)})\le\mathcal E(u)\le C_*(\|u\|_2^2+[D^2u]^2_{H^{1/2}(\T^2)})$ for $u\in H^{5/2}(\T^2)$.
+(2) For pairwise disjoint balls $B_1,\dots,B_M$, $\sum_m[D^2u]^2_{H^{1/2}(B_m)}\le[D^2u]^2_{H^{1/2}(\T^2)}$.
+(3) If $u=\sum_{m}u_m$ with $u_m\in C_c^\infty(B(z_m,r_m))$, $r_m\le\pi/4$, and the balls $B_m=B(z_m,2r_m)$ are pairwise disjoint, then $\|u\|_2^2=\sum_m\|u_m\|_2^2$ and $[D^2u]^2_{H^{1/2}(\T^2)}\le73\sum_m[D^2u_m]^2_{H^{1/2}(B_m)}$.
+\end{lemma}
+
+\begin{proof}
+(1) With $y=x+z$, $z\in[-\pi,\pi)^2$, translation invariance gives $[D^2u]^2_{H^{1/2}(\T^2)}=(2\pi)^2\sum_k(\sum_{|\alpha|=2}k^{2\alpha})|\hat u_k|^2\int_{[-\pi,\pi)^2}4\sin^2(k\cdot z/2)|z|^{-3}dz$, where the sum is over $\alpha\in\{(2,0),(1,1),(0,2)\}$ and $\frac12|k|^4\le\sum_\alpha k^{2\alpha}\le|k|^4$. For $k\ne0$ the integral is at most $\int_{\mathbb R^2}\min(|k|^2|z|^2,4)|z|^{-3}dz=C|k|$, and, after $w=|k|z$ (the domain $|k|[-\pi,\pi)^2$ contains $[-\pi,\pi)^2$ because $|k|\ge1$), at least $|k|\int_{[-\pi,\pi)^2}4\sin^2(w\cdot e/2)|w|^{-3}dw$ with $e=k/|k|$; this integral is continuous and positive in the unit vector $e$, hence bounded below by some $c>0$. Comparing with $(\kappa^2+|k|^2)^{5/2}$ termwise proves (1). (2) The sets $B_m\times B_m$ are disjoint and the integrand is nonnegative. (3) Split $\T^2\times\T^2$ according to $B_1,\dots,B_M$ and $B_0=\T^2\setminus\bigcup_mB_m$. Since $D^\alpha u_m$ is supported in $B(z_m,r_m)$, using $|a-b|^2\le2a^2+2b^2$,
+\[
+[D^\alpha u]^2_{H^{1/2}(\T^2)}\le\sum_m[D^\alpha u_m]^2_{H^{1/2}(B_m)}+4\sum_m\int_{B(z_m,r_m)}|D^\alpha u_m(x)|^2\int_{\T^2\setminus B_m}d(x,y)^{-3}dy\,dx .
+\]
+For $x\in B(z_m,r_m)$ and $y\notin B_m$, $d(x,y)\ge r_m$, so the inner integral is at most $\int_{|w|\ge r_m}|w|^{-3}dw=2\pi/r_m$. On the annulus $B_m\setminus B(z_m,r_m)$, of area $3\pi r_m^2$, $D^\alpha u_m=0$ and $d(x,y)\le3r_m$ for $x\in B(z_m,r_m)$; hence $[D^\alpha u_m]^2_{H^{1/2}(B_m)}\ge\frac{\pi}{9r_m}\|D^\alpha u_m\|_2^2$. So the off-diagonal term is at most $8\pi/r_m=72\cdot\pi/(9r_m)$ times $\|D^\alpha u_m\|^2_2$, i.e.\ at most $72$ times the local seminorm.
+\end{proof}
+
+\paragraph{A competitor.}
+Let $n\ge64$, $\ell=n^{-1/2}$, $h_{ab}=d(X_a,X_b)$. Call a pair $\{a,b\}$ \emph{$5$-isolated} if $h_{ab}\le\ell/5$ and $\min(d(X_c,X_a),d(X_c,X_b))\ge5h_{ab}$ for every $c\notin\{a,b\}$. For such a pair let $m_{ab}$ be the midpoint, $e_{ab}=(X_b-X_a)/h_{ab}$ in local coordinates, and $R_{ab}=\min(\ell,\min_{c\notin\{a,b\}}\min(d(X_c,X_a),d(X_c,X_b)))\in[5h_{ab},\ell]$. For an index $i$ in no $5$-isolated pair let $r^{(1)}_i,r^{(2)}_i$ be its nearest- and second-nearest-neighbour distances and $R_i=\min(r^{(1)}_i,\ell)$. If such an $i$ has $r^{(1)}_i\le\ell/5$, with nearest neighbour $b$, failure of $5$-isolation gives $c\notin\{i,b\}$ with $\min(d(X_c,X_i),d(X_c,X_b))<5h_{ib}$, hence $d(X_c,X_i)<6h_{ib}$, i.e.\ $r^{(2)}_i<6r^{(1)}_i$. Fix $\phi\in C_c^\infty(B(0,1))$ with $0\le\phi\le1$ and $\phi=1$ on $B(0,3/5)$. With $r_{ab}=R_{ab}/6$ and $r_i=R_i/6$ set
+\[
+g_{ab}(x)=\Bigl(\tfrac{y_a+y_b}2+\tfrac{y_b-y_a}{h_{ab}}(x-m_{ab})\cdot e_{ab}\Bigr)\phi\Bigl(\tfrac{x-m_{ab}}{r_{ab}}\Bigr),\qquad g_i(x)=y_i\,\phi\Bigl(\tfrac{x-X_i}{r_i}\Bigr),
+\]
+and let $g$ be the sum of all $g_{ab}$ over $5$-isolated pairs and all $g_i$ over the remaining indices.
+
+\begin{lemma}[Competitor energy]
+\label{lem:competitor}
+$g(X_j)=y_j$ for all $j$, and with $h_{\min}=\min_{i\ne j}d(X_i,X_j)$ and $\delta=\frac12$,
+\[
+\P(h_{\min}<\delta/n)\le\delta^2/(8\pi)<0.01,\qquad\E\bigl[\mathcal E(f_n)\mathbf 1_{\{h_{\min}\ge\delta/n\}}\bigr]\le\E\bigl[\mathcal E(g)\mathbf 1_{\{h_{\min}\ge\delta/n\}}\bigr]\le C_{\rm comp}n^{5/2}\log n .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Disjointness.} The balls of radius $2r=R/3$ around the centres are pairwise disjoint. For two singletons, $d(X_i,X_j)\ge\max(R_i,R_j)>\frac13(R_i+R_j)$. Two distinct $5$-isolated pairs share no vertex (a shared vertex would force $h_{ab}\ge5h_{cd}$ and $h_{cd}\ge5h_{ab}$), so $d(m_{ab},m_{cd})\ge\max(R_{ab},R_{cd})-(h_{ab}+h_{cd})/2\ge\frac45\max(R_{ab},R_{cd})>\frac13(R_{ab}+R_{cd})$. For a singleton $i$ and a pair, $d(X_i,X_a)\ge\max(R_i,R_{ab})$, so $d(X_i,m_{ab})\ge\frac9{10}\max(R_i,R_{ab})>\frac13(R_i+R_{ab})$.
+\emph{Interpolation.} $d(X_a,m_{ab})=h_{ab}/2\le R_{ab}/10=\frac35r_{ab}$ and $\phi=1$ on $B(0,3/5)$, so $g_{ab}$ takes the values $y_a,y_b$ at $X_a,X_b$; all other pieces vanish there by disjointness. Hence $g(X_j)=y_j$.
+\emph{Energy.} Rescaling to $B(0,1)$, with $[D^2(u(\cdot/r))]^2_{H^{1/2}}=r^{-3}[D^2u]^2_{H^{1/2}}$ and $r\le1$,
+\begin{align*}
+&\|g_i\|_2^2+[D^2g_i]^2_{H^{1/2}(B(X_i,2r_i))}\le Cy_i^2R_i^{-3},\\
+&\|g_{ab}\|_2^2+[D^2g_{ab}]^2_{H^{1/2}(B(m_{ab},2r_{ab}))}\le C\Bigl(\frac{y_a^2+y_b^2}{R_{ab}^3}+\frac{(y_b-y_a)^2}{h_{ab}^2R_{ab}}\Bigr)\le C'\,\frac{y_a^2+y_b^2+(y_b-y_a)^2}{h_{ab}^2R_{ab}} ,
+\end{align*}
+using $R_{ab}\ge5h_{ab}$. Since $f_n$ is the minimum-energy interpolant, $\mathcal E(f_n)\le\mathcal E(g)$, and \cref{lem:seminorm}(1),(3) bound $\mathcal E(g)$ by $C$ times the sum of these local quantities. Taking first the expectation over the labels:
+singletons with $r^{(1)}_i\ge\ell$ contribute at most $Cn\ell^{-3}=Cn^{5/2}$; singletons with $\ell/5<r_i^{(1)}<\ell$ have $R_i^{-3}\le125\ell^{-3}$ and contribute $O(n^{5/2})$; singletons with $r^{(1)}_i\le\ell/5$ (so $r^{(2)}_i<6r^{(1)}_i$) are bounded by the sum over ordered triples $(i,b,c)$ of $d(X_b,X_i)^{-3}\mathbf 1\{d(X_b,X_i)\le\ell/5,\,d(X_c,X_i)<6d(X_b,X_i)\}$, whose expectation is at most $n^3\int_0^{\ell/5}r^{-3}\frac{2\pi r}{4\pi^2}\frac{36\pi r^2}{4\pi^2}dr=\frac{9n^3\ell}{10\pi^2}=O(n^{5/2})$. For pairs, condition on $X_a,X_b$ with $h=h_{ab}\in[\delta/n,\ell/5]$ and let $D'$ be the distance from the pair to the nearest third point. The union of two disks of radius $r$ has perimeter at most $4\pi r$, so $D'$ has density at most $(n-2)\frac{4\pi r}{4\pi^2}\le nr/\pi$, and $\E[\min(\ell,D')^{-1}\mathbf 1_{\{D'\ge5h\}}\mid X_a,X_b]\le\ell^{-1}+\frac n\pi\int_{5h}^{\ell}dr=O(\sqrt n)$. Dropping the other isolation constraints,
+\[
+\E\sum_{\{a,b\}\ 5\text{-isolated}}\frac{\mathbf 1_{\{h_{ab}\ge\delta/n\}}}{h_{ab}^2R_{ab}}\le\binom n2\int_{\delta/n}^{\ell/5}\frac{O(\sqrt n)}{h^2}\frac{2\pi h}{4\pi^2}dh\le Cn^{5/2}\log n .
+\]
+Finally $\P(h_{\min}<\delta/n)\le\binom n2\pi(\delta/n)^2/(4\pi^2)\le\delta^2/(8\pi)$.
+\end{proof}
+
+\begin{lemma}[Local Gagliardo--Nirenberg inequality]
+\label{lem:gn}
+There is $C_{\rm GN}$ such that for $R\in(0,\pi/4)$, $f\in H^{5/2}(\T^2)$, a ball $B=B(z_0,R)$, and $X_a,X_b\in B(z_0,R/2)$ with $h=d(X_a,X_b)>0$ and $\Delta y=f(X_b)-f(X_a)$,
+\[
+\frac{|\Delta y|}h\le C_{\rm GN}\,\|f\|_{L^2(B)}^{1/5}\bigl(R^{-5/2}\|f\|_{L^2(B)}+[D^2f]_{H^{1/2}(B)}\bigr)^{4/5}.
+\]
+\end{lemma}
+
+\begin{proof}
+On $B$ torus and Euclidean distances agree. Let $\tilde f(y)=f(z_0+Ry)$ on $B_1=B(0,1)\subset\mathbb R^2$, $A=\|\tilde f\|_{L^2(B_1)}$ and $T=[D^2\tilde f]_{H^{1/2}(B_1)}$.
+\emph{Step 1: $\|\tilde f\|_{H^2(B_1)}\le C(A+T)$.} Choose $P\in\mathcal P_2$ with $\int_{B_1}\partial^\alpha(\tilde f-P)=0$ for $|\alpha|\le2$, and $w=\tilde f-P$. As in \cref{lem:sampling}, Jensen's inequality gives $\|\partial^\alpha w\|^2_{L^2(B_1)}\le|B_1|^{-1}2^3\iint_{B_1^2}|\partial^\alpha\tilde f(x)-\partial^\alpha\tilde f(y)|^2|x-y|^{-3}$ for $|\alpha|=2$, and the Poincar\'e--Wirtinger inequality on the disk gives $\|w\|_{H^2(B_1)}\le CT$. As all norms on $\mathcal P_2$ are equivalent, $\|P\|_{H^2(B_1)}\le C\|P\|_{L^2(B_1)}\le C(A+\|w\|_{L^2})\le C(A+T)$.
+\emph{Step 2: a cutoff.} Let $\chi\in C_c^\infty(B(0,3/4))$, $0\le\chi\le1$, $\chi=1$ on $B(0,1/2)$, and $G=\chi\tilde f$, extended by $0$ to $\mathbb R^2$. Then $\|G\|_{L^2(\mathbb R^2)}\le A$, and $D^2G=\chi D^2\tilde f+H$ with $H=2\nabla\chi\otimes\nabla\tilde f+\tilde fD^2\chi$, so $\|H\|_{H^1(\mathbb R^2)}\le C\|\tilde f\|_{H^2(B_1)}$. For $F=\chi\varphi$ with $\varphi=\partial^\alpha\tilde f$: on $B_1\times B_1$, $|F(x)-F(y)|^2\le2|\varphi(x)-\varphi(y)|^2+2|\varphi(y)|^2|\chi(x)-\chi(y)|^2$ and $\int_{B_1}|\chi(x)-\chi(y)|^2|x-y|^{-3}dx\le4\pi\|\nabla\chi\|_\infty^2$; if exactly one of $x,y$ lies in $B_1$, the integrand is nonzero only when that point lies in $B(0,3/4)$, at distance $\ge\frac14$ from the other, and $\int_{|w|\ge1/4}|w|^{-3}dw=8\pi$. Hence $[F]^2_{H^{1/2}(\mathbb R^2)}\le2T^2+C\|\tilde f\|^2_{H^2(B_1)}$. For $\psi\in H^1(\mathbb R^2)$, splitting $|x-y|\le1$ (where $|\psi(x)-\psi(y)|^2\le|x-y|^2\int_0^1|\nabla\psi(x+t(y-x))|^2dt$) and $|x-y|>1$ gives $[\psi]^2_{H^{1/2}(\mathbb R^2)}\le2\pi\|\nabla\psi\|_2^2+8\pi\|\psi\|_2^2$. With Step 1, $[D^2G]_{H^{1/2}(\mathbb R^2)}\le C(A+T)$.
+\emph{Step 3: Fourier.} By \citet[Proposition~3.4]{dinezza2012}, $[\varphi]^2_{H^{1/2}(\mathbb R^2)}=c_1\int|\xi||\hat\varphi|^2d\xi$ with $0<c_1<\infty$; with $\sum_{|\alpha|=2}|\xi^\alpha|^2\ge\frac12|\xi|^4$ this gives $\int|\xi|^5|\hat G|^2\le C[D^2G]^2_{H^{1/2}(\mathbb R^2)}$. For $\Lambda_0>0$, Cauchy--Schwarz gives $\|\nabla G\|_\infty\le(2\pi)^{-2}\int|\xi||\hat G|\le C(\Lambda_0^5\|G\|_2^2+[D^2G]^2)^{1/2}(\int|\xi|^2(\Lambda_0^5+|\xi|^5)^{-1}d\xi)^{1/2}$, and the last integral equals $C\Lambda_0^{-1}$. Taking $\Lambda_0^5=[D^2G]^2/\|G\|_2^2$ yields $\|\nabla G\|_\infty\le C\|G\|_2^{1/5}[D^2G]^{4/5}\le CA^{1/5}(A+T)^{4/5}$.
+\emph{Step 4.} $G=\tilde f$ on $B(0,1/2)$, which contains the rescaled segment from $X_a$ to $X_b$, so $R|\Delta y|/h\le CA^{1/5}(A+T)^{4/5}$. Substituting $A=R^{-1}\|f\|_{L^2(B)}$ and $T=R^{3/2}[D^2f]_{H^{1/2}(B)}$, the powers of $R$ combine to the claim.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{thm:d2}]
+Assume $n\ge64$ (so that \cref{lem:competitor} applies, $m_n\ge8$ and $R<\pi/4$ below). Let $m_n=2\lfloor\sqrt n/2\rfloor$ and partition $\T^2$ into $m_n^2$ squares of side $s_n=2\pi/m_n\asymp n^{-1/2}$. Keep the $K_n=(m_n/2)^2\ge9n/64$ squares $Q_\alpha$ with even row and column indices; let $z_\alpha$ be the centre, $Q^{\rm in}_\alpha$ the concentric square of side $s_n/2$, and $B_\alpha=B(z_\alpha,R)$ with $R=\frac34s_n$. Distinct centres are at distance $\ge2s_n>2R$, so the $B_\alpha$ are disjoint, and $Q^{\rm in}_\alpha\subset B(z_\alpha,R/2)$ since $1/(2\sqrt2)<3/8$. Let $p_\alpha=|B_\alpha|/(4\pi^2)=9s_n^2/(64\pi)\sim9\pi/(16n)$, so $(1-p_\alpha)^{n-2}\to e^{-9\pi/16}$.
+
+Let $A_\alpha$ be the event that $Q^{\rm in}_\alpha$ contains two sample points $X_{a_\alpha},X_{b_\alpha}$ with $h_\alpha=d(X_{a_\alpha},X_{b_\alpha})\in[1/n,s_n/8]$ and $B_\alpha$ contains no other sample point; set $W_\alpha=(y_{b_\alpha}-y_{a_\alpha})^2(nh_\alpha)^{-2}\mathbf 1_{A_\alpha}$ and $S=\sum_\alpha W_\alpha$. Given the design, the differences on active cells are independent $\mathcal N(0,2)$. Restricting $X_{a_\alpha}$ to the concentric square of side $s_n/4$ (so that $B(X_{a_\alpha},s_n/8)\subset Q^{\rm in}_\alpha$),
+\[
+\E W_\alpha\ge\binom n2(1-p_\alpha)^{n-2}\frac{s_n^2/16}{4\pi^2}\int_{1/n}^{s_n/8}\frac2{n^2h^2}\frac{2\pi h\,dh}{4\pi^2}\ge\frac{c_3}n\log n ,
+\]
+uniformly for large $n$, because $\log(ns_n/8)\ge\frac12\log n-\log(4/\pi)$; hence $\E S\ge c_1\log n$. Similarly, letting $X_{a_\alpha}$ range over $Q^{\rm in}_\alpha$ and using $\E(\Delta y)^4=12$, $\E W_\alpha^2\le\binom n2\cdot12\cdot\frac{s_n^2/4}{4\pi^2}\int_{1/n}^{s_n/8}\frac{2\pi h\,dh}{4\pi^2n^4h^4}=O(1/n)$, so $\sum_\alpha\E W_\alpha^2=O(1)$. For $\alpha\ne\beta$, exactly two points in each of two disjoint balls gives $\E W_\alpha W_\beta=\binom n2\binom{n-2}2(1-p_\alpha-p_\beta)^{n-4}J_\alpha J_\beta$, while $\E W_\alpha=\binom n2(1-p_\alpha)^{n-2}J_\alpha$, with the same pair integrals $J_\alpha,J_\beta$. Since $1-p_\alpha-p_\beta\le(1-p_\alpha)(1-p_\beta)$, $\E W_\alpha W_\beta\le(1-p_\alpha)^{-2}(1-p_\beta)^{-2}\E W_\alpha\E W_\beta=(1+O(1/n))\E W_\alpha\E W_\beta$. Thus $\operatorname{Var}S\le O(1)+O(1/n)(\E S)^2=o((\E S)^2)$, and Chebyshev's inequality gives $\P(S\ge\frac{c_1}2\log n)\to1$.
+
+Let $C_{\rm hi}=10C_{\rm comp}$. By \cref{lem:competitor} and Markov's inequality, $\P(\mathcal E(f_n)>C_{\rm hi}n^{5/2}\log n)\le0.01+0.1$, so $\Omega_n=\{S\ge\frac{c_1}2\log n\}\cap\{\mathcal E(f_n)\le C_{\rm hi}n^{5/2}\log n\}$ has $\P(\Omega_n)>1/2$ for large $n$. On $\Omega_n$ call an active cell \emph{good} if $\|f_n\|^2_{L^2(B_\alpha)}>\varepsilon W_\alpha$ and \emph{bad} otherwise, with $\varepsilon>0$ chosen below. On a cell write $A=\|f_n\|_{L^2(B_\alpha)}$, $T=[D^2f_n]_{H^{1/2}(B_\alpha)}$ and $q=|\Delta y_\alpha|/h_\alpha$, so $W_\alpha=q^2/n^2$. By \cref{lem:gn} and $(x+y)^{4/5}\le x^{4/5}+y^{4/5}$, $q\le C_{\rm GN}R^{-2}A+C_{\rm GN}A^{1/5}T^{4/5}$. On a bad cell $A\le\sqrt\varepsilon q/n$, and $nR^2=\frac94\pi^2n/m_n^2\ge\frac94\pi^2$, so for $\varepsilon<(2C_{\rm GN})^{-2}(9\pi^2/4)^2$ the first term is at most $q/2$. Then $q\le2C_{\rm GN}A^{1/5}T^{4/5}$, i.e.\ $q^{5/2}\le(2C_{\rm GN})^{5/2}A^{1/2}T^2$, and with $A\le\sqrt\varepsilon q/n$,
+\[
+[D^2f_n]^2_{H^{1/2}(B_\alpha)}=T^2\ge c_2\varepsilon^{-1/4}n^{1/2}q^2=c_2\varepsilon^{-1/4}n^{5/2}W_\alpha .
+\]
+Summing over bad cells and using \cref{lem:seminorm}(1),(2),
+\[
+c_2\varepsilon^{-1/4}n^{5/2}\sum_{\rm bad}W_\alpha\le[D^2f_n]^2_{H^{1/2}(\T^2)}\le c_*^{-1}C_{\rm hi}n^{5/2}\log n .
+\]
+Choosing $\varepsilon$ (after $C_{\rm hi}$) so small that also $c_2^{-1}c_*^{-1}C_{\rm hi}\varepsilon^{1/4}\le c_1/4$, we get $\sum_{\rm bad}W_\alpha\le\frac{c_1}4\log n$, hence $\sum_{\rm good}W_\alpha\ge\frac{c_1}4\log n$, and by disjointness of the balls
+\[
+R_n\ge(2\pi)^{-2}\sum_{\rm good}\|f_n\|^2_{L^2(B_\alpha)}\ge(2\pi)^{-2}\varepsilon\sum_{\rm good}W_\alpha\ge\frac{\varepsilon c_1}{16\pi^2}\log n\quad\text{on }\Omega_n .
+\]
+As $\P(\Omega_n)>1/2$, $\Median(R_n)\ge\frac{\varepsilon c_1}{16\pi^2}\log n$ for all large $n$.
+\end{proof}
+
+\subsection{The upper bound}
+\label{app:d2-upper}
+Let $\mathsf A=\kappa^2-\Delta$ and $\mathcal B(v,w)=\langle v,\mathsf A^{1/2}w\rangle=(2\pi)^2\sum_k(\kappa^2+|k|^2)^{1/2}\hat v_k\overline{\hat w_k}$, so that $\mathcal E(u,v)=\mathcal B(\mathsf Au,\mathsf Av)$. Write $\|v\|_{\mathcal B}=\mathcal B(v,v)^{1/2}$. By Cauchy--Schwarz on the Fourier side, $\|v\|_{\mathcal B}^2\le\|v\|_2\|\mathsf A^{1/2}v\|_2\le C\|v\|_2\|v\|_{H^1}$.
+
+\begin{lemma}[Fractional energy]
+\label{lem:fractional}
+Let $p_t$ be the heat kernel of $\T^2$ and $W_\kappa(z)=\frac1{2\sqrt\pi}\int_0^\infty e^{-\kappa^2t}p_t(z)t^{-3/2}dt$. Then $W_\kappa\ge0$,
+\begin{equation}\label{eq:C-frac}
+\mathcal B(v,w)=\kappa\int vw+\frac12\iint W_\kappa(x-y)(v(x)-v(y))(w(x)-w(y))\,dx\,dy ,
+\end{equation}
+and $|\partial^\alpha W_\kappa(z)|\le C\,d(z,0)^{-3-|\alpha|}$ for $|\alpha|\le2$ and $z\ne0$.
+\end{lemma}
+
+\begin{proof}
+From $\int_0^\infty(e^{-at}-e^{-bt})t^{-3/2}dt=2\sqrt\pi(\sqrt b-\sqrt a)$ we get $\sqrt{\kappa^2+\lambda}-\kappa=\frac1{2\sqrt\pi}\int_0^\infty e^{-\kappa^2t}(1-e^{-\lambda t})t^{-3/2}dt$. Since $p_t\ge0$ is symmetric with $\int p_t=1$, $\langle v,(I-e^{t\Delta})w\rangle=\frac12\iint p_t(x-y)(v(x)-v(y))(w(x)-w(y))$. Applying this with $\lambda=|k|^2$ and Fubini gives \eqref{eq:C-frac} for trigonometric polynomials; both sides are continuous on $H^{1/2}(\T^2)$ (the double integral by Cauchy--Schwarz, its quadratic form being $2(\|v\|^2_{\mathcal B}-\kappa\|v\|_2^2)$), so \eqref{eq:C-frac} holds on $H^{1/2}$. For the bounds, $p_t(z)=\sum_{m\in\mathbb Z^2}G_t(z+2\pi m)$ with $G_t(x)=(4\pi t)^{-1}e^{-|x|^2/(4t)}$, and $|\partial^\alpha G_t(x)|\le Ct^{-1-|\alpha|/2}e^{-|x|^2/(8t)}$. Represent $z$ with $|z|=d(z,0)$; then $|z+2\pi m|\ge\pi|m|_\infty$ for $m\ne0$. Substituting $t=|z+2\pi m|^2\tau$,
+\[
+|\partial^\alpha W_\kappa(z)|\le C\sum_m\int_0^\infty t^{-5/2-|\alpha|/2}e^{-|z+2\pi m|^2/(8t)}dt=C'\sum_m|z+2\pi m|^{-3-|\alpha|},
+\]
+(differentiation under the integral and the sum is justified by uniform convergence for $z$ away from $0$). The term $m=0$ is $C'd(z,0)^{-3-|\alpha|}$, and the others sum to a constant, which is at most $CD_{\T}^{3+|\alpha|}d(z,0)^{-3-|\alpha|}$.
+\end{proof}
+
+\begin{lemma}[Localisation in $d=2$]
+\label{lem:localise2}
+Let $u=\psi_i$, $z=X_i$, and let $M=M(z,Z)$ be the fill parameter of \cref{lem:fill} for some $Z\subset X\setminus\{X_i\}$. Then $\|u\|_2^2\le CL^5M^3\mathcal E(u)$.
+\end{lemma}
+
+\begin{proof}
+Let $c_0,r_0$ be as in \cref{lem:sampling}, $a$ as in \cref{lem:fill}, $r_j=aL(j+M)^{1/2}$, and fix $\varepsilon\in(0,\min(r_0/(2D_{\T}),1/(4c_0)))$. Let $K=\lceil2\log_2(2+M)\rceil+K_0$. For $j\ge K-1$, $2^{-j}\le2^{1-K_0}(2+M)^{-2}$ and $(j+M)^{1/2}2^{-j/2}\le(1+M)^{1/2}$, so $r_j/\rho_j\le a(1+M)^{1/2}2^{-j/2}\le a(1+M)^{1/2}2^{(1-K_0)/2}(2+M)^{-1}\le a2^{(1-K_0)/2}$; we fix $K_0$ with
+\begin{equation}\label{eq:C-eps}
+r_j\le\varepsilon\rho_j\quad(j\ge K-1),\qquad K\le C\log(2+M),\qquad K+M\le CM .
+\end{equation}
+All points of $Z$ are zeros of $u$, and $Z$ fills $\overline B(z,8\rho_j)$ at radius $r_j$. If $j\ge K-1$ and $\rho_j<D_{\T}$, then $r_j<r_0$ and $c_0r_j\le\rho_j/4$, so \cref{lem:sampling} with $V=B(z,3\rho_j)$, together with \cref{lem:seminorm}(1), gives
+\begin{equation}\label{eq:C-11}
+\|D^mu\|_{L^2(B(z,3\rho_j))}\le Cr_j^{5/2-m}\mathcal E(u)^{1/2}\ (m=0,1,2),\qquad\|\mathsf Au\|_{L^2(\mathcal A_j)}\le Cr_j^{1/2}\mathcal E(u)^{1/2},
+\end{equation}
+where $\mathcal A_j=\{\rho_j\le d(x,z)<2\rho_j\}$, and with $U_j=\{\rho_j/2<d(x,z)<3\rho_j\}\supset(\mathcal A_j)_{c_0r_j}$,
+\begin{equation}\label{eq:C-13}
+\|u\|^2_{L^2(\mathcal A_j)}\le Cr_j^5[D^2u]^2_{H^{1/2}(U_j)} .
+\end{equation}
+
+\emph{Cutoff estimate.} Fix $k\ge K$ with $\rho_k\le D_{\T}/8$, and a radial cutoff $\eta$ with $0\le\eta\le1$, $\eta=0$ on $B(z,\rho_k)$, $\eta=1$ off $B(z,2\rho_k)$, $|D^m\eta|\le C\rho_k^{-m}$. For $t=1,2$ let $\Xi_t=2\nabla(\eta^t)\cdot\nabla u+\Delta(\eta^t)u$, so that $\mathsf A(\eta^tu)=\eta^t\mathsf Au-\Xi_t$; $\Xi_t$ is supported in $B(z,2\rho_k)$. By \eqref{eq:C-11} with $j=k$ and $r_k\le\rho_k$, $\|\Xi_t\|_2\le Cr_k^{3/2}\rho_k^{-1}\mathcal E(u)^{1/2}$ and $\|\Xi_t\|_{H^1}\le Cr_k^{1/2}\rho_k^{-1}\mathcal E(u)^{1/2}$, hence
+\begin{equation}\label{eq:C-14}
+\|\Xi_t\|_{\mathcal B}\le C(r_k/\rho_k)\,\mathcal E(u)^{1/2}.
+\end{equation}
+Since $\eta^2u$ vanishes at every sample point, \cref{lem:cardinal}(c) gives $0=\mathcal E(u,\eta^2u)=\mathcal B(w,\eta^2w-\Xi_2)$ with $w=\mathsf Au$. The scalar identity $(\sigma-\tau)(\mu^2\sigma-\nu^2\tau)=(\mu\sigma-\nu\tau)^2-\sigma\tau(\mu-\nu)^2$, applied with $\sigma=w(x)$, $\tau=w(y)$, $\mu=\eta(x)$, $\nu=\eta(y)$ in \eqref{eq:C-frac}, gives
+\begin{equation}\label{eq:C-15}
+\|\eta w\|_{\mathcal B}^2=\mathcal B(w,\Xi_2)+\frac12\iint W_\kappa(x-y)w(x)w(y)(\eta(x)-\eta(y))^2dx\,dy ;
+\end{equation}
+the last integral converges absolutely, since $W_\kappa(x-y)(\eta(x)-\eta(y))^2\le Cd(x,y)^{-1}\rho_k^{-2}$ near the diagonal. By \eqref{eq:C-14}, $|\mathcal B(w,\Xi_2)|\le C(r_k/\rho_k)\mathcal E(u)$.
+
+To bound the double integral, choose $\zeta$ with $0\le\zeta\le1$, $\zeta=1$ on $B(z,\rho_k/2)$, $\operatorname{supp}\zeta\subset B(z,3\rho_k/4)$, $|D^m\zeta|\le C\rho_k^{-m}$; $\eta=0$ on $\operatorname{supp}\zeta$. Split $1=(1-\zeta(x))(1-\zeta(y))+\zeta(x)+\zeta(y)-\zeta(x)\zeta(y)$. The last product contributes $0$, and the terms $\zeta(x)$ and $\zeta(y)$ contribute equally (core terms).
+\emph{Noncore term.} Let $q_\eta(x)=\int W_\kappa(x-y)(\eta(x)-\eta(y))^2dy$. By \cref{lem:fractional} and $|\nabla\eta|\le C/\rho_k$, $q_\eta(x)\le C\rho_k^{-2}\int_0^{\rho_k}t^{-3}t^2\,t\,dt+C\int_{\rho_k}^\infty t^{-3}t\,dt\le C/\rho_k$; if $d(x,z)\ge4\rho_k$, then $\eta(x)=1$ and only $y\in B(z,2\rho_k)$ contribute, so $q_\eta(x)\le C\rho_k^2d(x,z)^{-3}$. Using $|w(x)w(y)|\le\frac12(w(x)^2+w(y)^2)$, symmetry, $1-\zeta(x)=0$ on $B(z,\rho_k/2)$, and \eqref{eq:C-11} on the annuli $\mathcal A_j$, $j\ge k-1$ (empty annuli omitted),
+\[
+\text{noncore}\le C\int_{d(x,z)>\rho_k/2}w^2q_\eta\le C\mathcal E(u)\Bigl(\rho_k^{-1}\sum_{j=k-1}^{k+1}r_j+\sum_{j\ge k+2}\frac{\rho_k^2r_j}{\rho_j^3}\Bigr)\le C\frac{r_k}{\rho_k}\mathcal E(u),
+\]
+since $r_j/r_k\le(1+j-k)^{1/2}$.
+\emph{Core terms.} A core term is $\int\eta(x)^2w(x)\int W_\kappa(x-y)\zeta(y)\mathsf Au(y)\,dy\,dx$ over $d(x,z)\ge\rho_k$. As $\mathsf A$ is self-adjoint and $y\mapsto W_\kappa(x-y)\zeta(y)$ is smooth for such $x$, the inner integral equals $\int u(y)\mathsf A_y(W_\kappa(x-y)\zeta(y))dy$. If $x\in\mathcal A_j$ ($j\ge k$), then $d(x,y)\ge\rho_j/4$ on $\operatorname{supp}\zeta$, and \cref{lem:fractional} gives $|\mathsf A_y(W_\kappa(x-y)\zeta(y))|\le C\rho_k^{-2}\rho_j^{-3}$. By \eqref{eq:C-11}, $\|u\|_{L^1(B(z,3\rho_k/4))}\le C\rho_kr_k^{5/2}\mathcal E(u)^{1/2}$ and $\|w\|_{L^1(\mathcal A_j)}\le C\rho_jr_j^{1/2}\mathcal E(u)^{1/2}$, so the core terms are at most $C\mathcal E(u)\sum_{j\ge k}\rho_k^{-2}\rho_j^{-3}\rho_kr_k^{5/2}\rho_jr_j^{1/2}\le C(r_k/\rho_k)^3\mathcal E(u)$.
+
+Combining, and using $r_k/\rho_k\le\varepsilon\le1$, $\|\eta\mathsf Au\|^2_{\mathcal B}\le C(r_k/\rho_k)\mathcal E(u)$. Since $\mathsf A(\eta u)=\eta\mathsf Au-\Xi_1$, \eqref{eq:C-14} gives
+\begin{equation}\label{eq:C-24}
+\mathcal E(\eta u)\le C(r_k/\rho_k)\,\mathcal E(u).
+\end{equation}
+
+\emph{Summation.} For the inner ball: if $r_{K+3}\ge r_0$, then $\|u\|_2^2\le\kappa^{-5}\mathcal E(u)\le Cr_0^{-5}r_{K+3}^5\mathcal E(u)$; otherwise \cref{lem:sampling} applies to $V=B(z,\rho_{K+3})$ (even if this ball is all of $\T^2$). In both cases, by \eqref{eq:C-eps},
+\[
+\|u\|^2_{L^2(B(z,\rho_{K+3}))}\le Cr_{K+3}^5\mathcal E(u)\le CL^5M^{5/2}\mathcal E(u).
+\]
+For a nonempty $\mathcal A_j$ with $j\ge K+3$, apply \eqref{eq:C-24} with $k=j-3$ (then $\rho_k\le D_{\T}/8$ and $\eta=1$ on $U_j$). By \eqref{eq:C-13} and \cref{lem:seminorm}(1),(2),
+\[
+\|u\|^2_{L^2(\mathcal A_j)}\le Cr_j^5[D^2(\eta u)]^2_{H^{1/2}(U_j)}\le Cr_j^5\mathcal E(\eta u)\le Cr_j^5\frac{r_{j-3}}{\rho_{j-3}}\mathcal E(u)\le CL^5\frac{(j+M)^3}{2^j}\mathcal E(u).
+\]
+Since $\sum_j2^{-j}(j+M)^3\le CM^3$ for $M\ge1$, summing proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \cref{thm:d2}]
+\Cref{lem:localise2} is \eqref{eq:B-loc} with $d=2$ and $p=3$. Choose $\delta\in(0,1]$ with $\P(G^c)\le\binom n2\pi\delta^2/(4\pi^2n^2)\le\delta^2/(8\pi)\le1/8$. For $n\ge6$, \cref{lem:cardinal}(d) and \cref{lem:trace} give $\E[R_n\mathbf 1_G]=(2\pi)^{-2}\E[\mathbf 1_G\sum_i\|\psi_i\|_2^2]\le C\log n$, so by Markov's inequality $\P(R_n>4C\log n)\le\frac18+\frac14<\frac12$. For $2\le n<6$, $R_n$ is a.s.\ finite, so its median is finite and the bound holds after enlarging the constant.
+\end{proof}

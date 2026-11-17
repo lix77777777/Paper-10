@@ -1,0 +1,85 @@
+%%%%%%%% Journal extension: material moved out of the ICML submission %%%%%%%%
+% Compile with: tectonic journal_extension.tex  (from this directory)
+% See MOVED.md for the provenance of every file.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{graphicx,booktabs,xcolor,url}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newif\ifdTwotheorem
+\dTwotheoremtrue
+\newif\ifdThreetheorem
+\dThreetheoremtrue
+
+\newcommand{\Rn}{R_n}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Median}{\operatorname{Median}}
+\newcommand{\answerYes}[1][]{\textcolor{blue}{[Yes]#1}}
+\newcommand{\answerNo}[1][]{\textcolor{orange}{[No]#1}}
+\newcommand{\answerNA}[1][]{\textcolor{gray}{[N/A]#1}}
+\newcommand{\answerTODO}[1][]{\textcolor{red}{\bf [TODO]}}
+\newcommand{\justificationTODO}[1][]{\textcolor{red}{\bf [TODO]}}
+
+\title{Close-Pair Overfitting: Journal Extension\\(material moved out of the conference submission)}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\part{Moved main-text material}
+\input{moved_main_text}
+
+\part{Moved appendices}
+\section{Median law with explicit constants (v7 Appendix B, first part)}
+\label{app:median}
+\input{appendix/proof_d1}
+\input{appendix/proof_quantile}
+
+\input{appendix/extra_numerics}
+
+\input{appendix/general_extension}
+
+\input{appendix/geometric_proxy}
+
+\part{Original long-form proofs of the results kept in the submission}
+The submission contains condensed versions of the following proofs. The original v7 texts are kept here for reference.
+\section{Original v7 Appendix C: proof of the L\'evy limit}
+\input{original_long_proofs/proof_limit_d1}
+\section{Original v7 Appendix D: proofs in two dimensions}
+\input{original_long_proofs/proof_d2}
+\section{Original v7 Appendix E: proofs in three dimensions}
+\subsection{A unisolvent array}
+\input{original_long_proofs/proof_d3_stage1}
+\subsection{A cutoff identity in $H^3$}
+\input{original_long_proofs/proof_d3_stage2}
+\subsection{Localisation, competitors, and the mean bound}
+\input{original_long_proofs/proof_d3_stage3}
+
+\part{NeurIPS checklist of v7}
+\input{checklist}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

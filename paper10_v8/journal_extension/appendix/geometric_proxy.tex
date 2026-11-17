@@ -1,0 +1,107 @@
+% Moved from v7 Appendix C (proof_limit_d1.tex): the two-dimensional geometric-proxy lemma, stated there as unused.
+\section{A two-dimensional geometric-proxy lemma (not a risk bound)}
+\textbf{Lemma (a two-dimensional geometric logarithm; not a risk bound).} Let \(V=(2\pi)^2\), let \(d_{ij}\) denote torus distance, and put \[
+\rho_n=\frac{1}{\sqrt n\log n}.
+\] For \[
+W_n=\sum_{i<j}
+\frac{(y_i-y_j)^2}{n^2d_{ij}^2}
+\,\mathbf 1\{n^{-1}\le d_{ij}\le\rho_n\},
+\tag{6}
+\] one has \[
+\boxed{\frac{W_n}{\log n}\longrightarrow\frac{\pi}{V}
+=\frac1{4\pi}\quad\text{in }L^2.}
+\tag{7}
+\] The same convergence holds in \(L^1\) after retaining only pairs for which no third sample point is within distance \(2\rho_n\) of either endpoint. In addition, the point process of rescaled close-pair distances \(n d_{ij}\), on bounded subsets of \((0,\infty)\), converges to a Poisson point process with intensity \[
+\frac{\pi}{V}\,t\,dt.
+\tag{8}
+\]
+
+The lemma concerns a geometric proxy, not the interpolant\'s risk. It is not used to prove the two-dimensional logarithmic median law, which is established in \cref{thm:d2}, \cref{app:d2}, by a different argument.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Proof of the geometric-proxy lemma.}
+
+For radii smaller than the injectivity radius, the relative displacement of two independent uniform points has radial density \[
+\frac{2\pi r}{V}\,dr.
+\tag{49}
+\]
+
+First consider unordered pairs with \(nd_{ij}\) in a bounded set. Their mean measure converges to \[
+\frac{n(n-1)}2\frac{2\pi(t/n)}V\frac{dt}{n}
+\longrightarrow\frac{\pi}{V}t\,dt.
+\]
+
+The factorial-moment argument for Poisson convergence is particularly simple here. For a fixed collection of pair constraints, let its graph have \(v\) vertices and \(c\) connected components. A spanning forest shows that imposing distances \(O(1/n)\) has probability \[
+O(n^{-2(v-c)}).
+\] There are \(O(n^v)\) choices of vertices, so the total is \[
+O(n^{2c-v}).
+\] Disjoint pairs have \(v=2c\) and give the Poisson factorial moments. Any component with at least three vertices has \(v>2c\), and its contribution vanishes. The same argument gives independent Gaussian difference marks for distinct limiting pairs. This proves (8).
+
+For the logarithmic sum, define \[
+g_n(x,x')
+=\frac{\mathbf1\{n^{-1}\le d(x,x')\le\rho_n\}}
+{n^2d(x,x')^2},
+\qquad
+\ell_n=\log(n\rho_n)
+=\frac12\log n-\log\log n.
+\] Equation (49) gives \[
+m_n:=\mathbb E g_n(X_1,X_2)
+=\frac{2\pi}{Vn^2}\ell_n.
+\] Since \(\mathbb E(y_1-y_2)^2=2\), \[
+\mathbb EW_n
+=n(n-1)m_n
+=\frac{2\pi}{V}\left(1-\frac1n\right)\ell_n.
+\tag{50}
+\]
+
+We next bound the variance. Disjoint edges are independent. For edges sharing one vertex, translation invariance makes their geometric weights have product expectation \(m_n^2\), while \[
+\operatorname{Cov}\bigl((y_1-y_2)^2,(y_1-y_3)^2\bigr)=2.
+\] The latter identity follows by expanding and using \(\mathbb Ey_i^2=1,\mathbb Ey_i^4=3\). Also \(\mathbb E(y_1-y_2)^4=12\). Hence \[
+\operatorname{Var}(W_n)
+\le
+\binom n2\,12\,\mathbb Eg_n(X_1,X_2)^2
++12\binom n3m_n^2.
+\] Using (49) once more, \[
+\boxed{
+\operatorname{Var}(W_n)
+\le\frac{6\pi}{V}
++\frac{8\pi^2}{V^2}\frac{\ell_n^2}{n}.
+}
+\tag{51}
+\] Equations (50)--(51) prove (7).
+
+Finally, call a retained pair bad if some third point lies within \(2\rho_n\) of either endpoint. Conditional on the pair, a union bound gives \[
+\mathbb P(\text{pair bad}\mid X_i,X_j)
+\le\frac{8\pi n\rho_n^2}{V}
+=\frac{8\pi}{V(\log n)^2}.
+\] The labels are independent of this event, so, if \(W_n^{\rm bad}\) denotes the bad-pair contribution, \[
+\mathbb EW_n^{\rm bad}
+\le\frac{8\pi}{V(\log n)^2}\mathbb EW_n.
+\tag{52}
+\] Thus \(W_n^{\rm bad}/\log n\to0\) in \(L^1\), proving the isolated-pair assertion. In fact its unnormalised expectation tends to zero. The radius-\(\rho_n\) balls around selected endpoints of distinct retained isolated pairs are disjoint.
+
+This establishes the logarithmic accumulation of marked geometric pair singularities and controls clusters for that proxy. It does not, by itself, identify the interpolant's $L^2$ energy with those pair contributions.
+
+Moreover, the two-dimensional Mat\'ern kernel here has RKHS order \[
+\nu+d/2=5/2,
+\] rather than \(2\). Its Fourier weights are proportional to \((\kappa^2+|k|^2)^{-5/2}\); this follows from the Gaussian-mixture Fourier calculation for the Mat\'ern kernel. Consequently, an \(H^2\) thin-plate argument would require a separate transfer theorem. Agreement of a local \(C^1\) jet alone does not provide that transfer.
+
+The two-dimensional logarithmic median law for the interpolant risk is proved in \cref{thm:d2}, \cref{app:d2}, by a different route (a competitor lower bound and a squared-cutoff energy identity), not by a uniform comparison with the geometric pair contributions of the lemma above. The coefficient \(1/(4\pi)\) in that lemma remains a geometric-proxy coefficient; the risk constants of \cref{thm:d2} are those established in \cref{app:d2}.
+
+\section{Remarks moved from v7 Appendix C}
+The limit \(\Lambda\) has infinite mean and variance. Thus the limiting risk itself cannot be a finite-variance functional. The quantity \(\sqrt A\) used to determine its entire law does have finite variance, and admits certified finite-window simulation.
+
+The theorem also covers periodic thin-plate kernels whose nonzero Fourier weights are proportional to \(k^{-4}\), with an arbitrary fixed positive weight at frequency zero, and scalar normalisations of these kernels. This states precisely the thin-plate normalisation covered here.
+
+On the same data, there is also the stronger comparison \[
+\frac{R_n^{\mathrm{Mat}}}{R_n^{\mathrm{cub}}}\longrightarrow1
+\quad\text{in probability},
+\tag{5}
+\] and the analogous statement holds for the other kernels just specified.
+
+These bounds (see (48) of the original Appendix C) are approximately \(0.22\le\lambda\le1.34\), obtained analytically rather than by simulation. They are conservative and compatible with the empirical medians recorded in the main text. A narrower numerical prediction requires evaluating (3); a numerical evaluation of $a$ and the implied median is given in the main text.
+
+The population median converges, but individual design risks remain dispersed according to the nondegenerate law (34). The argument supplies no finite-\(n\) median error bound; variability of the reported empirical medians additionally depends on the number of sampled designs.
+
+The one-dimensional distributional theorem is completed above, for the three kernels named in the statement: the normalised risk has a positive \(1/2\)-stable limit, all fixed quantiles converge, and the sole scalar parameter is determined by two independent exponential half-line spline responses. The limit is not claimed for every one-dimensional kernel. Its numerical evaluation requires only the finite recurrence (42), with an explicit truncation and sampling certificate.
