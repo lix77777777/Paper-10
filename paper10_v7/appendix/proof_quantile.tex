@@ -1,0 +1,290 @@
+\subsection{Quantile form of \cref{thm:median}}\label{app:quantile}
+
+This subsection proves the last sentence of \cref{thm:median}: the estimates of \cref{app:median} yield two-sided bounds of order $n$ for every quantile in a window $[\delta,1-\delta]$, with constants that depend on $\delta$. Throughout, $\sigma^2=1$. The kernels (Cases (A), (B1), (B2), (B3)), the interpolants $f_A,f_\alpha,f_\infty,f_0$, the gaps $h_i$, the exponential coupling $(E_i)$ with $S_n=\sum_iE_i$, the quantities $E_{\min}$, $E_{\max}$, $i^*$ and $\tilde E_j$, the cyclic distance $d(i,j)$, the integral $m_0=\int_0^{2\pi}f_0$, and the function $\psi$ are those of \cref{app:median}. A reference to ``Lemma~$k$'' with $k\in\{1,\dots,12\}$ is to the lemma of that number in \cref{app:median}; the statements of the present subsection are referred to through their labels. All logarithms are natural, and $\delta\in(0,1/2]$, so that the window $[\delta,1-\delta]$ is non-empty.
+
+In the coupling of Lemma~3 the labels are independent of $(E_1,\dots,E_n)$, and $R_n$ depends on the configuration only through the gaps and the labels in cyclic order. Conditioning on the design is therefore understood as conditioning on $(E_1,\dots,E_n)$, and every conditional bound of Lemmas~10--12 that holds for each fixed design holds conditionally on $(E_1,\dots,E_n)$. The notation $\mathbb{E}[\,\cdot\mid X]$ is kept for this conditional expectation.
+
+\paragraph{Why a re-budgeting is needed.}
+The median bounds use two fixed probability estimates: the pruned isolation event $\mathcal{E}^0_{\mathrm{low}}$ has probability at least $0.68$ (Lemma~7), and the Markov estimate on $\mathcal{E}'=\{S_n\ge n/2,\ E_{\min}\ge 1/(8n)\}$ gives $\mathbb{P}(R_n(f_0)>3196n)\le 1/2$ (Lemma~10). Neither suffices for a quantile close to $0$ or to $1$. In particular, $E_{\min}\sim\mathrm{Exp}(n)$ gives $\mathbb{P}(E_{\min}<1/(8n))=1-e^{-1/8}>0.11$ for every $n$, so no Markov threshold on the fixed event $\mathcal{E}'$ pushes the upper tail below $0.11$. Below, each fixed threshold is replaced by a $\delta$-dependent one so that every individual failure probability is at most $\delta/8$ (or $\delta/4$), and the price is recorded in the constants.
+
+\paragraph{Quantiles.}
+For $q\in(0,1)$, a \emph{$q$-quantile} of a real random variable $R$ is any $t\in\mathbb{R}$ with $\mathbb{P}(R\le t)\ge q$ and $\mathbb{P}(R\ge t)\ge 1-q$. A median is a $1/2$-quantile.
+
+\begin{lemma}[Reduction to two tail bounds]\label{lem:q-reduction}
+Let $R$ be a real random variable, let $a\le b$ be real, and let $q\in(0,1)$. If $\mathbb{P}(R<a)<q$ and $\mathbb{P}(R>b)<1-q$, then every $q$-quantile $t$ of $R$ satisfies $a\le t\le b$.
+\end{lemma}
+
+\begin{proof}
+If $t<a$, then $\{R\le t\}\subset\{R<a\}$, so $\mathbb{P}(R\le t)<q$, which contradicts the definition of a $q$-quantile. If $t>b$, then $\{R\ge t\}\subset\{R>b\}$, so $\mathbb{P}(R\ge t)<1-q$, again a contradiction.
+\end{proof}
+
+For $q\in[\delta,1-\delta]$ one has $\delta\le q$ and $\delta\le 1-q$. Hence, by \cref{lem:q-reduction}, it suffices to prove $\mathbb{P}(R_n<c(\delta)n)\le\delta/2$ and $\mathbb{P}(R_n>C(\delta)n)\le\delta/2$, with thresholds that do not depend on $q$.
+
+\paragraph{Parameters and constants.}
+For $\delta\in(0,1/2]$ set
+\begin{equation}\label{eq:q-params}
+\tau_\delta=\log\frac8\delta,\qquad
+\varepsilon_\delta=\frac{\delta}{16},\qquad
+\gamma_\delta=\frac{\sqrt\pi\,\delta}{8},\qquad
+\eta_\delta=\frac\delta8.
+\end{equation}
+Let $C'_K$ denote the constant of Lemma~6 for the kernel at hand:
+\begin{equation}\label{eq:q-Cprime}
+\begin{aligned}
+C'_{(B3)}&=\sqrt2\,(10\sqrt3+6\sqrt5),\quad (C'_{(B3)})^2=240(4+\sqrt{15}),\\
+C'_{(B1)}&=C'_{(B2)}=\sqrt2\,(20\sqrt3+21\sqrt5),\\
+C'_{(A)}&=\sqrt2\,\bigl(\tfrac12\bar C_1+\tfrac1{12}\bar C_2\bigr),
+\end{aligned}
+\end{equation}
+where $\bar C_j=\sup_{0\le z\le 1}C_j(z)<\infty$ are the uniform bounds of Lemma~5 for the Mat\'ern jet maps (these two numbers are not tracked). The lower constant is
+\begin{equation}\label{eq:q-c}
+c(\delta)=\frac{\gamma_\delta^2\,\varepsilon_\delta^3}{32\,\tau_\delta^2\,(C'_K)^2}
+=\frac{\pi\,\delta^5}{2^{23}\,(C'_K)^2\,\log^2(8/\delta)}.
+\end{equation}
+For the upper constants, put, for $\eta\in(0,1]$ and with $\alpha=c_1/(2\pi c_0)$ as in Lemma~1,
+\begin{equation}\label{eq:q-KM}
+\begin{aligned}
+K(\eta)&=\frac{284}{35}+\frac{3456}{35\,\eta},\qquad
+M_0(\eta)^2=\pi^2\Bigl(494+\frac{93312}{\eta}\Bigr),\\
+\rho_\alpha&=\Bigl(1+\frac{16\pi^3\alpha}{\sqrt{30}}\Bigr)^2,
+\end{aligned}
+\end{equation}
+and let $\Gamma_A<\infty$ be the constant of \cref{lem:q-moments}(v) below, which depends at most on $\kappa$. Define
+\begin{equation}\label{eq:q-C}
+\begin{aligned}
+C_{(B3)}(\delta)&=\frac{4K(\eta_\delta)}{\delta}
+=\frac{1136}{35\,\delta}+\frac{110592}{35\,\delta^2},\\
+C_{(B1)}(\delta)&=\rho_\alpha\,C_{(B3)}(\delta),\\
+C_{(B2)}(\delta)&=\frac{16K(\eta_\delta)}{\delta}
++\frac{3\cdot 2^{25}}{\pi^4e^4}\cdot\frac{494+746496/\delta}{\delta},\\
+C_{(A)}(\delta)&=\frac{4(1+386\pi)\,\Gamma_A}{\delta^2}.
+\end{aligned}
+\end{equation}
+Finally, with $N_*(\delta)=\lceil 64\log(8/\delta)/\delta\rceil$,
+\begin{equation}\label{eq:q-N0}
+N_0(\delta,\kappa)=
+\begin{cases}
+N_*(\delta)&\text{in Cases (B1), (B3)},\\
+\max\bigl(N_*(\delta),\lceil 8072/\delta\rceil\bigr)&\text{in Case (B2)},\\
+\max\bigl(N_*(\delta),\lceil\kappa\pi\delta/32\rceil\bigr)&\text{in Case (A)}.
+\end{cases}
+\end{equation}
+Since $\delta\le 1/2$ and $\log 16>1/2$, one has $N_*(\delta)\ge\max(3,\lceil 32/\delta\rceil)$.
+
+\begin{proposition}[Quantile form of \cref{thm:median}]\label{prop:quantile}
+Let $\delta\in(0,1/2]$, and let $c(\delta)$, $C(\delta)=C_K(\delta)$ and $N_0(\delta,\kappa)$ be given by \eqref{eq:q-c}, \eqref{eq:q-C} and \eqref{eq:q-N0} for the kernel at hand. Then, for every $n\ge N_0(\delta,\kappa)$,
+\begin{equation}\label{eq:q-tails}
+\mathbb{P}\bigl(R_n<c(\delta)\,n\bigr)\le\frac\delta2,
+\qquad
+\mathbb{P}\bigl(R_n>C(\delta)\,n\bigr)\le\frac\delta2 .
+\end{equation}
+Consequently, for every $n\ge N_0(\delta,\kappa)$ and every $q\in[\delta,1-\delta]$, every $q$-quantile $Q_q(R_n)$ of $R_n$ satisfies
+\[
+c(\delta)\,n\ \le\ Q_q(R_n)\ \le\ C(\delta)\,n .
+\]
+\end{proposition}
+
+The proof occupies the rest of this subsection.
+
+\paragraph{The lower tail.}
+Define the re-budgeted isolation event
+\begin{equation}\label{eq:q-Elow}
+\begin{aligned}
+\mathcal{E}_{\mathrm{low}}(\delta)=\Bigl\{&S_n\in[n/2,2n],\ E_{i^*}\le\tau_\delta/n,\\
+&E_{i^*-1}\ge\varepsilon_\delta,\ E_{i^*+1}\ge\varepsilon_\delta,\\
+&|y_{i^*+1}-y_{i^*}|\ge\gamma_\delta\Bigr\}.
+\end{aligned}
+\end{equation}
+With $(\tau,\varepsilon,\gamma)=(4,0.01,1/2)$ in place of $(\tau_\delta,\varepsilon_\delta,\gamma_\delta)$ this is the pruned event $\mathcal{E}^0_{\mathrm{low}}$ of Lemma~3; in particular, no constraint on $E_{\min}$, $E_{\max}$, $\sum_jE_j^5$ or $\max_j|y_j|$ is imposed.
+
+\begin{lemma}[Isolation with probability $1-\delta/2$]\label{lem:q-isolation}
+Let $\delta\in(0,1/2]$ and $n\ge\max(3,32/\delta)$. Then $\mathbb{P}(\mathcal{E}_{\mathrm{low}}(\delta)^c)\le\delta/2$. Moreover, after the cyclic relabelling $i^*=1$, on $\mathcal{E}_{\mathrm{low}}(\delta)$,
+\begin{equation}\label{eq:q-gaps}
+h_1\le\frac{4\pi\tau_\delta}{n^2},\qquad
+h_n,\ h_2\ \ge\ L_n:=\frac{\pi\varepsilon_\delta}{n}=\frac{\pi\delta}{16n},\qquad
+|y_2-y_1|\ge\gamma_\delta,
+\end{equation}
+and $h_1\le L_n$ as soon as $n\ge 4\tau_\delta/\varepsilon_\delta=64\log(8/\delta)/\delta$.
+\end{lemma}
+
+\begin{proof}
+The complement of $\mathcal{E}_{\mathrm{low}}(\delta)$ is contained in the union of four events, each of probability at most $\delta/8$.
+
+\emph{(a) The sum $S_n$.} Since $\operatorname{Var}(S_n)=n$, Chebyshev's inequality gives $\mathbb{P}(|S_n-n|\ge n/2)\le 4/n$. Both $\{S_n<n/2\}$ and $\{S_n>2n\}$ are contained in $\{|S_n-n|\ge n/2\}$, so $\mathbb{P}(S_n\notin[n/2,2n])\le 4/n\le\delta/8$ for $n\ge 32/\delta$.
+
+\emph{(b) The minimum.} By Lemma~3, $E_{i^*}\sim\mathrm{Exp}(n)$, so $\mathbb{P}(E_{i^*}>\tau_\delta/n)=e^{-\tau_\delta}=\delta/8$.
+
+\emph{(c) The two neighbours.} For $n\ge 3$ the indices $i^*-1$, $i^*$, $i^*+1$ are distinct. By Lemma~3, $E_{i^*\pm1}=E_{i^*}+\tilde E_{i^*\pm1}\ge\tilde E_{i^*\pm1}$, where the residuals $\tilde E_j$ ($j\neq i^*$) are i.i.d.\ $\mathrm{Exp}(1)$ and independent of $i^*$. Hence
+\[
+\mathbb{P}\bigl(\min(E_{i^*-1},E_{i^*+1})<\varepsilon_\delta\bigr)\le 2\bigl(1-e^{-\varepsilon_\delta}\bigr)\le 2\varepsilon_\delta=\frac\delta8 .
+\]
+
+\emph{(d) The label increment.} The labels are independent of $(E_i)$, and $i^*$ is a function of $(E_i)$. Conditionally on $(E_i)$, the variable $y_{i^*+1}-y_{i^*}$ is therefore $\mathcal N(0,2)$, whose density is bounded by $1/(2\sqrt\pi)$. Thus
+\[
+\mathbb{P}\bigl(|y_{i^*+1}-y_{i^*}|<\gamma_\delta\bigr)\le\frac{2\gamma_\delta}{2\sqrt\pi}=\frac{\gamma_\delta}{\sqrt\pi}=\frac\delta8 .
+\]
+
+The union bound gives $\mathbb{P}(\mathcal{E}_{\mathrm{low}}(\delta)^c)\le 4\cdot\delta/8=\delta/2$. On $\mathcal{E}_{\mathrm{low}}(\delta)$, with $i^*=1$, the representation $h_i=2\pi E_i/S_n$ gives $h_1\le 2\pi(\tau_\delta/n)/(n/2)=4\pi\tau_\delta/n^2$ and $h_n,h_2\ge 2\pi\varepsilon_\delta/(2n)=L_n$. The inequality $4\pi\tau_\delta/n^2\le\pi\varepsilon_\delta/n$ is equivalent to $n\ge 4\tau_\delta/\varepsilon_\delta$.
+\end{proof}
+
+\begin{lemma}[Lower tail]\label{lem:q-lower}
+Let $\delta\in(0,1/2]$ and $n\ge N_0(\delta,\kappa)$. Then $R_n\ge c(\delta)\,n$ on $\mathcal{E}_{\mathrm{low}}(\delta)$. In particular $\mathbb{P}(R_n<c(\delta)n)\le\delta/2$.
+\end{lemma}
+
+\begin{proof}
+Since $N_0(\delta,\kappa)\ge N_*(\delta)\ge\max(3,32/\delta,64\log(8/\delta)/\delta)$, \cref{lem:q-isolation} applies, and on $\mathcal{E}_{\mathrm{low}}(\delta)$ the close pair $(x_1,x_2)$ has gap $h=h_1\le L_n$, while both adjacent gaps are at least $L_n$. The hypotheses of Lemma~6 with $a=x_1$, $b=x_2$, $h=h_1$ and $L=L_n$ are verified case by case, exactly as in the proof of Lemma~7.
+\begin{itemize}
+\item \emph{Case (B3).} The interpolant $f_0$ is a $C^2$ cubic spline (Lemma~1). Lemma~4 holds on the close interval with $A=1/2$, $B=-1/12$, and Lemma~5 holds on each length-$L_n$ subinterval of the adjacent gaps with $C_1^{(3)}=20\sqrt3$, $C_2^{(3)}=72\sqrt5$. This gives $C'=C'_{(B3)}$.
+\item \emph{Cases (B1), (B2).} The interpolants $f_\alpha$, $f_\infty$ are $C^2$ splines of degree at most four (Lemma~1). Lemma~4 holds with $A=1/2$, $B=-1/12$, and Lemma~5 holds with $C_1^{(4)}=40\sqrt3$, $C_2^{(4)}=252\sqrt5$. This gives $C'=C'_{(B1)}=C'_{(B2)}$.
+\item \emph{Case (A).} The interpolant $f_A$ is $C^2$ and solves $(\kappa^2-D^2)^2f_A=0$ on each open interval (Lemma~1). Lemma~4 holds with $|A(\kappa h_1)|\le 1/2$ and $|B(\kappa h_1)|\le 1/12$ for every $\kappa h_1>0$. On a subinterval of length $L_n$ the parameter of Lemma~5 is $z=\kappa L_n/2=\kappa\pi\delta/(32n)$, which lies in $[0,1]$ because $n\ge\kappa\pi\delta/32$. Hence the jet constants are at most $\bar C_1,\bar C_2$, and Lemma~6 holds with $C'\le C'_{(A)}$.
+\end{itemize}
+In all cases $f(x_2)-f(x_1)=y_2-y_1$, because $f$ interpolates. Lemma~6, whose right-hand side is decreasing in $C'$, and \eqref{eq:q-gaps} give
+\[
+\int_{\mathbb T}f^2\ \ge\ \frac{|y_2-y_1|^2\,L_n^3}{(C'_K)^2\,h_1^2}
+\ \ge\ \frac{\gamma_\delta^2}{(C'_K)^2}\cdot\frac{\pi^3\varepsilon_\delta^3\,n^{-3}}{16\pi^2\tau_\delta^2\,n^{-4}}
+=\frac{\pi\,\gamma_\delta^2\,\varepsilon_\delta^3\,n}{16\,\tau_\delta^2\,(C'_K)^2}.
+\]
+Dividing by $2\pi$,
+\[
+R_n\ \ge\ \frac{\gamma_\delta^2\,\varepsilon_\delta^3}{32\,\tau_\delta^2\,(C'_K)^2}\,n=c(\delta)\,n .
+\]
+With $\gamma_\delta^2=\pi\delta^2/64$ and $\varepsilon_\delta^3=\delta^3/4096$, the constant equals $\pi\delta^5/(64\cdot4096\cdot32\,(C'_K)^2\tau_\delta^2)$, and $64\cdot4096\cdot32=2^{23}$; this is \eqref{eq:q-c}. The probability bound follows from \cref{lem:q-isolation}.
+\end{proof}
+
+As a consistency check, the parameters $(\tau,\varepsilon,\gamma)=(4,0.01,1/2)$ of Lemma~3 turn the first expression in \eqref{eq:q-c} into $1/(2.048\cdot10^9(C')^2)$, the constant of Lemma~7, and turn the condition $n\ge 4\tau/\varepsilon$ into $n\ge 1600$.
+
+\paragraph{The upper tail.}
+For $\eta\in(0,1]$ define the design event
+\begin{equation}\label{eq:q-Eeta}
+\mathcal{E}'_\eta=\bigl\{S_n\ge n/2,\ E_{\min}\ge\eta/n\bigr\},
+\end{equation}
+so that $\mathcal{E}'_{1/8}=\mathcal{E}'$. The following lemma repeats the truncated-moment computations of Lemmas~10--12 with the cutoff $1/(8n)$ replaced by $\eta/n$.
+
+\begin{lemma}[Truncated moments at cutoff $\eta$]\label{lem:q-moments}
+Let $\eta\in(0,1]$ and $n\ge 3$. Then:
+\begin{enumerate}
+\item[(i)] $\mathbb{P}\bigl((\mathcal{E}'_\eta)^c\bigr)\le 4/n+\eta$.
+\item[(ii)] For $a\neq b$,
+$\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}h_a^3/h_b^2\bigr]\le 24\pi/\eta$ and
+$\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}h_a^4/h_b^2\bigr]\le 384\pi^2/(n\eta)$.
+\item[(iii)] $\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}\Sigma_3\bigr]\le 2\pi+48\pi n/\eta$, where $\Sigma_3=\sum_{a,b}2^{-d(a,b)}h_a^3/h_b^2$.
+\item[(iv)] Case (B3): $\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}R_n(f_0)\bigr]\le K(\eta)\,n$.
+\item[(v)] Case (A): there is a finite constant $\Gamma_A$, depending at most on $\kappa$ and not on $n$, $\eta$ or the design, such that $\mathbb{E}[R_n(f_A)\mid X]\le\Gamma_A(1+\Sigma_3)$ for every design; hence $\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}R_n(f_A)\bigr]\le\Gamma_A(1+2\pi+48\pi n/\eta)$.
+\item[(vi)] $\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}m_0^2\bigr]\le M_0(\eta)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) As in \cref{lem:q-isolation}(a), $\mathbb{P}(S_n<n/2)\le 4/n$. Since $E_{\min}\sim\mathrm{Exp}(n)$, $\mathbb{P}(E_{\min}<\eta/n)=1-e^{-\eta}\le\eta$.
+
+(ii) On $\mathcal{E}'_\eta$, $h_a^3/h_b^2=2\pi E_a^3/(S_nE_b^2)\le(4\pi/n)E_a^3/E_b^2$ and $h_a^4/h_b^2=4\pi^2E_a^4/(S_n^2E_b^2)\le(16\pi^2/n^2)E_a^4/E_b^2$. Moreover $\mathbf 1_{\mathcal{E}'_\eta}\le\mathbf 1_{\{E_b\ge\eta/n\}}$. The other constraints in $\mathbf 1_{\mathcal{E}'_\eta}$ are dropped before independence is used. For $a\neq b$, $E_a$ and $E_b$ are independent standard exponentials, $\mathbb{E}[E_a^3]=6$, $\mathbb{E}[E_a^4]=24$, and
+\[
+\mathbb{E}\bigl[\mathbf 1_{\{E_b\ge\eta/n\}}E_b^{-2}\bigr]=\int_{\eta/n}^\infty t^{-2}e^{-t}\,dt\le\int_{\eta/n}^\infty t^{-2}\,dt=\frac n\eta .
+\]
+Therefore $\mathbb{E}[\mathbf 1_{\mathcal{E}'_\eta}h_a^3/h_b^2]\le(4\pi/n)\cdot6\cdot(n/\eta)=24\pi/\eta$ and $\mathbb{E}[\mathbf 1_{\mathcal{E}'_\eta}h_a^4/h_b^2]\le(16\pi^2/n^2)\cdot24\cdot(n/\eta)=384\pi^2/(n\eta)$.
+
+(iii) The diagonal terms of $\Sigma_3$ sum to $\sum_ah_a=2\pi$. For each $a$, $\sum_{b\neq a}2^{-d(a,b)}\le 2\sum_{k\ge1}2^{-k}=2$, so $\sum_{a\neq b}2^{-d(a,b)}\le 2n$, and (ii) bounds the off-diagonal part by $2n\cdot24\pi/\eta=48\pi n/\eta$.
+
+(iv) The proof of Lemma~10 establishes, for every design and before any restriction to $\mathcal{E}'$, the bound
+\begin{equation}\label{eq:q-L10}
+\mathbb{E}\bigl[R_n(f_0)\mid X\bigr]\le 4+\frac{72}{35\pi}\,\Sigma_3 .
+\end{equation}
+(It combines Lemma~9, the Neumann bound $s_i^2\le4\sum_j2^{-d(i,j)}w_j^2$ of Lemma~8, $\mathbb{E}[w_j^2\mid X]\le\frac92(h_{j-1}^{-2}+h_j^{-2})$, and the pairing inequality
+$\sum_{i,j}2^{-d(i,j)}(u_{i-1}+u_i)(v_{j-1}+v_j)\le6\sum_{a,b}2^{-d(a,b)}u_av_b$ for non-negative $u,v$, which holds because, after expanding the product, the weight $2^{-d(i,j)}$ equals $2^{-d(a,b)}$ in the terms with $(a,b)=(i,j)$ or $(i-1,j-1)$, and is at most $2\cdot2^{-d(a,b)}$ in the terms with $(a,b)=(i-1,j)$ or $(i,j-1)$, since shifting one index changes the cyclic distance by at most one.) Since $\mathcal{E}'_\eta$ is measurable with respect to $(E_i)$, multiplying \eqref{eq:q-L10} by $\mathbf 1_{\mathcal{E}'_\eta}$, taking expectations and using (iii) gives
+\[
+\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}R_n(f_0)\bigr]
+\le 4+\frac{72}{35\pi}\Bigl(2\pi+\frac{48\pi n}{\eta}\Bigr)
+=\frac{284}{35}+\frac{3456\,n}{35\,\eta}\le K(\eta)\,n
+\]
+for $n\ge1$. For $\eta=1/8$ this is the bound $\frac{284}{35}+\frac{27648}{35}n$ of Lemma~10.
+
+(v) Let $C_{12}$ denote the constant $C$ in the first display of Step~3 of Lemma~12. It is assembled from the constant of Step~1 and the constant $C_0$ of Step~2, is not tracked, and does not depend on $n$ or on the design. That display reads
+\[
+\mathbb{E}[R_n(f_A)\mid X]\le C_{12}\sum_im_i+C_{12}\sum_{i,j}2^{-d(i,j)}(m_{i-1}^3+m_i^3)\bigl(h_{j-1}^{-2}+h_j^{-2}+\kappa^2\bigr),
+\]
+with $m_i=\min(h_i/2,1/\kappa)$. The three groups of terms are bounded as follows, each before multiplication by $C_{12}$. First, $\sum_im_i\le\sum_ih_i/2=\pi$. Second, since $\sum_j2^{-d(i,j)}\le3$ and $\kappa m_i\le1$, the $\kappa^2$ terms are at most $3\sum_i(m_{i-1}^3+m_i^3)\kappa^2=6\sum_im_i(\kappa m_i)^2\le6\pi$. Third, the pairing inequality of (iv) and $m_a\le h_a/2$ bound the remaining terms by $6\sum_{a,b}2^{-d(a,b)}m_a^3h_b^{-2}\le\frac34\Sigma_3$. Hence $\mathbb{E}[R_n(f_A)\mid X]\le 7\pi C_{12}+\frac34C_{12}\Sigma_3\le\Gamma_A(1+\Sigma_3)$ with $\Gamma_A=7\pi C_{12}$. Multiplying by $\mathbf 1_{\mathcal{E}'_\eta}$ and using (iii) gives the second claim.
+
+(vi) As in the proof of Lemma~11, $m_0=A_1+A_2$ with $A_1=\sum_i\frac{h_{i-1}+h_i}2y_i$ and $A_2=\frac1{12}\sum_i(h_i^2-h_{i-1}^2)s_i$. First, $\mathbb{E}[A_1^2\mid X]=\sum_i\bigl(\frac{h_{i-1}+h_i}2\bigr)^2\le\sum_ih_i^2\le(2\pi)^2$. Second, the proof of Lemma~11 establishes, for every design,
+\[
+\mathbb{E}[A_2^2\mid X]\le\frac{81}4\sum_k\frac{T_k^2}{h_k^2},
+\qquad
+T_k^2\le3\sum_i2^{-d(i,k)}h_i^4,
+\]
+hence $\mathbb{E}[A_2^2\mid X]\le\frac{243}4\sum_{i,k}2^{-d(i,k)}h_i^4/h_k^2$. The diagonal terms equal $\sum_kh_k^2\le4\pi^2$. By (ii) and $\sum_{i\neq k}2^{-d(i,k)}\le2n$, the off-diagonal terms have truncated expectation at most $2n\cdot384\pi^2/(n\eta)=768\pi^2/\eta$. Thus
+\[
+\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_\eta}A_2^2\bigr]\le\frac{243}4\Bigl(4\pi^2+\frac{768\pi^2}\eta\Bigr)=243\pi^2+\frac{46656\,\pi^2}\eta .
+\]
+Finally $m_0^2\le2A_1^2+2A_2^2$ gives $\mathbb{E}[\mathbf 1_{\mathcal{E}'_\eta}m_0^2]\le8\pi^2+486\pi^2+93312\pi^2/\eta=M_0(\eta)^2$. For $\eta=1/8$ the off-diagonal contribution $46656\cdot8\,\pi^2=373248\pi^2$ is the value $(81/4)\cdot3\cdot6144\pi^2$ recorded in Lemma~11.
+\end{proof}
+
+Two elementary facts are used in Case (B2). First, for every $x\ge1$,
+\begin{equation}\label{eq:q-log}
+(\log x)^4\le\frac{256}{e^4}\,x .
+\end{equation}
+Indeed, $\phi(x)=(4/e)x^{1/4}-\log x$ satisfies $\phi'(x)=x^{-1}\bigl(x^{1/4}/e-1\bigr)$, so $\phi$ attains its minimum on $[1,\infty)$ at $x=e^4$, where $\phi(e^4)=0$. Hence $\log x\le(4/e)x^{1/4}$, and \eqref{eq:q-log} follows by taking fourth powers. Second, the design event
+\begin{equation}\label{eq:q-D}
+\mathcal{D}_\eta=\mathcal{E}'_\eta\cap\Bigl\{S_n\le2n,\ E_{\max}\le2\log n,\ \sum_jE_j^5\ge60n\Bigr\}
+\end{equation}
+is $\mathcal{E}_{\mathrm{up}}$ of Lemma~3 with $1/(8n)$ replaced by $\eta/n$. Its complement satisfies
+\begin{equation}\label{eq:q-Dc}
+\mathbb{P}(\mathcal{D}_\eta^c)\le\frac4n+\eta+\frac1n+\frac{1004}n=\eta+\frac{1009}n .
+\end{equation}
+Here $4/n$ is the two-sided Chebyshev bound $\mathbb{P}(|S_n-n|\ge n/2)$, which covers both $S_n<n/2$ and $S_n>2n$; the tail $\mathbb{P}(E_{\max}>2\log n)\le n\,e^{-2\log n}=1/n$ is a union bound; and $\mathbb{P}(\sum_jE_j^5<60n)\le\operatorname{Var}(E^5)\,n/(60n)^2=(10!-120^2)/(3600n)=1004/n$ is Chebyshev's inequality around the mean $120n$. On $\mathcal{D}_\eta$, $h_{\max}=2\pi E_{\max}/S_n\le8\pi\log n/n$ and $\sum_ih_i^5=(2\pi)^5\sum_jE_j^5/S_n^5\ge(2\pi)^5\cdot60n/(2n)^5$. The (B2) bound of Lemma~2 therefore gives, on $\mathcal{D}_\eta$,
+\begin{equation}\label{eq:q-psi}
+\|\psi\|_{L^2}^2\le\frac{720}{\pi^4}\cdot\frac{(8\pi\log n)^4}{n^4}\cdot\frac{32n^4}{(2\pi)^5\cdot60}
+=\frac{49152}{\pi^5}(\log n)^4 .
+\end{equation}
+
+\begin{lemma}[Upper tail]\label{lem:q-upper}
+Let $\delta\in(0,1/2]$, $\eta=\eta_\delta=\delta/8$, and $n\ge N_0(\delta,\kappa)$. Then $\mathbb{P}(R_n>C_K(\delta)\,n)\le\delta/2$ in each Case $K\in\{(A),(B1),(B2),(B3)\}$.
+\end{lemma}
+
+\begin{proof}
+Throughout, $n\ge N_0(\delta,\kappa)\ge32/\delta$, so $4/n\le\delta/8$, and \cref{lem:q-moments}(i) gives
+\begin{equation}\label{eq:q-Ec}
+\mathbb{P}\bigl((\mathcal{E}'_{\eta_\delta})^c\bigr)\le\frac\delta8+\frac\delta8=\frac\delta4 .
+\end{equation}
+For any non-negative random variable $Y$ and $t>0$, $\{Y>t\}\subset(\mathcal{E}'_{\eta_\delta})^c\cup\{\mathbf 1_{\mathcal{E}'_{\eta_\delta}}Y>t\}$, and Markov's inequality applies to the second event.
+
+\emph{Case (B3).} By \cref{lem:q-moments}(iv) with $K(\eta_\delta)=\frac{284}{35}+\frac{27648}{35\delta}$,
+\[
+\mathbb{P}\bigl(R_n(f_0)>C_{(B3)}(\delta)n\bigr)\le\frac\delta4+\frac{K(\eta_\delta)\,n}{C_{(B3)}(\delta)\,n}=\frac\delta4+\frac\delta4=\frac\delta2 .
+\]
+
+\emph{Case (B1).} By Lemma~2, $\|f_\alpha-f_0\|_{L^2}\le\frac{\alpha}{\sqrt{30}\,\pi}h_{\max}^4\|f_0\|_{L^2}$. Since the gaps sum to $2\pi$, $h_{\max}\le2\pi$ for every design, so $\|f_\alpha\|_{L^2}\le(1+16\pi^3\alpha/\sqrt{30})\|f_0\|_{L^2}$ and $R_n(f_\alpha)\le\rho_\alpha R_n(f_0)$ deterministically. Hence $\mathbb{P}(R_n(f_\alpha)>\rho_\alpha C_{(B3)}(\delta)n)\le\mathbb{P}(R_n(f_0)>C_{(B3)}(\delta)n)\le\delta/2$. (On $\mathcal{D}_\eta$ the factor is $1+O(\alpha(\log n)^4/n^4)$, as in Lemma~11; the cruder deterministic factor avoids the tails of $E_{\max}$ and $\sum_jE_j^5$ and costs only the $\alpha$-dependent constant $\rho_\alpha$.)
+
+\emph{Case (A).} By \cref{lem:q-moments}(v) with $\eta=\delta/8$, $n\ge1$ and $\delta\le1$,
+\[
+\mathbb{E}\bigl[\mathbf 1_{\mathcal{E}'_{\eta_\delta}}R_n(f_A)\bigr]\le\Gamma_A\Bigl(1+2\pi+\frac{384\pi n}\delta\Bigr)\le\frac{(1+386\pi)\Gamma_A\,n}{\delta}.
+\]
+Markov's inequality at the threshold $C_{(A)}(\delta)n=4(1+386\pi)\Gamma_An/\delta^2$ gives a probability at most $\delta/4$, and \eqref{eq:q-Ec} gives the total $\delta/2$.
+
+\emph{Case (B2).} Put $C_1(\delta)=8K(\eta_\delta)/\delta$, $T_\delta=8M_0(\eta_\delta)^2/\delta$, and
+\[
+\mathcal{G}=\mathcal{D}_{\eta_\delta}\cap\bigl\{R_n(f_0)\le C_1(\delta)n\bigr\}\cap\bigl\{m_0^2\le T_\delta\bigr\}.
+\]
+Since $\mathcal{D}_{\eta_\delta}\subset\mathcal{E}'_{\eta_\delta}$,
+\[
+\mathcal{G}^c\subset\mathcal{D}_{\eta_\delta}^c\cup\bigl\{\mathbf 1_{\mathcal{E}'_{\eta_\delta}}R_n(f_0)>C_1(\delta)n\bigr\}\cup\bigl\{\mathbf 1_{\mathcal{E}'_{\eta_\delta}}m_0^2>T_\delta\bigr\}.
+\]
+By \eqref{eq:q-Dc} and $n\ge8072/\delta$, $\mathbb{P}(\mathcal{D}_{\eta_\delta}^c)\le\delta/8+1009/n\le\delta/4$. By Markov's inequality and \cref{lem:q-moments}(iv), (vi), the other two events have probability at most $K(\eta_\delta)n/(C_1(\delta)n)=\delta/8$ and $M_0(\eta_\delta)^2/T_\delta=\delta/8$. Hence $\mathbb{P}(\mathcal{G}^c)\le\delta/2$. On $\mathcal{G}$, Lemma~2 gives $f_\infty=f_0-m_0\psi$, so $\|f_\infty\|_{L^2}^2\le2\|f_0\|_{L^2}^2+2m_0^2\|\psi\|_{L^2}^2$, and by \eqref{eq:q-psi} and \eqref{eq:q-log},
+\[
+\begin{aligned}
+R_n(f_\infty)&\le2R_n(f_0)+\frac{m_0^2\|\psi\|_{L^2}^2}{\pi}
+\le2C_1(\delta)n+\frac{T_\delta}{\pi}\cdot\frac{49152}{\pi^5}(\log n)^4\\
+&\le2C_1(\delta)n+\frac{8\pi^2(494+746496/\delta)}{\delta}\cdot\frac{49152\cdot256}{\pi^6e^4}\,n
+=C_{(B2)}(\delta)\,n,
+\end{aligned}
+\]
+where $M_0(\eta_\delta)^2=\pi^2(494+746496/\delta)$, $2C_1(\delta)=16K(\eta_\delta)/\delta$, and $8\cdot49152\cdot256=3\cdot2^{25}$. Therefore $\mathbb{P}(R_n(f_\infty)>C_{(B2)}(\delta)n)\le\mathbb{P}(\mathcal{G}^c)\le\delta/2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:quantile}]
+For $n\ge N_0(\delta,\kappa)$, \cref{lem:q-lower} gives the first bound in \eqref{eq:q-tails} and \cref{lem:q-upper} gives the second. Let $q\in[\delta,1-\delta]$. Then $\mathbb{P}(R_n<c(\delta)n)\le\delta/2<\delta\le q$ and $\mathbb{P}(R_n>C(\delta)n)\le\delta/2<\delta\le1-q$, so \cref{lem:q-reduction} with $a=c(\delta)n$ and $b=C(\delta)n$ gives $c(\delta)n\le Q_q(R_n)\le C(\delta)n$ for every $q$-quantile. Since some $q$-quantile exists (for instance $\inf\{t:\mathbb{P}(R_n\le t)\ge q\}$), this also shows $c(\delta)\le C(\delta)$. None of the thresholds depends on $q$, so the bounds are uniform over the window.
+\end{proof}
+
+\paragraph{Probability budget.}
+For the lower tail, the four constraints of $\mathcal{E}_{\mathrm{low}}(\delta)$ fail with probability at most $\delta/8$ each: Chebyshev for $S_n\in[n/2,2n]$ ($4/n\le\delta/8$), the closest gap $E_{i^*}\le\tau_\delta/n$ ($e^{-\tau_\delta}=\delta/8$), the two neighbouring gaps ($2\varepsilon_\delta=\delta/8$), and the label increment ($\gamma_\delta/\sqrt\pi=\delta/8$), for a total of $\delta/2$. For the upper tail in Cases (A), (B1), (B3), the event $\mathcal{E}'_{\eta_\delta}$ fails with probability at most $\delta/8+\delta/8$ (Chebyshev and the cutoff $E_{\min}\ge\delta/(8n)$), and Markov's inequality at $C(\delta)n$ contributes $\delta/4$, for a total of $\delta/2$. In Case (B2), the design event $\mathcal{D}_{\eta_\delta}$ fails with probability at most $\delta/8+1009/n\le\delta/4$; Markov's inequality for $R_n(f_0)$ contributes $\delta/8$, and Markov's inequality for $m_0^2$ contributes $\delta/8$, again for a total of $\delta/2$. Since $\delta/2<\delta\le\min(q,1-q)$, both tails lie strictly inside the room allowed by \cref{lem:q-reduction}.
+
+\paragraph{Dependence on $\delta$ and $\kappa$.}
+The lower constant is $c(\delta)=\pi\delta^5/\bigl(2^{23}(C'_K)^2\log^2(8/\delta)\bigr)$. It depends on the kernel only through $C'_K$. In Case (A), $C'_{(A)}$ involves only the bounds $\bar C_1,\bar C_2$ of Lemma~5 on $z\in[0,1]$, and $\kappa$ enters through the condition $n\ge\kappa\pi\delta/32$, which keeps $z=\kappa L_n/2$ in $[0,1]$. The upper constants are of order $\delta^{-2}$. In Cases (B3) and (B1) they are explicit. In Case (B2) the explicit constant has a leading term $3\cdot2^{25}\cdot746496/(\pi^4e^4\delta^2)$. In Case (A) the constant is $4(1+386\pi)\Gamma_A/\delta^2$, with the untracked constant $\Gamma_A$ of Lemma~12. The factor $\delta^{-2}$ arises as $\delta^{-1}$ from the cutoff $E_{\min}\ge\eta_\delta/n$, through $\int_{\eta/n}^\infty t^{-2}\,dt=n/\eta$, times $\delta^{-1}$ from the Markov threshold. The threshold is $N_0(\delta,\kappa)=\lceil64\log(8/\delta)/\delta\rceil$ in Cases (B1) and (B3), with the additional requirements $n\ge8072/\delta$ in Case (B2), from the tails $1009/n$, and $n\ge\kappa\pi\delta/32$ in Case (A). These constants are those produced by the argument and are not claimed to be sharp. At $\delta=1/2$ they are weaker than the median constants of Lemmas~7 and~10, whose thresholds were optimised for $q=1/2$ alone. No claim is made about the true dependence of the extreme quantiles on $\delta$.
