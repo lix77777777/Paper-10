@@ -1,0 +1,912 @@
+{
+  "by_n": {
+    "250": {
+      "planned": 16,
+      "valid": 16,
+      "valid_median": 1.591629800409617,
+      "all_median": 1.591629800409617,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 1.5134951232434832,
+          "relres": 1.2047082639671629e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 1106.240496552167,
+          "official_risk": 1.5134951232434832,
+          "official_relres": 1.2047082639671629e-13
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 1.7990258661800955,
+          "relres": 1.0968669625808003e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 1981.1477732513367,
+          "official_risk": 1.7990258661800955,
+          "official_relres": 1.0968669625808003e-13
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 1.3863161258829653,
+          "relres": 5.368619819176563e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 474.60165119732835,
+          "official_risk": 1.3863161258829653,
+          "official_relres": 5.368619819176563e-14
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 1.1714183550803063,
+          "relres": 9.544533569349002e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 1114.2541364650274,
+          "official_risk": 1.1714183550803063,
+          "official_relres": 9.544533569349002e-14
+        },
+        {
+          "seed": 804,
+          "status": "ok",
+          "risk": 2.2111723700287027,
+          "relres": 7.876821374091594e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 822.0617187373407,
+          "official_risk": 2.2111723700287027,
+          "official_relres": 7.876821374091594e-14
+        },
+        {
+          "seed": 805,
+          "status": "ok",
+          "risk": 1.765541048865146,
+          "relres": 1.7876622147015686e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 2802.1425276271525,
+          "official_risk": 1.765541048865146,
+          "official_relres": 1.7876622147015686e-13
+        },
+        {
+          "seed": 806,
+          "status": "ok",
+          "risk": 2.2002473695110196,
+          "relres": 1.4386232093093563e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 1981.2087357847424,
+          "official_risk": 2.2002473695110196,
+          "official_relres": 1.4386232093093563e-13
+        },
+        {
+          "seed": 807,
+          "status": "ok",
+          "risk": 2.1232314603156763,
+          "relres": 7.097393952625137e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 924.1761228719058,
+          "official_risk": 2.1232314603156763,
+          "official_relres": 7.097393952625137e-14
+        },
+        {
+          "seed": 808,
+          "status": "ok",
+          "risk": 1.6697644775757507,
+          "relres": 6.865592719263297e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 1405.9008721574075,
+          "official_risk": 1.6697644775757507,
+          "official_relres": 6.865592719263297e-14
+        },
+        {
+          "seed": 809,
+          "status": "ok",
+          "risk": 1.4039600317778782,
+          "relres": 7.42324233747852e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 1127.269960107499,
+          "official_risk": 1.4039600317778782,
+          "official_relres": 7.42324233747852e-14
+        },
+        {
+          "seed": 810,
+          "status": "ok",
+          "risk": 1.3359976047665203,
+          "relres": 6.453501560247289e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 1034.6634697267305,
+          "official_risk": 1.3359976047665203,
+          "official_relres": 6.453501560247289e-14
+        },
+        {
+          "seed": 811,
+          "status": "ok",
+          "risk": 2.224734140178937,
+          "relres": 2.3296337269581396e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 5149.813924787577,
+          "official_risk": 2.224734140178937,
+          "official_relres": 2.3296337269581396e-13
+        },
+        {
+          "seed": 812,
+          "status": "ok",
+          "risk": 8.934246282077627,
+          "relres": 1.8169843695010242e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 50207.83803399059,
+          "official_risk": 8.934246282077627,
+          "official_relres": 1.8169843695010242e-12
+        },
+        {
+          "seed": 813,
+          "status": "ok",
+          "risk": 1.2618488875117757,
+          "relres": 7.060071582383926e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 752.051788029041,
+          "official_risk": 1.2618488875117757,
+          "official_relres": 7.060071582383926e-14
+        },
+        {
+          "seed": 814,
+          "status": "ok",
+          "risk": 1.2774379563649503,
+          "relres": 8.155270729134177e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 1158.8086441405258,
+          "official_risk": 1.2774379563649503,
+          "official_relres": 8.155270729134177e-14
+        },
+        {
+          "seed": 815,
+          "status": "ok",
+          "risk": 1.2106645133071976,
+          "relres": 2.6662737364895254e-14,
+          "source": "official",
+          "method": null,
+          "cmax": 384.3560279991948,
+          "official_risk": 1.2106645133071976,
+          "official_relres": 2.6662737364895254e-14
+        }
+      ]
+    },
+    "500": {
+      "planned": 16,
+      "valid": 16,
+      "valid_median": 1.9245331057286559,
+      "all_median": 1.9245331057286559,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 1.786191632194581,
+          "relres": 3.2164674870645117e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 1527.4406987883315,
+          "official_risk": 1.786191632194581,
+          "official_relres": 3.2164674870645117e-13
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 2.626494773057783,
+          "relres": 3.3386953721000626e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 4420.514702608811,
+          "official_risk": 2.626494773057783,
+          "official_relres": 3.3386953721000626e-13
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 1.416504913491209,
+          "relres": 9.248684915765432e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 7653.767386388557,
+          "official_risk": 1.416504913491209,
+          "official_relres": 9.248684915765432e-13
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 1.3652445028210751,
+          "relres": 2.487453704308688e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 40058.287403196904,
+          "official_risk": 1.3652445028210751,
+          "official_relres": 2.487453704308688e-12
+        },
+        {
+          "seed": 804,
+          "status": "ok",
+          "risk": 1.647371380562067,
+          "relres": 7.653557276273425e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 10054.753150460876,
+          "official_risk": 1.647371380562067,
+          "official_relres": 7.653557276273425e-13
+        },
+        {
+          "seed": 805,
+          "status": "ok",
+          "risk": 2.170002611281495,
+          "relres": 1.0339966240392432e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 9270.962277649433,
+          "official_risk": 2.170002611281495,
+          "official_relres": 1.0339966240392432e-12
+        },
+        {
+          "seed": 806,
+          "status": "ok",
+          "risk": 2.2461676780378577,
+          "relres": 6.378294105224699e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 4787.643701391264,
+          "official_risk": 2.2461676780378577,
+          "official_relres": 6.378294105224699e-13
+        },
+        {
+          "seed": 807,
+          "status": "ok",
+          "risk": 1.558923316119719,
+          "relres": 5.380644278505355e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 3821.231194355423,
+          "official_risk": 1.558923316119719,
+          "official_relres": 5.380644278505355e-13
+        },
+        {
+          "seed": 808,
+          "status": "ok",
+          "risk": 2.0628745792627305,
+          "relres": 4.85029945434859e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 3386.855283335646,
+          "official_risk": 2.0628745792627305,
+          "official_relres": 4.85029945434859e-13
+        },
+        {
+          "seed": 809,
+          "status": "ok",
+          "risk": 3.40188765109491,
+          "relres": 9.866765101685739e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 9268.723054205266,
+          "official_risk": 3.40188765109491,
+          "official_relres": 9.866765101685739e-13
+        },
+        {
+          "seed": 810,
+          "status": "ok",
+          "risk": 1.684964034255421,
+          "relres": 6.541815393428501e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 7701.054294082144,
+          "official_risk": 1.684964034255421,
+          "official_relres": 6.541815393428501e-13
+        },
+        {
+          "seed": 811,
+          "status": "ok",
+          "risk": 2.111561908932745,
+          "relres": 6.503000863585178e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 7683.405341252175,
+          "official_risk": 2.111561908932745,
+          "official_relres": 6.503000863585178e-13
+        },
+        {
+          "seed": 812,
+          "status": "ok",
+          "risk": 1.4769124432200302,
+          "relres": 3.078016198771396e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 2858.708513859057,
+          "official_risk": 1.4769124432200302,
+          "official_relres": 3.078016198771396e-13
+        },
+        {
+          "seed": 813,
+          "status": "ok",
+          "risk": 2.5639798306700645,
+          "relres": 1.1588734613982805e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 16880.149536782526,
+          "official_risk": 2.5639798306700645,
+          "official_relres": 1.1588734613982805e-12
+        },
+        {
+          "seed": 814,
+          "status": "ok",
+          "risk": 2.7454719708456135,
+          "relres": 8.207818495515178e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 13760.851843287084,
+          "official_risk": 2.7454719708456135,
+          "official_relres": 8.207818495515178e-13
+        },
+        {
+          "seed": 815,
+          "status": "ok",
+          "risk": 1.4161853824342252,
+          "relres": 1.628728490905064e-13,
+          "source": "official",
+          "method": null,
+          "cmax": 1009.5500992407971,
+          "official_risk": 1.4161853824342252,
+          "official_relres": 1.628728490905064e-13
+        }
+      ]
+    },
+    "1000": {
+      "planned": 16,
+      "valid": 16,
+      "valid_median": 2.3646942758136245,
+      "all_median": 2.3646942758136245,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 2.5853121656227422,
+          "relres": 6.258981046959122e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 64014.148472410634,
+          "official_risk": 2.5853121656227422,
+          "official_relres": 6.258981046959122e-12
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 2.4938168161041174,
+          "relres": 2.7252664730094397e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 76379.49734102507,
+          "official_risk": 2.4938168161041174,
+          "official_relres": 2.7252664730094397e-12
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 2.2828098205598355,
+          "relres": 5.27059829622336e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 35676.07186503322,
+          "official_risk": 2.2828098205598355,
+          "official_relres": 5.27059829622336e-12
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 2.1114751402468186,
+          "relres": 1.543160610182812e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 81086.60743017048,
+          "official_risk": 2.1114751402468186,
+          "official_relres": 1.543160610182812e-11
+        },
+        {
+          "seed": 804,
+          "status": "ok",
+          "risk": 2.002369432834521,
+          "relres": 3.2229772089856376e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 14282.225031314734,
+          "official_risk": 2.002369432834521,
+          "official_relres": 3.2229772089856376e-12
+        },
+        {
+          "seed": 805,
+          "status": "ok",
+          "risk": 1.9681842970221606,
+          "relres": 4.20976249740517e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 13007.400130159676,
+          "official_risk": 1.9681842970221606,
+          "official_relres": 4.20976249740517e-12
+        },
+        {
+          "seed": 806,
+          "status": "ok",
+          "risk": 2.059756314374141,
+          "relres": 4.0321797720212654e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 20636.116293614283,
+          "official_risk": 2.059756314374141,
+          "official_relres": 4.0321797720212654e-12
+        },
+        {
+          "seed": 807,
+          "status": "ok",
+          "risk": 1.890216860298818,
+          "relres": 2.5674095283289714e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 8422.155374424892,
+          "official_risk": 1.890216860298818,
+          "official_relres": 2.5674095283289714e-12
+        },
+        {
+          "seed": 808,
+          "status": "ok",
+          "risk": 1.9498673785694507,
+          "relres": 4.793875732008739e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 33431.69290074801,
+          "official_risk": 1.9498673785694507,
+          "official_relres": 4.793875732008739e-12
+        },
+        {
+          "seed": 809,
+          "status": "ok",
+          "risk": 3.8765815774058154,
+          "relres": 1.0281324533435574e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 63683.909828070704,
+          "official_risk": 3.8765815774058154,
+          "official_relres": 1.0281324533435574e-11
+        },
+        {
+          "seed": 810,
+          "status": "ok",
+          "risk": 2.8421831782399316,
+          "relres": 1.2990491365361058e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 91344.51673035484,
+          "official_risk": 2.8421831782399316,
+          "official_relres": 1.2990491365361058e-11
+        },
+        {
+          "seed": 811,
+          "status": "ok",
+          "risk": 2.485111853157751,
+          "relres": 3.316314072471542e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 14323.678119235356,
+          "official_risk": 2.485111853157751,
+          "official_relres": 3.316314072471542e-12
+        },
+        {
+          "seed": 812,
+          "status": "ok",
+          "risk": 4.209810669564521,
+          "relres": 1.7389395016660148e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 117199.86400952374,
+          "official_risk": 4.209810669564521,
+          "official_relres": 1.7389395016660148e-11
+        },
+        {
+          "seed": 813,
+          "status": "ok",
+          "risk": 2.3205262103543363,
+          "relres": 1.0226977788496764e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 55448.77766555305,
+          "official_risk": 2.3205262103543363,
+          "official_relres": 1.0226977788496764e-11
+        },
+        {
+          "seed": 814,
+          "status": "ok",
+          "risk": 2.408862341272912,
+          "relres": 2.5988278843379993e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 58868.347653065335,
+          "official_risk": 2.408862341272912,
+          "official_relres": 2.5988278843379993e-12
+        },
+        {
+          "seed": 815,
+          "status": "ok",
+          "risk": 2.701003041804866,
+          "relres": 2.7090066178794003e-12,
+          "source": "official",
+          "method": null,
+          "cmax": 16340.047702114722,
+          "official_risk": 2.701003041804866,
+          "official_relres": 2.7090066178794003e-12
+        }
+      ]
+    },
+    "2000": {
+      "planned": 16,
+      "valid": 16,
+      "valid_median": 2.5044874558378565,
+      "all_median": 2.5044874558378565,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 2.2224626214039063,
+          "relres": 1.9245905437432524e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 54453.093429793174,
+          "official_risk": 2.2224626214039063,
+          "official_relres": 1.9245905437432524e-11
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 2.248149877537003,
+          "relres": 1.2402422424910337e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 138248.85124214616,
+          "official_risk": 2.248149877537003,
+          "official_relres": 1.2402422424910337e-11
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 2.273926693969088,
+          "relres": 1.570019655129678e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 40061.35739785976,
+          "official_risk": 2.273926693969088,
+          "official_relres": 1.570019655129678e-11
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 2.6752167184820337,
+          "relres": 3.8315081412273345e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 119552.45982004114,
+          "official_risk": 2.6752167184820337,
+          "official_relres": 3.8315081412273345e-11
+        },
+        {
+          "seed": 804,
+          "status": "ok",
+          "risk": 2.8807736427470445,
+          "relres": 3.5223629780600486e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 140344.35529459955,
+          "official_risk": 2.8807736427470445,
+          "official_relres": 3.5223629780600486e-11
+        },
+        {
+          "seed": 805,
+          "status": "ok",
+          "risk": 3.087795764547217,
+          "relres": 3.707853385029016e-12,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 824792.3589833834,
+          "official_risk": 3.0878229864383684,
+          "official_relres": 1.496942315623759e-10
+        },
+        {
+          "seed": 806,
+          "status": "ok",
+          "risk": 3.875972004721916,
+          "relres": 6.634146114739492e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 291882.1218764204,
+          "official_risk": 3.875972004721916,
+          "official_relres": 6.634146114739492e-11
+        },
+        {
+          "seed": 807,
+          "status": "ok",
+          "risk": 1.987223456400443,
+          "relres": 2.6361773139283954e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 151356.21988424068,
+          "official_risk": 1.987223456400443,
+          "official_relres": 2.6361773139283954e-11
+        },
+        {
+          "seed": 808,
+          "status": "ok",
+          "risk": 3.027042438808138,
+          "relres": 3.7088838851111186e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 201262.56005155356,
+          "official_risk": 3.027042438808138,
+          "official_relres": 3.7088838851111186e-11
+        },
+        {
+          "seed": 809,
+          "status": "ok",
+          "risk": 2.5973886367161954,
+          "relres": 8.110362538311727e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 499085.89926870115,
+          "official_risk": 2.597372216092481,
+          "official_relres": 1.0414165786979605e-10
+        },
+        {
+          "seed": 810,
+          "status": "ok",
+          "risk": 2.411586274959518,
+          "relres": 7.740588606967144e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 291771.7477638624,
+          "official_risk": 2.411586274959518,
+          "official_relres": 7.740588606967144e-11
+        },
+        {
+          "seed": 811,
+          "status": "ok",
+          "risk": 1.85951246229547,
+          "relres": 3.311094848393535e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 135704.88499222152,
+          "official_risk": 1.85951246229547,
+          "official_relres": 3.311094848393535e-11
+        },
+        {
+          "seed": 812,
+          "status": "ok",
+          "risk": 2.597611051334752,
+          "relres": 4.7472115483884565e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 137880.15377916882,
+          "official_risk": 2.597611051334752,
+          "official_relres": 4.7472115483884565e-11
+        },
+        {
+          "seed": 813,
+          "status": "ok",
+          "risk": 2.9003182862163612,
+          "relres": 5.577487311473665e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 198995.07770927536,
+          "official_risk": 2.9003182862163612,
+          "official_relres": 5.577487311473665e-11
+        },
+        {
+          "seed": 814,
+          "status": "ok",
+          "risk": 2.0772018030055506,
+          "relres": 1.9064685554299438e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 60856.600487793396,
+          "official_risk": 2.0772018030055506,
+          "official_relres": 1.9064685554299438e-11
+        },
+        {
+          "seed": 815,
+          "status": "ok",
+          "risk": 2.0710639779488247,
+          "relres": 1.4505851845901015e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 66235.89696306882,
+          "official_risk": 2.0710639779488247,
+          "official_relres": 1.4505851845901015e-11
+        }
+      ]
+    },
+    "4000": {
+      "planned": 8,
+      "valid": 8,
+      "valid_median": 2.470627440851648,
+      "all_median": 2.470627440851648,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 2.8432416088345933,
+          "relres": 1.5327391614637423e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 1591029.0263116932,
+          "official_risk": 2.8432229560835367,
+          "official_relres": 1.9525743463722583e-10
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 2.5022920335038155,
+          "relres": 8.692462251127597e-12,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 1510486.8702911371,
+          "official_risk": 2.502281770110585,
+          "official_relres": 3.9680465085792107e-10
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 1.9199569987450786,
+          "relres": 7.757132602466671e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 186161.12310862314,
+          "official_risk": 1.9199569987450786,
+          "official_relres": 7.757132602466671e-11
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 2.8753476809798992,
+          "relres": 9.899875793400585e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 379152.57591481414,
+          "official_risk": 2.8753448981215115,
+          "official_relres": 1.346349143183557e-10
+        },
+        {
+          "seed": 804,
+          "status": "ok",
+          "risk": 2.1075738950999607,
+          "relres": 8.398216846311795e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 144393.98430229904,
+          "official_risk": 2.1075738950999607,
+          "official_relres": 8.398216846311795e-11
+        },
+        {
+          "seed": 805,
+          "status": "ok",
+          "risk": 5.587227409135252,
+          "relres": 4.31976678066911e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 13491958.94795936,
+          "official_risk": 5.591450361418538,
+          "official_relres": 1.6384674403052158e-09
+        },
+        {
+          "seed": 806,
+          "status": "ok",
+          "risk": 2.255391595416388,
+          "relres": 8.483267586373635e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 481722.8061784973,
+          "official_risk": 2.2553830226995473,
+          "official_relres": 1.2929686802628737e-10
+        },
+        {
+          "seed": 807,
+          "status": "ok",
+          "risk": 2.4389628481994805,
+          "relres": 9.187884454847621e-11,
+          "source": "official",
+          "method": null,
+          "cmax": 402872.6921566606,
+          "official_risk": 2.4389628481994805,
+          "official_relres": 9.187884454847621e-11
+        }
+      ]
+    },
+    "8000": {
+      "planned": 4,
+      "valid": 4,
+      "valid_median": 5.772216457032852,
+      "all_median": 5.772216457032852,
+      "seeds": [
+        {
+          "seed": 800,
+          "status": "ok",
+          "risk": 34.77161447181044,
+          "relres": 4.293423951368582e-15,
+          "source": "rerun",
+          "method": "ir_f64_factor_ddc",
+          "cmax": 374543760.58158237,
+          "official_risk": 32.874625991687935,
+          "official_relres": 7.405426172741911e-08
+        },
+        {
+          "seed": 801,
+          "status": "ok",
+          "risk": 8.553468071525593,
+          "relres": 5.3454793047715967e-11,
+          "source": "rerun",
+          "method": "ir_f64_factor",
+          "cmax": 18985063.696604155,
+          "official_risk": 8.559479507573997,
+          "official_relres": 4.125786301454195e-09
+        },
+        {
+          "seed": 802,
+          "status": "ok",
+          "risk": 2.99096484254011,
+          "relres": 2.0903092182603275e-17,
+          "source": "rerun",
+          "method": "ir_f64_factor_ddc",
+          "cmax": 10412531.95538699,
+          "official_risk": 2.9878370727983565,
+          "official_relres": 1.8512700548954503e-09
+        },
+        {
+          "seed": 803,
+          "status": "ok",
+          "risk": 2.691920526866682,
+          "relres": 1.2782729895297113e-17,
+          "source": "rerun",
+          "method": "ir_f64_factor_ddc",
+          "cmax": 9841726.088601302,
+          "official_risk": 2.690891505455511,
+          "official_relres": 2.548315930683076e-09
+        }
+      ]
+    }
+  },
+  "ns": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "med_valid": {
+    "250": 1.591629800409617,
+    "500": 1.9245331057286559,
+    "1000": 2.3646942758136245,
+    "2000": 2.5044874558378565,
+    "4000": 2.470627440851648,
+    "8000": 5.772216457032852
+  },
+  "med_all": {
+    "250": 1.591629800409617,
+    "500": 1.9245331057286559,
+    "1000": 2.3646942758136245,
+    "2000": 2.5044874558378565,
+    "4000": 2.470627440851648,
+    "8000": 5.772216457032852
+  }
+}

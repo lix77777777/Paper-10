@@ -1,0 +1,98 @@
+In exponential spacing coordinates, an isolated short gap acts as a source in the cubic slope equations. We compute its response, control the error from discarding other gaps, and identify the limit as a marked Poisson sum. A variational perturbation estimate then extends the law to periodised Mat\'ern $\nu=3/2$, the weights $(1+k^4)^{-1}$ and positive constant-mode penalties. The supplementary package gives the simulation recurrence for $a$ and a two-dimensional spacing calculation.
+
+\begin{lemma}[Spacing coordinates and spline slopes]\label{lem:levy-slopes}
+Work on a circle of circumference $S_n=\sum_{i=0}^{n-1}E_i$ with i.i.d.\ $\mathrm{Exp}(1)$ interval lengths $E_i$ and independent vertex values $Y_i\sim\mathcal N(0,1)$. Let $g_n$ be the periodic cubic interpolant. Then
+\begin{equation}\label{eq:levy-rescaled}
+\frac{R_n}{n}\ \stackrel{d}{=}\ \frac{\|g_n\|_{L^2(0,S_n)}^2}{nS_n}.
+\end{equation}
+With $D_i=Y_{i+1}-Y_i$, $d_i=D_i/E_i$, $s_i=g_n'$ at vertex $i$ (cyclic indices), $a_i=E_i/(E_{i-1}+E_i)$, and $b_i=E_{i-1}/(E_{i-1}+E_i)$, the slopes solve $(I+F)s=w$:
+\begin{equation}\label{eq:levy-slope-sys}
+s_i+\frac{a_i}{2}s_{i-1}+\frac{b_i}{2}s_{i+1}=\frac32(a_id_{i-1}+b_id_i),
+\qquad \|F\|_{\ell^\infty\to\ell^\infty}=\frac12,\qquad (I+F)^{-1}=\sum_{r=0}^\infty(-F)^r.
+\end{equation}
+Writing $s=\sum_i d_i v^{(i)}$ with $v^{(i)}=(I+F)^{-1}b^{(i)}$ ($b^{(i)}_i=\frac32 b_i$, $b^{(i)}_{i+1}=\frac32 a_{i+1}$, zero elsewhere),
+\begin{equation}\label{eq:levy-decay}
+|v_j^{(i)}|\le 3\cdot 2^{-\operatorname{dist}(j,\{i,i+1\})}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting the cyclic order at a designated sample point $X_1$ (rotation invariance preserves $R_n$), the remaining $n-1$ i.i.d.\ uniform points induce circular spacings uniform on the simplex $\{s_i>0:\sum s_i=2\pi\}$, hence equal in law to $2\pi(E_0,\dots,E_{n-1})/S_n$ independently of $(Y_i)$; rescaling by $S_n/(2\pi)$ gives~\eqref{eq:levy-rescaled}. On an interval of length $h$, write $D=p(h)-p(0)$ for the label difference. The Hermite cubic has endpoint second derivatives $p''(0)=6D/h^2-(4s_{\rm left}+2s_{\rm right})/h$ and $p''(h)=-6D/h^2+(2s_{\rm left}+4s_{\rm right})/h$; equating $p''$ at each knot yields~\eqref{eq:levy-slope-sys}. Since $a_i+b_i=1$, $\|F\|_\infty=1/2$, and because $F$ connects only nearest neighbours, $\|b^{(i)}\|_\infty\le 3/2$ gives~\eqref{eq:levy-decay}.
+\end{proof}
+
+\begin{lemma}[Exact interval energy]\label{lem:levy-energy}
+For a Hermite cubic $p$ on $[0,h]$ with endpoint values $u,v$ and slopes $s,t$, writing $z=(u,v,hs,ht)^\top$,
+\begin{equation}\label{eq:levy-gram}
+\int_0^h p(x)^2\,dx=\frac{h}{420}\,z^\top
+\begin{pmatrix}
+156 & 54 & 22 & -13\\
+54 & 156 & 13 & -22\\
+22 & 13 & 4 & -3\\
+-13 & -22 & -3 & 4
+\end{pmatrix}z.
+\end{equation}
+In particular, the slope-only energy is $h^3 Q(s,t)$ with $Q(s,t)=\frac{2s^2-3st+2t^2}{210}$ and $\frac{s^2+t^2}{420}\le Q(s,t)\le\frac{s^2+t^2}{60}$. Splitting $g_n=V_n+\mathcal H_E(s)$ into value and slope parts gives $\E\|V_n\|_2^2=\frac{26}{35}n$.
+\end{lemma}
+\begin{proof}
+Direct integration of the Hermite basis $H_{00}(t)=2t^3-3t^2+1$, $H_{01}(t)=-2t^3+3t^2$, $H_{10}(t)=t^3-2t^2+t$, $H_{11}(t)=t^3-t^2$ yields~\eqref{eq:levy-gram}; the slope block has eigenvalues $1/420$ and $1/60$, and $\E\|V_n\|_2^2=\sum_i\E[E_i]\frac{156+156}{420}=\frac{26}{35}n$.
+\end{proof}
+
+\begin{lemma}[Uniform removal of the bulk]\label{lem:levy-bulk}
+For $M>0$, let $s^{>M}$ be the slope vector retaining only sources with $E_i>M/n$. Then $\E\bigl[\|\mathcal H_E(s^{>M})\|_2^2/n^2\bigr]\le 60(n^{-1}+M^{-1})$.
+\end{lemma}
+\begin{proof}
+Put $k_{ji}=2^{-\operatorname{dist}(j,\{i,i+1\})}$; then $\sum_i k_{ji}\le 4$. By~\eqref{eq:levy-decay} and Cauchy--Schwarz, $|s_j^J|^2\le 36\sum_{i\in J}k_{ji}d_i^2$ for any index set $J$, so Lemma~\ref{lem:levy-energy} gives $\|\mathcal H_E(s^J)\|_2^2\le\frac35\sum_{i\in J}d_i^2\sum_j E_j^3(k_{ji}+k_{j+1,i})$. The inner weights sum to $\le 8$ with $j=i$ weight $2$. Taking expectations using $\E D_i^2=2$, $\E E_j^3=6$, $\E[E^{-2}\mathbf 1_{\{E>x\}}]\le 1/x$, and independence of distinct spacings gives $\E\|\mathcal H_E(s^{>M})\|_2^2\le\frac65 n(2+48n/M)$, proving the bound.
+\end{proof}
+
+\begin{lemma}[Response to one collapsed gap]\label{lem:levy-halfline}
+On two independent $\mathrm{Exp}(1)$ half-lines $(L_k^\pm)_{k\ge0}$ meeting at a zero-length gap between vertices $0$ and $1$, the limiting source response $v^{(0)}$ has $v_0^{(0)}=v_1^{(0)}=1$ and outward slopes $1,-w_1,w_2,-w_3,\dots$ on each side, where $w_0=1$ and $(w_j)_{j\ge1}$ is the unique bounded solution of $2(L_{j-1}+L_j)w_j=L_j w_{j-1}+L_{j-1}w_{j+1}$. Moreover $0<w_j\le 2^{-j}$, the slope-only $L^2$ energy of $v^{(0)}$ equals $A=A_-+A_+$ defined in \cref{thm:levy}, and $0<a=\E\sqrt A$ with $\E A\le 32/105$.
+\end{lemma}
+\begin{proof}
+As $E_0\downarrow 0$,~\eqref{eq:levy-slope-sys} at vertices $0,1$ gives $v_0+\frac12 v_1=\frac32$ and $v_1+\frac12 v_0=\frac32$, so $v_0=v_1=1$; remaining equations are homogeneous and sign-alternating, yielding the stated recurrence for $w$. The right-hand operator on $\ell^\infty(\mathbb N)$ is a $1/2$-contraction preserving $\{0\le u_j\le 2^{-j}\}$ (since $\frac12(a2^{-(j-1)}+b2^{-(j+1)})=2^{-j}(a+b/4)\le 2^{-j}$ for $a+b=1$), giving existence, uniqueness, $0\le w_j\le 2^{-j}$, and convergence of finite-boundary solutions $w^{(K)}$ ($w_{K+1}^{(K)}=0$); induction from $w_0=1$ gives $w_j>0$. Substituting alternating signs into $Q$ in Lemma~\ref{lem:levy-energy} gives $A_\pm$, and $A_\pm\le\frac{2}{105}\sum_{k\ge0}4^{-k}(L_k^\pm)^3$ implies $\E A\le 2\cdot\frac{2}{105}\cdot 6\cdot\frac43=\frac{32}{105}$, while $A\ge((L_0^-)^3+(L_0^+)^3)/105>0$.
+\end{proof}
+
+\begin{lemma}[Quantitative localisation]\label{lem:levy-local}
+Let $v^{(i,K)}=\sum_{r=0}^K(-F)^r b^{(i)}$ (supported within graph distance $K$ of $\{i,i+1\}$) and $I_n=\{i:\varepsilon\le nE_i\le M\}$, $N_n=|I_n|$ ($0<\varepsilon<M$). Then $|v_j^{(i)}-v_j^{(i,K)}|\le 3\cdot 2^{-\max\{K+1,\operatorname{dist}(j,\{i,i+1\})\}}$ and for $n\ge M$ and any $L,\eta>0$,
+\[
+\P\Bigl(\frac1n\Bigl\|\mathcal H_E\Bigl(\sum_{i\in I_n}d_i(v^{(i)}-v^{(i,K)})\Bigr)\Bigr\|_2>\eta\Bigr)\le\frac ML+\frac{4LM}{\varepsilon^2\eta^2}(K+2)4^{-K}.
+\]
+\end{lemma}
+\begin{proof}
+The tail estimate on $e^{(i)}=v^{(i)}-v^{(i,K)}$ follows from the Neumann series starting at $K+1$. Summing $4^{-\max\{K+1,\operatorname{dist}(j,\{i,i+1\})\}}\le(K+2)4^{-K}$ with Lemma~\ref{lem:levy-energy}, $\E[E_j^3]=6$ ($j\ne i$), and $E_i\le M/n\le 1$ gives $\E[\|\mathcal H_E(e^{(i)})\|_2^2\mid i\in I_n]\le\frac95(K+2)4^{-K}$. On $\{N_n\le L\}$, Cauchy--Schwarz in $L^2$ bounds $\frac1{n^2}\|\sum_{i\in I_n}d_i\mathcal H_E(e^{(i)})\|_2^2\le\frac{L}{\varepsilon^2}\sum_{i\in I_n}D_i^2\|\mathcal H_E(e^{(i)})\|_2^2$, whose expectation is at most $4LM\varepsilon^{-2}(K+2)4^{-K}$ (using $\E N_n\le M$, $\E D_i^2=2$). Markov's inequality on $N_n$ and on the norm concludes.
+\end{proof}
+
+\begin{lemma}[Marked rare gaps]\label{lem:levy-poisson}
+For fixed $0<\varepsilon<M$, the rescaled rare gaps $nE_i\in[\varepsilon,M]$, each marked by any fixed window of neighbouring spacings and $D_i$, converge to a marked Poisson point process with gap intensity $du$, independent $\mathrm{Exp}(1)$ neighbouring spacings, and independent $\mathcal N(0,2)$ mark $D_i$.
+\end{lemma}
+\begin{proof}
+For window radius $\rho$ and bounded $\varphi\ge0$, expand $\E\prod_i[1-\mathbf 1_{\{i\in I_n\}}(1-e^{-\varphi_i})]$; the order-$m$ term has magnitude $\le M^m/m!$ since $p_n=\P(i\in I_n)\le M/n$. Declaring $m$-tuples overlapping if $|i_r-i_s|\le 2\rho+1$ yields at most $\binom{m}{2}(4\rho+3)n^{m-1}$ overlapping tuples, each with joint probability $\le(M/n)^m$, so their sum vanishes. Nonoverlapping $m$-tuples have independent windows and marks; since $n\P(nE_i\in du)=e^{-u/n}\,du\to du$, dominated convergence term-by-term yields the Poisson Laplace functional $\exp\bigl(-\int_\varepsilon^M\E[1-e^{-\varphi(u,\mathrm{marks})}]\,du\bigr)$.
+\end{proof}
+
+\begin{lemma}[Convergence of the cubic energy and identification of $\Lambda$]\label{lem:levy-conv}
+Let $\{U_\ell\}$ be a rate-$1$ Poisson point process on $(0,\infty)$ with independent marks $A_\ell\stackrel{d}{=}A$ and $D_\ell\sim\mathcal N(0,2)$. Then
+\begin{equation}\label{eq:levy-sum}
+\frac{\|g_n\|_2^2}{n^2}\ \Longrightarrow\ \Lambda:=\sum_\ell\frac{A_\ell D_\ell^2}{U_\ell^2},
+\qquad \E e^{-s\Lambda}=\exp(-2a\sqrt s)\quad(s\ge0),
+\end{equation}
+so $\Lambda\stackrel{d}{=}2a^2/Z^2$ ($Z\sim\mathcal N(0,1)$) and $R_n/n\Rightarrow\Lambda$ for periodic cubics.
+\end{lemma}
+\begin{proof}
+Restrict first to $i\in I_n=\{\varepsilon\le nE_i\le M\}$ and truncated responses $v^{(i,K)}$. Overlap of response supports (vertex distance $\le 1$) has probability $O_K(M^2/n)$; off this event, the $L^2$-energies add to $\sum_{i\in I_n}\frac{D_i^2}{(nE_i)^2}\|\mathcal H_E(v^{(i,K)})\|_2^2$. Each summand is a continuous function of a fixed window converging uniformly on compact mark sets $C_{\delta,R}=[\delta,R]^{2\rho}\times[-R,R]$ as $E_i=u/n\to0$, while $\P(\exists i\in I_n:\mathrm{marks}_i\notin C_{\delta,R})\le M\,\P(\mathrm{marks}\notin C_{\delta,R})$ uniformly in $n$. Hence Lemma~\ref{lem:levy-poisson} yields convergence to the finite-range Poisson sum. Letting $K\to\infty$ via Lemma~\ref{lem:levy-local} (and Lemma~\ref{lem:levy-halfline} in the limit) gives convergence to $\Lambda_{\varepsilon,M}=\sum_{\varepsilon\le U_\ell\le M}A_\ell D_\ell^2/U_\ell^2$. Removing the cutoffs: $\P(\min_i nE_i<\varepsilon)=\P(\min_\ell U_\ell<\varepsilon)=1-e^{-\varepsilon}\le\varepsilon$, Lemma~\ref{lem:levy-bulk} and $\E\|V_n\|_2^2=\frac{26}{35}n$ vanish the bulk and value parts as $M\to\infty$, and $\E\sum_{U_\ell>M}A_\ell D_\ell^2/U_\ell^2=2\E A/M\le 64/(105M)$. Applying bounded Lipschitz test functions to $\|g_n\|_2/n$ and squaring proves convergence to $\Lambda$, and $S_n/n\to 1$ in probability with~\eqref{eq:levy-rescaled} gives $R_n/n\Rightarrow\Lambda$.
+
+By the Poisson Laplace functional, $-\log\E e^{-s\Lambda}=\int_0^\infty\E[1-e^{-sAD^2/u^2}]\,du=\sqrt{\pi s}\,\E\sqrt A\,\E|D|=2a\sqrt s$ (using $\int_0^\infty(1-e^{-b/u^2})\,du=\sqrt{\pi b}$ and $\E|D|=2/\sqrt\pi$). By the classical identity $\int_0^\infty e^{-x^2-b^2/x^2}\,dx=\frac{\sqrt\pi}{2}e^{-2b}$, $\E\exp(-2sa^2/Z^2)=e^{-2a\sqrt s}$, identifying $\Lambda\stackrel{d}{=}2a^2/Z^2$ with continuous strictly increasing CDF $\P(\Lambda\le x)=\operatorname{erfc}(a/\sqrt x)$ and quantile convergence $\lambda_q=2a^2/[\Phi^{-1}(1-q/2)]^2$.
+\end{proof}
+
+\begin{lemma}[Variational transfer to Mat\'ern $\nu=3/2$ and $(1+k^4)^{-1}$]\label{lem:levy-transfer}
+For any periodic interpolant minimising $\int_0^{2\pi}(f''^2+\beta f'^2+\gamma f^2)\,dx$ with fixed $\beta,\gamma\ge0$ (or with $\gamma\|P_0 f\|_2^2$, $P_0$ projection onto constants), $R_n/R_n^{\mathrm{cub}}\to 1$ in probability.
+\end{lemma}
+\begin{proof}
+In exponential coordinates on $(0,S_n)$, the minimiser $g_1$ minimises $\|g''\|_2^2+b_n\|g'\|_2^2+c_n\|g\|_2^2$ with $b_n=\beta(2\pi/S_n)^2$ and $c_n=\gamma(2\pi/S_n)^4$. Let $g_0$ be the cubic interpolant and $v=g_1-g_0$ (vanishing at knots). Two integrations by parts give $\langle g_0'',v''\rangle=0$. With $H_{\max}=\max_i E_i$ and $H_{\min}=\min_i E_i$, interval Dirichlet Poincar\'e ($\|v\|_2\le H_{\max}\|v'\|_2/\pi$) and $\|v'\|_2^2=-\langle v,v''\rangle$ give $\|v'\|_2\le(H_{\max}/\pi)\|v''\|_2$ and $\|v\|_2\le(H_{\max}/\pi)^2\|v''\|_2$. Testing stationarity of $g_1$ against $v$ yields $\|v''\|_2\le b_n(H_{\max}/\pi)\|g_0'\|_2+c_n(H_{\max}/\pi)^2\|g_0\|_2$. On any interval of length $h$, expanding a degree-$\le 3$ polynomial in shifted orthonormal Legendre polynomials gives $\|p'\|_2\le\frac{\sqrt{240}}{h}\|p\|_2$, so $\|g_0'\|_2\le(\sqrt{240}/H_{\min})\|g_0\|_2$ and
+\[
+\frac{\|g_1-g_0\|_2}{\|g_0\|_2}\le\frac{\sqrt{240}\,b_n H_{\max}^3}{\pi^3 H_{\min}}+\frac{c_n H_{\max}^4}{\pi^4}.
+\]
+Since $S_n/n\to1$, $H_{\max}=O_p(\log n)$, and $H_{\min}^{-1}=O_p(n)$, the right side is $O_p(\log^3 n/n)=o_p(1)$; the same bound holds with $P_0$ in place of the identity. The periodised Mat\'ern kernel at $\nu=3/2$ has Fourier weights proportional to $(\kappa^2+k^2)^{-2}$. By Parseval its squared RKHS norm is proportional to $\int_{\T}((f'')^2+2\kappa^2(f')^2+\kappa^4 f^2)$. The weights $(1+k^4)^{-1}$ give the objective $\int_{\T}((f'')^2+f^2)$. For $G[k]=|k|^{-4}$ at $k\ne0$ and $0<G[0]<\infty$, the extra term is $G[0]^{-1}\|P_0 f\|_2^2$ in addition to $\|f''\|_2^2$, in the same normalisation. All three transfers therefore follow from the bound above.
+\end{proof}
+
+\begin{proof}[Truncation bias and analytic bounds for $a$]
+Let $A^{(K)}=A_-^{(K)}+A_+^{(K)}$ be the truncation of $A$ obtained from finite-boundary solutions $w_{K+1}^{(K)}=0$ on each half-line (the simulation recipe in the supplementary package also gives a Chebyshev sampling bound). Because $2^{-2K-2+j}$ is a supersolution dominating the boundary values of $w-w^{(K)}$, the half-line maximum principle gives $0\le w_j-w_j^{(K)}\le 2^{-2K-2+j}$ ($0\le j\le K+1$). On $0\le u\le 2^{-k},0\le v\le 2^{-k-1}$, the partial derivatives of $Q_+(u,v)=(2u^2+3uv+2v^2)/210$ are at most $2^{-k}/30$; combining with $\E L_k^3=6$ and the geometric tail of $A$ yields $0\le\E(A-A^{(K)})\le(K+2)4^{-K}$, hence $0\le\E(\sqrt A-\sqrt{A^{(K)}})\le\sqrt{K+2}\,2^{-K}$ (giving bias $\le 5.9\cdot 10^{-12}$ at $K=40$).
+For the analytic bounds following \cref{thm:levy}, Jensen and Lemma~\ref{lem:levy-halfline} give $a\le\sqrt{\E A}\le\sqrt{32/105}$. For the lower bound, retaining only $k=0$ on each side gives $A\ge\frac{2}{210}((L_0^-)^3+(L_0^+)^3)$. Writing $(L_0^-,L_0^+)=(TU,T(1-U))$ with independent $T\sim\mathrm{Gamma}(2,1)$ and $U\sim\mathrm{Unif}(0,1)$ and evaluating $\E[T^{3/2}]=\Gamma(7/2)=\frac{15\sqrt\pi}{8}$ and $\int_0^1\sqrt{U^3+(1-U)^3}\,du=\frac12+\frac{\operatorname{arsinh}\sqrt3}{4\sqrt3}$ gives $a\ge a_0$ as stated after \cref{thm:levy}.
+\end{proof}

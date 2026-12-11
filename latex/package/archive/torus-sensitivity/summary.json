@@ -1,0 +1,39 @@
+{
+  "preliminary_mc": {
+    "sizes_in_fit": [
+      250,
+      500,
+      1000,
+      2000,
+      4000,
+      8000
+    ],
+    "slope": 0.5647253628559843,
+    "residual_slope_se": 0.05837156058701299,
+    "slope_seed_percentiles": [
+      0.41762071893561764,
+      0.8565509167915343
+    ],
+    "median_increase_seed_percentiles": [
+      0.7506953075104548,
+      1.9341104595388574
+    ]
+  },
+  "recovered_without_8000": {
+    "sizes_in_fit": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "slope": 0.33729483384821607,
+    "residual_slope_se": 0.07827985849967747,
+    "slope_seed_percentiles": [
+      0.18377064619923572,
+      0.5212217038375718
+    ]
+  },
+  "resamples": 10000,
+  "bootstrap_seed": 20261119
+}

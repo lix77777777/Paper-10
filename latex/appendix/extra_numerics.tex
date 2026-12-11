@@ -1,0 +1,83 @@
+\section{Additional Numerical Details}
+\label{app:numerics}
+
+The supplementary experiment index (\path{package/experiments/INDEX.md}) links the frozen protocols to their per-seed risks. Under \path{package/archive/}, \path{seed-summaries/} contains the full-precision estimates, their uncertainty and the paired integration checks for \cref{tab:d3}, with scripts for each calculation. The files in \path{torus-sensitivity/} give intervals for the preliminary two-dimensional slope and median increase, and for the recovered slope with the largest size omitted. For the circle spacing test and the two-dimensional exact-risk test we computed $c^\top M c$, where the coefficient vector $c$ solves the kernel interpolation system and $M_{ij}=\int K(X_i,x)K(x,X_j)\,d\mu_d(x)$ for kernel $K$. Each value integrates error over test locations for one draw of knots and labels.
+
+\paragraph{Circle spacing test.}
+For the circle Mat\'ern fits at $\kappa=3$ we used $256$-bit arithmetic and summed periodic images indexed by $m=-12,\ldots,12$ for both $K$ and $M$. At $\nu=3/2$ there were $24$ seeds at each of $n=50,100,200,400$ and $16$ at $n=800$. We preregistered the spacing test after inspecting the initial torus runs and an exploratory circle simulation, before computing these exact-risk fits. It specified three criteria for $\nu=3/2$. The ordinary least squares (OLS) slope of log median risk against $\log n$ over $n=100,200,400,800$ ``lies in $[0.6,1.4]$''. Spearman correlation between risk and inverse squared minimum gap, pooling ranks normalised within size, must exceed $0.4$. The ratio rule was ``max/median $>10$ at $n\ge400$''. The null criterion was ``slope $<0.3$''. Across all five sizes the median of $R_n/n$ ranged from $0.35$ to $0.69$, compared with the predicted limiting median $0.39543$. The Laplace control ($\nu=1/2$) specified ``median within $[0.6,0.75]$ at every $n$''. The eight-seed medians at $50$, $200$ and $800$ knots were $0.543$, $0.641$ and $0.662$, with descriptive $95\%$ seed-bootstrap intervals $[0.48,0.85]$, $[0.56,0.68]$ and $[0.62,0.69]$. Only the first point estimate missed the window.
+
+Regression SEs measure residual scatter across the fitted size medians. For the Mat\'ern fits the post hoc $95\%$ seed-bootstrap intervals use $10^4$ resamples (seed $20261119$). We grouped seed identifiers by the sizes at which they were run, drew identifiers with replacement within each group, and used the same draw at every size for that group. We then recomputed the medians and statistics and took the $2.5$th and $97.5$th percentiles. The preregistered rules apply to the point estimates.
+
+\paragraph{Monte Carlo evaluation of $a$.}
+Simulating the half-line recurrence in \cref{thm:levy} with window $K=40$, $200{,}000$ independent draws and seed $20261116$ gave $\hat a=0.299914$ (SE $0.000588$) and $\hat\lambda=0.39543$. The bound in \cref{app:levy} puts the truncation bias in $a$ below $5.9\cdot10^{-12}$. Only summary statistics are available for this run. Its sampling interval uses the normal approximation from the reported SE. An independent implementation on twelve streams of $200{,}000$ draws each gave a pooled $\hat a=0.300733$ (normal-approximation $95\%$ interval $[0.300399,0.301067]$) and predicted median $0.397595$. The pooled estimate lies inside the normal-approximation interval from the $200{,}000$-draw estimate, $[0.29876,0.30107]$.
+
+\paragraph{Pooling the finite-sample cubic runs.}
+Each cubic risk in \cref{tab:mc} was integrated exactly over the spline intervals. The two largest rows pool independent streams, with $2000+6000$ fits at $n=3200$ and $1500+6500$ at $n=6400$. The second stream at each size was a post hoc extension. The percentile bootstrap resamples whole fits within size, using $2000$ resamples with seed $0$ for each of the first three sizes and $10^4$ resamples per size with seed $20261119$ for the pooled rows. \Cref{tab:cubic-ci} gives the remaining pointwise intervals from the same resamples.
+
+\begin{table}[htbp]
+\caption{Pointwise $95\%$ percentile-bootstrap intervals for cubic risk per knot at unit noise variance and independent uniform circle knots. At $400$ knots, the predicted 10th, 25th and 75th percentiles in \cref{tab:mc} all fall below their respective intervals. At $3200$ and $6400$ knots the predictions fall inside all four intervals.}
+\label{tab:cubic-ci}
+\centering
+\begin{tabular}{rcccc}
+\toprule
+Knots $n$ & 10th percentile & 25th percentile & 75th percentile & Fraction with $R_n/n>1$ \\
+\midrule
+$400$ & $[0.0681,0.0807]$ & $[0.1415,0.1638]$ & $[1.7869,2.5316]$ & $[0.3220,0.3655]$ \\
+$800$ & $[0.0667,0.0777]$ & $[0.1307,0.1502]$ & $[1.4726,2.1734]$ & $[0.2975,0.3385]$ \\
+$1600$ & $[0.0645,0.0769]$ & $[0.1289,0.1514]$ & $[1.5247,2.1553]$ & $[0.3060,0.3533]$ \\
+$3200$ & $[0.0654,0.0706]$ & $[0.1341,0.1440]$ & $[1.6482,1.9252]$ & $[0.3192,0.3404]$ \\
+$6400$ & $[0.0647,0.0696]$ & $[0.1300,0.1408]$ & $[1.6460,1.8912]$ & $[0.3169,0.3375]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A smoothness-boundary probe in $d=1$.}
+A preregistered $128$-bit experiment at $\nu=0.9$, $\kappa=3$, with eight seeds and periodic images indexed by $m=-4,\ldots,4$, gave medians $2.097753$, $2.715340$, $3.054197$ at $n=50,100,200$, and an OLS slope of $0.270974$ (standard error $0.0585$) of log-median versus $\log n$. The preregistered slope thresholds were $\ge 0.35$, favouring a dipole power-growth prediction (median $\sim n^{4\nu-3}=n^{0.6}$), and $\le 0.15$, favouring a median with slope near zero. The descriptive seed-bootstrap slope interval was $[-0.07,0.65]$. The preregistered test was inconclusive. Descriptive $\nu=0.75$ medians $0.993539$, $1.163010$, $1.479490$ at $n=25,50,100$ cannot distinguish a logarithm from a small power.
+
+For $\nu=5/2$ on the circle, the same $256$-bit spacing test with $12$ seeds per size gave medians $503,1696,6142,7347$ at $n=50,100,200,400$. The descriptive log-log slope was $1.35$ (regression SE $0.27$, seed-bootstrap interval $[-0.33,2.94]$).
+
+\paragraph{Two-dimensional exact risk.}
+An initial Monte Carlo run in $d=2$, $\nu=3/2$, $\kappa=3$ ($32{,}000$ test points and $8,8,8,8,4,3$ seeds across $n=250,\dots,8000$) gave a slope of $0.565$ for median risk against $\log n$ (regression SE $0.058$, descriptive $95\%$ seed-bootstrap interval $[0.42,0.86]$) and $\mathrm{median}(8000)-\mathrm{median}(1000)=1.295$ (descriptive $95\%$ seed-bootstrap interval $[0.75,1.93]$), with possible error from ill-conditioning in float64 arithmetic and from test points missing narrow spikes. The subsequent preregistered exact-risk test used $c^\top Mc$ at $\kappa=3$. For $K$ and $M$ it summed images whose cells have minimum distance below $46/\kappa$ from the origin. The test for logarithmic median growth at $\nu=3/2$ covered $n=250,\dots,8000$. It required an OLS slope of at least $0.15$ for median risk against $\log n$ and $\mathrm{median}(8000)-\mathrm{median}(1000)>0.2$. The slow-growth alternative required an absolute slope below $0.08$. A run time above $20$ minutes at $n=8000$ would have moved the endpoint to $n=4000$ and changed the criterion to $\mathrm{median}(4000)-\mathrm{median}(1000)>0.15$. All four runs finished within the time limit. Three checks preceded the experiment. The $256$-bit $d=1$ calculation matched the one-dimensional spacing calculation at the reported precision (reported relative error $0$). On an $8\times8$ grid, the relative errors against a Fourier sum with $K_{\max}=64$ were $5.4\cdot10^{-11}$ at $\nu=3/2$ and $7\cdot10^{-15}$ at $\nu=5/2$. At $d=2$, $\nu=3/2$ and $n=100$, the float64 risks on two seeds had relative errors of $3\cdot10^{-13}$ and $6\cdot10^{-14}$ against the $128$-bit risks.
+
+A solve passed if its relative residual was below $10^{-10}$. All $16$ designs passed at each of $n=250,500,1000$. At $n=2000,4000,8000$ the pass counts fell to $14/16$, $3/8$ and $0/4$. In order of increasing $n$, the valid medians were $1.591630$, $1.924533$, $2.364694$, $2.342756$ and $2.107574$. Their OLS slope against $\log n$ was $0.209$ (SE $0.118$, $r^2=0.51$), and $\mathrm{median}(4000)-\mathrm{median}(1000)=-0.257$. With no valid median at $n=8000$, the full-window slope and its uncertainty were unavailable for the preregistered test. Its outcome was inconclusive. At $n=2000$ and $4000$, the residual cutoff preferentially removed high-risk designs. Over $n=250,500,1000$ alone the slope was $0.558$ (regression SE $0.045$), close to the earlier Monte Carlo slope of $0.565$.
+
+For the post hoc analysis we kept the $65$ passing fits and re-solved the $11$ failed designs on the same seeds. We used the same matrix formula and a float64 Cholesky factorisation. We accumulated the residual and quadratic form in double-double precision. Three designs passed after the usual two float64 refinement steps. The other eight passed after one more update, which the solver accumulated in float64 for five designs and in double-double precision for three of the four $n=8000$ designs. For a float64 check, we rounded those three coefficient vectors to float64. Across all eleven designs, the float64 relative residuals ranged from $1.06\cdot10^{-10}$ to $5.9\cdot10^{-8}$, all above the threshold. When evaluated in double-double precision, the residuals of two of the three rounded vectors fell below the threshold. Eight of the eleven reported risks used float64 coefficients. The implementation supplied for reproducing the refinement uses double-double coefficient updates.
+
+Combining the $65$ passing results with the $11$ recovered results gave valid risks for all $76$ planned $\nu=3/2$ designs. The medians were $1.591630$, $1.924533$, $2.364694$, $2.504487$, $2.470627$, $5.772216$ at $n=250,\dots,8000$ (counts $16,16,16,16,8,4$). The slope $0.935$ (regression SE $0.349$) exceeded the slope threshold of $0.15$, and $\mathrm{median}(8000)-\mathrm{median}(1000)=3.407522$ exceeded the required $0.2$. At $n=8000$ the four risks were $2.691921$, $2.990965$, $8.553468$, $34.771614$. Omitting this size from the recovered data gives slope $0.337$ (regression SE $0.078$, seed-bootstrap interval $[0.18,0.52]$), compared with $0.935$ on the full grid. On the full grid the seed-bootstrap interval for the slope was $[0.30,6.94]$ and that for the median increase was $[0.43,32.29]$. Both point estimates met the preregistered thresholds in this post hoc analysis. The $\nu=1/2$ control gave medians of $0.331792$ at $n=500$ and $0.414877$ at $n=8000$, with four valid seeds each. Its two-point slope against $\log n$ was $0.029967$ (seed-bootstrap interval $[0.028,0.039]$), within the absolute-slope cutoff $0.08$.
+
+\paragraph{Finite-sample Gaussian-equivalent prediction.}
+For a lattice frequency $k\in\mathbb Z^d$, write $g_k=(\kappa^2+|k|^2)^{-(\nu+d/2)}$ and $p_k(t)=g_k/(g_k+t)$. The Gaussian-equivalent formula at unit label variance chooses $t>0$ to satisfy $\sum_k p_k(t)=n$ and predicts excess risk
+\[
+P_n=\frac{n}{n-\sum_k p_k(t)^2}-1 .
+\]
+For \cref{tab:d3} the numerical sums included all $|k|^2\le M$, with $M=\lfloor\min\{4\cdot10^6,(60n^{1/d}+10)^2\}\rfloor$. In the equation for $t$, the contribution beyond this cutoff was approximated by
+$|\mathbb S^{d-1}|\,t^{-1}\int_{\sqrt M}^\infty r^{d-1}(\kappa^2+r^2)^{-(\nu+d/2)}\,dr$, where $|\mathbb S^{d-1}|$ is the surface area of the unit sphere. The squared sum used only the retained frequencies. The protocol fixed $P_n$ to three decimal places before computing the measured-to-predicted ratios.
+
+\begin{table}[htbp]
+\caption{Measured and predicted mean risk on $\T^3$ at $\kappa=3$ and unit noise variance. At $\nu=5/2$ every seed gave a risk above the Gaussian-equivalent prediction $P_n$. A mean/$P_n$ ratio of one indicates agreement. Each fit used $8000$ Monte Carlo test locations. The SE is the sample standard deviation of the estimated risks divided by the square root of the seed count. Within-fit Monte Carlo standard errors are unavailable. For the four $\nu=3/2$ fits at $n=1000$, subtracting the Monte Carlo estimate from the quadratic-form risk $c^\top Mc$ on the same knots and labels gave differences from $-0.0033$ to $0.0077$. Each absolute difference was below $1.1\%$ of the corresponding quadratic-form risk.}
+\label{tab:d3}
+\vskip 0.1in
+\centering
+\begin{tabular}{lrrccccc}
+\toprule
+$\nu$ & $n$ & seeds & mean $\pm$ SE & median & $P_n$ & mean/$P_n$ & median/$P_n$ \\
+\midrule
+$1/2$ & $1000$ & $4$ & $0.1711\pm 0.0032$ & $0.1702$ & $0.173$ & $0.989$ & $0.984$ \\
+$1/2$ & $2000$ & $4$ & $0.1980\pm 0.0047$ & $0.1995$ & $0.217$ & $0.913$ & $0.919$ \\
+$1/2$ & $4000$ & $2$ & $0.2261\pm 0.000067$ & $0.2261$ & $0.254$ & $0.890$ & $0.890$ \\
+$3/2$ & $1000$ & $4$ & $0.6780\pm 0.0098$ & $0.6713$ & $0.671$ & $1.010$ & $1.000$ \\
+$3/2$ & $2000$ & $4$ & $0.7695\pm 0.014$ & $0.7734$ & $0.774$ & $0.994$ & $0.999$ \\
+$3/2$ & $4000$ & $2$ & $0.8223\pm 0.0010$ & $0.8223$ & $0.849$ & $0.969$ & $0.969$ \\
+$5/2$ & $1000$ & $4$ & $1.559\pm 0.080$ & $1.562$ & $1.196$ & $1.303$ & $1.306$ \\
+$5/2$ & $2000$ & $4$ & $1.837\pm 0.042$ & $1.852$ & $1.346$ & $1.365$ & $1.376$ \\
+$5/2$ & $4000$ & $2$ & $1.860\pm 0.061$ & $1.860$ & $1.454$ & $1.279$ & $1.279$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cross-size stability and smoothness.}
+In the joint comparison at $d=2$, $\nu=5/2$, two of four solves at $n=2000$ and both solves at $n=4000$ failed the residual cutoff, leaving the comparison unresolved (\cref{tab:phase}). The planned higher-precision check at $\nu=5/2$ required an $n=200$ run within $10$ minutes. Extrapolating the $128$-bit timing at $n=100$ gave about $33$ minutes, so this part did not run. Its bounded-risk criterion required valid medians in $[0.5,50]$ at $n=200,500$ with at most a fourfold increase.
+
+Before fixing the joint protocol we inspected one $\nu=1/2$, $n=1000$ run in each of $d=2,3$. In this experiment we drew uniform knots and independent standard Gaussian labels, then sampled fresh uniform test locations. The kernel sum retained images at distance $r$ with $\kappa r<46$. The seed identifiers were $0$--$3$ at $n=1000,2000$ and $0$--$1$ at $n=4000$. For each dimension and smoothness, the joint protocol required relative residuals below $10^{-8}$ and mean risks at $n=2000$ and $4000$ within $2\%$ of each other. Let $R_\nu$ be the ratio of the measured mean to the prediction at a given size and dimension. Qualitative failure in a dimension required $R_{5/2}\le0.6$ at both sizes and, at $n=4000$, a measured increase from $\nu=1/2$ to $5/2$ below half the predicted increase. In the absence of qualitative failure, a constant-factor miss required a valid comparison at some $\nu$ with $R_\nu$ outside $[0.9,1.1]$ at both sizes. The null criterion in a dimension required $R_\nu\in[0.85,1.15]$ at both sizes for every tested smoothness.
+
+On $\T^3$ the means at $\nu=1/2$ and $3/2$ differed across sizes by $14.2\%$ and $6.9\%$, respectively (\cref{tab:d3}). The $n=4000$ ratios of $0.890$ and $0.969$ lay inside the null window. The failed stability check left both comparisons unresolved. For $\nu=1/2$ the median ratio declined from $0.984$ to $0.919$ to $0.890$. At $\nu=5/2$ the residuals passed and the means were $1.3\%$ apart. The two $n=4000$ risks were $1.7992$ and $1.9207$. The means of $1.837$ and $1.860$ against predictions of $1.346$ and $1.454$ gave mean ratios of $1.365$ and $1.279$, meeting the constant-factor criterion. Each of the four runs at $n=2000$ and both runs at $n=4000$ exceeded the corresponding prediction. The joint decision also required the measured random-design risks at $\nu\ge3/2$ to agree within $10\%$ with a grid prediction or a smoothness-independent constant. The joint overprediction criterion was unmet. The $d=3$ medians rose over the measured sizes, with at most four seeds per size.

@@ -1,12 +1,26 @@
-# Paper 10: Close-Pair Overfitting in Low Dimensions
+# Close-Pair Overfitting: A Lévy Limit for Random-Knot Interpolation
 
-ICML 2027 anonymous submission (v8). The noise-only \(L^2\) risk of ridgeless kernel interpolation at i.i.d. uniform points on the torus has a dimensional trichotomy for Matérn \(\nu=3/2\): in \(d=1\), \(R_n/n\) converges in distribution to a positive \(1/2\)-stable (Lévy) law and every quantile, including the median, grows linearly in \(n\); in \(d=2\) the median is of order \(\log n\); in \(d=3\) both the mean and the median stay bounded.
+Author: Xiang Li (Hanyang University ERICA)
 
-## Layout
+A periodic cubic spline fitted to pure noise at i.i.d. uniform knots on the circle overfits badly because of close pairs of knots. The risk divided by n converges in distribution to a Lévy-type law with infinite mean, so the median excess risk grows linearly in n. The same holds for the periodised Matérn kernel of smoothness 3/2. On higher-dimensional tori the median grows logarithmically in two dimensions, while the mean and median stay bounded in three.
 
-- `paper10_v8/latex/` — conference paper (`main.tex`, ICML 2027 style, appendices A–E). Compile from `paper10_v8/` or `paper10_v8/latex/` with `./compile.sh`, or `tectonic -X compile --keep-logs main.tex` inside `latex/`. Expected output: `main.pdf`, 23 pages (body through the Impact Statement on about pp. 1–6, within the 8-page limit; references on pp. 6–7; one-column appendices A–E on pp. 8–23).
-- `paper10_v8/paper10_v8.pdf` — the same submission PDF. Upload a single PDF (`paper10_v8.pdf` or `latex/main.pdf`).
-- `paper10_v8/journal_extension/` — material removed from the submission and kept for a later journal version (long proofs, numerics, the NeurIPS checklist, and the original v7 text). It is not part of the conference upload. See `journal_extension/MOVED.md`.
-- `paper10_v8/README.txt` and `paper10_v8/REPORT.md` — package notes and the compression report.
+## Contents
 
-Do not upload `journal_extension/` with the submission.
+| Path | What it is |
+| --- | --- |
+| `paper/Paper-10_Close-Pair_Overfitting.pdf` | The paper (25 pages: main text, references, appendices A–G with the proofs). |
+| `latex/` | LaTeX source. Entry point `main.tex`; appendices in `latex/appendix/`, figure scripts in `latex/figures/`, proof constants in `latex/code/`, and the numerical records in `latex/package/` (start at `package/experiments/INDEX.md`). |
+| `paper10_v8/` | An earlier version of the manuscript, kept for reference. Superseded by the files above. |
+
+## Rebuild
+
+```sh
+cd latex
+tectonic -X compile main.tex
+```
+
+The figure scripts `make_mechanism.py` and `make_mc_levy.py` in `latex/figures/` regenerate Figures 1 and 2 (Python, NumPy, SciPy, Matplotlib).
+
+## Citation
+
+The preprint is archived on Zenodo: DOI [10.5281/zenodo.24769640](https://doi.org/10.5281/zenodo.24769640) (concept DOI; it always resolves to the latest version).

@@ -1,0 +1,505 @@
+%%%%%%%% ICML 2027 draft: close-pair overfitting %%%%%%%%%%%%%%%%
+\documentclass{article}
+\usepackage[T1]{fontenc}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2027}
+\hypersetup{pdfauthor={Xiang Li},pdfsubject={Preprint}}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Median}{\operatorname{Median}}
+
+\icmltitlerunning{Close-Pair Overfitting}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Close-Pair Overfitting: A L\'evy Limit for Random-Knot Interpolation}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Xiang Li}{erica}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{erica}{Hanyang University ERICA, 55 Hanyangdaehak-ro, Sangnok-gu, Ansan, Gyeonggi-do, South Korea}
+  \icmlcorrespondingauthor{Xiang Li}{kkwanan77@gmail.com}
+
+  \icmlkeywords{kernel interpolation, ridgeless regression, tempered overfitting, close pairs, L\'evy law}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+An infinite mean excess risk leaves open how strongly an interpolating fit amplifies noise on a typical training set.
+For a periodic cubic spline through independent centred Gaussian labels of variance $\sigma^2>0$, the mean tends to $0.874\ldots\,\sigma^2$ on an equispaced circle grid and is infinite at $n\ge3$ independent uniform knots, although an approximation based on kernel eigenvalue decay predicts $3\sigma^2$ for both designs.
+We prove that close knots with different labels force error onto neighbouring intervals and that, at uniform random knots, risk divided by $n\sigma^2$ converges to a heavy-tailed L\'evy law.
+Simulating the response to one gap gives a benchmark median risk of about $0.4\,n\sigma^2$ on fresh training sets, within the bootstrap intervals from $8000$ cubic fits at each of $3200$ and $6400$ knots.
+Periodised Mat\'ern fits of smoothness $3/2$ and fixed inverse length scale share the circle limit.
+At independent uniform knots their median grows logarithmically on the two-dimensional torus, and both mean and median stay bounded in three dimensions.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Evaluating ridgeless regression under label noise requires knowing how often a fresh training set yields large test error. For a periodic cubic spline through $n$ independent standard Gaussian labels, excess risk $R_n$ is the circle average of the squared fit. Inserting the cubic eigenvalue decay into the Gaussian-equivalent random-design formula of \citet{mallinar2022} gives $3$ for both designs, yet the mean tends to $0.874\ldots$ on an equispaced grid (\cref{prop:Efour}) and is infinite at $n\ge3$ independent uniform knots (\cref{prop:dirichlet-mean}). The grid limit is finite and positive (tempered overfitting) and lies below the unit noise variance; the infinite random-design mean is catastrophic overfitting.
+
+A close pair with different labels can produce a spike in a minimum-norm two-layer ReLU fit \citep{joshi2024}. For the cubic, a unit jump across a gap of width $h$ forces integrated squared error of at least a constant times $L^3/h^2$ onto its flanks if both have length at least $L\ge h$ (\cref{fig:mechanism}). At the shortest-gap scale $n^{-2}$, flanks of ordinary length $n^{-1}$ thus give an order-$n$ lower bound.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/mechanism.pdf}
+\caption{Both fits interpolate the five dots, with the first repeated at $2\pi$. Beside the short gap $h$, the cubic (solid) overshoots both endpoint labels on the left flank of width $L$ and undershoots both on the shaded right flank. The linear fit (dashed) stays between adjacent labels. Risk is the mean squared distance from the grey zero line.}
+\label{fig:mechanism}
+\end{figure}
+
+We turn from the mean to the full limiting distribution of risk over knots and labels. Continuity of the second derivative couples the slopes around the circle, so responses to short gaps could reinforce or cancel. In each slope equation the absolute weights of the two neighbours sum to $1/2$. The response decays geometrically with distance in knots, and cross terms between well-separated short gaps vanish in the limit.
+Let $a$ be the expected $L^2$ norm of the response to a unit divided difference (label difference per unit length) at one collapsing gap, measured on its rescaled flanks. The limiting risk per knot $\Lambda$ has the law (\cref{thm:levy})
+\begin{equation}
+\label{eq:levy}
+R_n/n\ \Rightarrow\ \Lambda\ \stackrel{d}{=}\ 2a^2/Z^2,
+\qquad Z\sim\mathcal N(0,1).
+\end{equation}
+Every fixed risk quantile grows linearly in $n$. Writing $\lambda$ for the median of $\Lambda$, we have $\Median(R_n)\sim\lambda n$.
+
+For minimum-norm ReLU fits at independent uniform interval inputs with Gaussian noise, \citet{joshi2024} bound the $p$th-power risk between positive constants with high probability for fixed $1\le p<2$. Squared risk diverges in probability at an unspecified rate. For splines, coalescing knots can make the operator norm arbitrarily large at fixed $n$ \citep{marsden1974,deboor1975}. Equation~\eqref{eq:levy} gives the cubic rate and the distribution at that scale.
+
+\subsection{Contributions}
+\label{sec:contributions}
+\begin{itemize}
+\item At independent uniform circle knots, \eqref{eq:levy} gives the leading constant for each fixed cubic risk quantile (\cref{thm:levy}). The periodised Mat\'ern fit of smoothness $\nu=3/2$ and fixed inverse length scale $\kappa>0$ has the same limit. On the same draw its risk divided by cubic risk tends to one in probability (\cref{lem:levy-transfer}). \Cref{thm:median} bounds the central quantiles.
+\item For a unit divided difference at one collapsing gap, let $A$ be the integrated squared response on both flanks. The law of the resulting Poisson sum depends on the neighbouring intervals only through $a=\E\sqrt A$ (\cref{lem:levy-halfline,lem:levy-local,lem:levy-conv}). The $200{,}000$-draw estimate $\hat a=0.299914$ lies between the analytic bounds $0.2238$ and $0.5521$. It gives $\hat\lambda=0.39543$ for the limiting median per knot at unit noise variance, compared with a sample median per knot of $0.3877$ at $6400$ knots (\cref{fig:mc,tab:mc}).
+\item At the same Mat\'ern parameters on the two-dimensional torus, an isolated-pair lower bound and a local energy upper bound give median risk of order $\log n$ (\cref{thm:d2}). On the three-dimensional torus, zeros at neighbouring knots confine each response enough to bound mean and median uniformly for $n\ge6$ (\cref{thm:d3}).
+\end{itemize}
+
+\subsection{Related Work}
+\label{sec:related}
+
+\citet{mallinar2022} call overfitting benign when mean excess risk tends to zero at positive noise variance. For eigenvalues decaying as $i^{-\alpha}$ with rank $i$ and exponent $\alpha>1$, their Gaussian-equivalent model predicts excess risk $(\alpha-1)\sigma^2$ at noise variance $\sigma^2$. The cubic has $\alpha=4$. For polynomial decay in a finite overparameterised model, \citet{cheng2024} bound the noise-averaged risk between positive constants with high probability over the design. Their independence assumption on sub-Gaussian features can fail for Fourier features evaluated at one knot. \citet{barzilai2024} use self-regularisation to obtain nearly tempered upper bounds. \citet{tomasini2022} identify failures of spectral-bias predictions for low-dimensional Laplace regression. For the smoother cubic kernel we identify the spatial source of the error and obtain its limiting distribution.
+
+Write $d$ for dimension and $s$ for Sobolev order. Fixed-dimensional inconsistency results cover Laplace interpolation \citep{rakhlin2019}, Sobolev kernels with $d/2<s<3d/4$ \citep{buchholz2022}, and translation-invariant kernels on grids under Fourier and target assumptions \citep{beaglehole2022}. Inconsistency alone leaves the rate of risk growth open. Designed spiky-smooth kernels can overfit benignly \citep{haas2023}. For the circle Mat\'ern fit the Sobolev order is $s=\nu+d/2=2$ at $\nu=3/2$, the same order as the cubic. The one-dimensional $L^2$ window $(1/2,3/4)$ of \citet[Theorem~3.7]{karhadkar2026} excludes both. Quasi-uniform designs \citep{sanzalonso2026} exclude gaps on the $n^{-2}$ scale of the random circle minimum. \Cref{app:related} gives the feature, target and design assumptions behind these comparisons.
+
+\section{Setup}
+\label{sec:setup}
+
+Let $\T^d=(\mathbb R/2\pi\mathbb Z)^d$, with $\T^1=\T$. Unless a design is specified, the $X_i$ are independent uniform points on $\T^d$ and the $y_i$ are independent $\mathcal N(0,\sigma^2)$ labels, independent of the points. The target is zero. For an interpolant $f(X_i)=y_i$ and uniform probability measure $\mu_d$, the excess test risk is
+\begin{equation}
+\label{eq:risk}
+R_n=\int_{\T^d} f(x)^2\,d\mu_d(x),\qquad d\mu_d(x)=(2\pi)^{-d}\,dx .
+\end{equation}
+The test location has been integrated out. Random-design means and quantiles are over both knots and labels, and fixed-design means are over labels alone. All the interpolants are linear in the labels, so multiplying unit-variance labels by $\sigma$ multiplies $R_n$ by $\sigma^2$.
+
+Ridgeless kernel regression takes the interpolant of minimum norm in a reproducing kernel Hilbert space (RKHS). A translation-invariant kernel on $\T$ is described by its Fourier weights $G[k]\in[0,\infty]$, $k\in\mathbb Z$. If all weights are positive and finite, its \emph{squared} RKHS norm is, up to a constant factor that does not change the interpolant, $\sum_k|\hat f(k)|^2/G[k]$, where $\hat f(k)=\frac1{2\pi}\int_{\T}f(x)e^{-ikx}\,dx$. A weight $G[0]=+\infty$ leaves the constant mode unpenalised (the sum then runs over $k\neq0$ and is a squared seminorm), and $G[0]=0$ forces $\hat f(0)=0$, that is, mean zero.
+
+Periodised Mat\'ern kernels on $\T^d$ have Fourier weights proportional to $(\kappa^2+|k|^2)^{-(\nu+d/2)}$. The corresponding RKHS is the periodic Sobolev space $H^s(\T^d)$ of order $s=\nu+d/2$, with an equivalent norm. We hold the inverse length scale $\kappa>0$ fixed. In one dimension the unperiodised profiles at $\nu=1/2$ (Laplace) and $\nu=3/2$ are $e^{-\kappa|x|}$ and $(1+\kappa|x|)e^{-\kappa|x|}$, respectively. For example, the latter periodises to
+\begin{equation}
+K(x)=\sum_{m\in\mathbb Z}(1+\kappa|x+2\pi m|)e^{-\kappa|x+2\pi m|}.
+\end{equation}
+The ordered eigenvalue exponent in one dimension is $\alpha=2\nu+1$. The Laplace fit can have kinks at knots, whereas the $\nu=3/2$ fit is twice continuously differentiable ($C^2$).
+
+The periodic cubic minimises $\int_{\T}(f'')^2$ among interpolants. Its nonzero Fourier weights are $G[k]=|k|^{-4}$, with the constant mode unpenalised. \Cref{app:median} also treats a positive finite $G[0]$ and the mean-zero constraint $G[0]=0$. The weights $G[k]=(1+k^4)^{-1}$ yield a squared RKHS norm proportional to $\int_{\T}((f'')^2+f^2)$.
+
+\subsection{Risk at fixed knots}
+\label{sec:reference}
+
+Holding the knots fixed separates the effect of smoothing between labels from the effect of drawing unusually short gaps. At $n\ge2$ distinct circle knots, the piecewise-linear fit minimises $\int_{\T}(f')^2$. The simplex identity of \citet{belkin2018} gives mean risk $(2/3)\sigma^2$ for centred, uncorrelated labels of common variance $\sigma^2$, for every knot placement (\cref{thm:twothirds}). The Laplace fit has a strictly smaller mean for $\sigma^2>0$ and approaches the linear value as the largest gap shrinks (\cref{prop:laplace}).
+
+For the grid baseline, grouping Fourier weights $|k|^{-\alpha}$, $k\ne0$, by residue modulo $n$ specialises the noise formula of \citet[Lemma~5.2(c), arXiv v3]{beaglehole2022}. With unpenalised constants, the limiting mean in units of label variance is the integral $I_\alpha$ in \cref{thm:aliasing}. For $\alpha>1$, $0<I_\alpha<1$. It lies below the Gaussian-equivalent prediction $\alpha-1$ for every $\alpha\ge2$ and above it at $\alpha=1.25$. For the cubic, $I_4=(56+3\sqrt3)/70\approx0.874231$, compared with the predicted $3$ (\cref{prop:Efour,tab:Ealpha}).
+
+\section{From a Close Pair to the L\'evy Limit}
+\label{sec:levy}
+
+Randomising the knots admits much shorter gaps than the grid allows. For the periodic cubic spline $f$ on $n\ge3$ distinct knots, consider consecutive knots $x_j<x_{j+1}$ at distance $h$. Their label jump is determined by the first and second derivatives at the two endpoints (\cref{app:median}, \eqref{eq:d1-jet}). If both flanks have length at least $L\ge h$, polynomial inverse inequalities bound the derivatives by the $L^2$ norm on the adjacent length-$L$ pieces. For their union $J$,
+\[
+\int_J f^2\,dx\ \ge\ \frac{|f(x_{j+1})-f(x_j)|^2L^3}{(C')^2h^2},
+\]
+with $(C')^2=240(4+\sqrt{15})$ for the cubic (\cref{app:median}, \eqref{eq:d1-detlb}). Even at fixed $n$, averaging this contribution over a single random gap can give infinite expected risk. We take gap fractions in cyclic order from a designated sample knot, dividing each arc length by $2\pi$.
+
+\begin{proposition}[Infinite mean at fixed sample size]\label{prop:dirichlet-mean}
+Let $n\ge3$ and let the circular gap fractions have the $\mathrm{Dirichlet}(c,\ldots,c)$ law. Draw i.i.d.\ standard Gaussian labels independently of the gaps. The periodic cubic spline then has $\E R_n=\infty$ whenever $0<c\le2$.
+\end{proposition}
+
+To see the divergence, write the gap fractions as independent gamma variables divided by their sum and restrict all but one to $[1,2]$. When the remaining variable takes a value $u<1$, the flank bound contributes a factor $u^{-2}$. Averaging over labels and integrating against the gamma density gives a lower bound proportional to $\int_0^1 u^{c-3}e^{-u}\,du$, which diverges for $0<c\le2$, logarithmically at $c=2$ (\cref{app:median}).
+
+At $c=1$ normalising the independent unit exponentials gives the gap fractions of i.i.d.\ uniform knots. To bound the cubic median from below, it suffices for an isolated pair with a large enough label jump to occur with probability above one half.
+
+\begin{theorem}[Linear median growth at uniform random circle knots]
+\label{thm:median}
+Take $n$ i.i.d.\ uniform knots on $\T$ and, independently, i.i.d.\ $\mathcal N(0,1)$ labels. Let $f$ be the periodised Mat\'ern interpolant of order $\nu=3/2$ with fixed inverse length scale $\kappa>0$, or the periodic cubic spline, or the periodic Sobolev interpolant with $G[k]=|k|^{-4}$ for $k\ne0$ and $0\le G[0]<\infty$. Set $R_n=(2\pi)^{-1}\int_{\T}f^2$. There exist constants $0<c_{\rm lo}\le C_{\rm up}<\infty$, depending on the kernel (and on $\kappa$ in the Mat\'ern case) but not on $n$, and an integer $N_0$, such that for all $n\ge N_0$,
+\begin{equation}
+c_{\rm lo}n\ \le\ \Median(R_n)\ \le\ C_{\rm up}n.
+\end{equation}
+In the cubic case an admissible pair is $c_{\rm lo}=1/\bigl(2.048\cdot 10^9\cdot 240(4+\sqrt{15})\bigr)\approx 2.58\cdot 10^{-13}$ and $C_{\rm up}=3196$, the latter already for every $n\ge 32$. For $0<\delta<1/2$, the same order bounds hold uniformly for quantile levels $q\in[\delta,1-\delta]$ for all sufficiently large $n$, with constants and threshold allowed to depend on $\delta$.
+\end{theorem}
+
+The two cubic constants span many orders of magnitude. With probability at least $0.68$ for $n\ge1600$, the closest pair has a label difference of at least $1/2$ in magnitude and flanks long enough to give the stated cubic lower bound. For the upper bound, list the physical gaps $h_i$ in cyclic order starting at $X_1$. They have the law of $2\pi E_i/S_n$, with independent unit exponentials $E_i$ and $S_n=\sum_i E_i$ (\cref{lem:levy-slopes}). The event $\{S_n\ge n/2,\ \min_iE_i\ge1/(8n)\}$ has probability at least $3/4$ for $n\ge32$. The cubic slope equations bound the expectation of $R_n$ on this event, and Markov's inequality gives the median bound (\cref{app:median}).
+
+In exponential spacing coordinates the Mat\'ern penalty has the cubic's squared-curvature term plus first-derivative and function penalties whose coefficients shrink as $S_n^{-2}$ and $S_n^{-4}$. The two fits agree at every knot. An interval Poincar\'e inequality and bounds on the longest and shortest gaps then bound the $L^2$ norm of their difference by $O_p((\log n)^3/n)$ times the cubic norm. Thus the ratio of Mat\'ern risk to cubic risk on the same sample tends to one in probability. The same argument covers weights $(1+k^4)^{-1}$ and fixed positive constant-mode weights $0<G[0]<\infty$ (\cref{lem:levy-transfer}). Their quantile bounds follow from the cubic limit below. For the mean-zero fit ($G[0]=0$), subtracting a multiple of a unit-integral function that vanishes at the knots corrects the cubic's integral while preserving the labels. Bounding the norm of this correction gives the upper quantile bounds for the constrained fit. The isolated-pair argument supplies the lower bounds (\cref{app:median}).
+
+\paragraph{The response to one short gap.}
+Each gap enters the cubic slope equations through its divided difference $(y_{i+1}-y_i)/h_i$. To isolate one response, set that divided difference to one and the others to zero in the equations. As the chosen gap collapses, both endpoint slopes tend to one. Moving away from the gap, the slopes alternate in sign with magnitudes $w_j$. On an interval of rescaled length $L$, the slope terms of the Hermite cubic have integrated square $L^3 Q_+(w_j,w_{j+1})$, with the quadratic form $Q_+$ written out in \cref{thm:levy}. Summing these terms on each side gives the two energies $A_-$ and $A_+$ (\cref{lem:levy-energy,lem:levy-halfline}).
+
+Ordinary gaps have length of order one in exponential coordinates. For the exceptionally short ones, put $U_i=nE_i$, so $n^2h_i/(2\pi)=(n/S_n)U_i$ with $S_n/n\to1$ in probability. The limiting short-gap lengths $U_\ell$ form a unit-rate Poisson process on $(0,\infty)$. Around each such gap, the successive neighbouring lengths $L_k^\pm$ on both sides are independent unit exponentials. They determine its energy $A_\ell=A_-+A_+$, independently of its label jump $D_\ell\sim\mathcal N(0,2)$. These marks are independent across Poisson points and independent of the lengths $U_\ell$ (\cref{lem:levy-poisson}). A gap contributes $A_\ell D_\ell^2/U_\ell^2$ to the limiting risk, giving the sum
+\[
+\Lambda=\sum_\ell \frac{A_\ell D_\ell^2}{U_\ell^2}.
+\]
+
+\begin{theorem}[A one-dimensional L\'evy limit]
+\label{thm:levy}
+Take $n$ i.i.d.\ uniform knots on $\T$ and, independently, i.i.d.\ $\mathcal N(0,1)$ labels. Let $f$ be the periodic cubic spline, the periodised Mat\'ern interpolant with $\nu=3/2$ and fixed inverse length scale $\kappa>0$, the interpolant with Fourier weights $(1+k^4)^{-1}$, or the periodic Sobolev interpolant with $G[k]=|k|^{-4}$ for $k\ne0$ and a fixed constant-mode weight $0<G[0]<\infty$. On each half-line take i.i.d.\ unit exponential spacings $(L_k^\pm)_{k\ge0}$, independent across sides. Suppressing the side index, let $w_0=1$ and take the unique bounded solution of
+\[
+2(L_{j-1}+L_j)w_j=L_jw_{j-1}+L_{j-1}w_{j+1}
+\quad(j\ge1).
+\]
+For the two solutions define
+\begin{align*}
+A_\pm &= \sum_{k\ge0}(L_k^\pm)^3 Q_+(w_k^\pm,w_{k+1}^\pm),\\
+Q_+(u,v)&=(2u^2+3uv+2v^2)/210,\\
+A&=A_-+A_+,\qquad a=\E\sqrt{A}.
+\end{align*}
+Then for $R_n=(2\pi)^{-1}\int_{\T}f^2$,
+\begin{equation}
+R_n/n\ \Rightarrow\ \Lambda,\qquad
+\Lambda\ \stackrel{d}{=}\ 2a^2/Z^2,\qquad Z\sim\mathcal N(0,1).
+\end{equation}
+This positive $1/2$-stable law has Laplace transform $\E e^{-s\Lambda}=e^{-2a\sqrt{s}}$ for $s\ge0$.
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/mc_levy.pdf}
+\caption{Cubic risk per knot, $R_n/n$, at independent uniform circle knots and unit noise variance. Left, the line and band give the predicted limiting median $0.39543$ and its $95\%$ simulation interval. Dots and bars give sample medians and $95\%$ bootstrap intervals. Right, the predicted quantiles (crosses) lie inside the pointwise $95\%$ bootstrap intervals at $3200$ knots (circles) and $6400$ (squares).}
+\label{fig:mc}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{Cubic risk per knot at independent uniform circle knots and unit label variance. The limiting median estimated from $\hat a=0.299914$ lies inside each sample median's $95\%$ bootstrap interval. The limit row propagates the $200{,}000$-draw simulation interval for $a$ (\cref{app:numerics}). Here $q_p$ is the $p$th percentile and $\P(>1)$ the fraction with $R_n>n$ (probability in the limit row). The cubic runs were exploratory, with post hoc extensions at the two largest sizes.}
+\label{tab:mc}
+\vskip 0.1in
+\centering
+\begin{tabular}{rccccccc}
+\toprule
+$n$ & seeds & median & $95\%$ CI & $q_{10}$ & $q_{25}$ & $q_{75}$ & $\P(>1)$ \\
+\midrule
+$400$ & $2000$ & $0.4326$ & $(0.3784,0.4690)$ & $0.0742$ & $0.1530$ & $2.093$ & $0.344$ \\
+$800$ & $2000$ & $0.3851$ & $(0.3493,0.4290)$ & $0.0720$ & $0.1396$ & $1.800$ & $0.318$ \\
+$1600$ & $1500$ & $0.3636$ & $(0.3147,0.4149)$ & $0.0704$ & $0.1401$ & $1.810$ & $0.329$ \\
+$3200$ & $8000$ & $0.4041$ & $(0.3835,0.4248)$ & $0.0681$ & $0.1392$ & $1.792$ & $0.330$ \\
+$6400$ & $8000$ & $0.3877$ & $(0.3702,0.4097)$ & $0.0670$ & $0.1346$ & $1.755$ & $0.327$ \\
+\midrule
+$\Lambda$ (limit) & -- & $0.39543$ & $(0.3924,0.3985)$ & $0.0665$ & $0.1359$ & $1.772$ & $0.3285$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Why the energies add.}
+To obtain this sum from a single spline, first retain short gaps in a bounded range of rescaled lengths away from zero. Each step in the slope equations reaches only the two adjacent knots and contracts by a factor $1/2$ (\cref{lem:levy-slopes}). The response therefore decays geometrically in the number of knots. Truncating each response to a fixed neighbourhood gives disjoint supports with probability tending to one, so their cross terms vanish. \Cref{lem:levy-bulk,lem:levy-local,lem:levy-conv} bound the discarded terms and remove both truncations.
+
+For given $A$ and $D$, the contribution $AD^2/U^2$ exceeds $t>0$ on an interval of lengths $U$ of width $\sqrt A\,|D|/\sqrt t$. Since the Poisson process has unit rate, averaging this width over the marks gives the expected number of contributions above $t$. Integrating $1-e^{-sAD^2/U^2}$ over all lengths and averaging over the marks gives the Laplace exponent for $s\ge0$,
+\[
+-\log \E e^{-s\Lambda}=\sqrt{\pi s}\,\E\sqrt A\,\E|D|=2a\sqrt{s}.
+\]
+This is the Laplace exponent of $2a^2/Z^2$ for a standard normal $Z$, identifying the law in \eqref{eq:levy} (\cref{lem:levy-conv}).
+
+\paragraph{Quantiles and expectations.}
+The CDF of $\Lambda$ is continuous and strictly increasing on $(0,\infty)$ (\cref{lem:levy-conv}). Thus for each fixed $0<q<1$ the $q$-quantile of $R_n/n$ tends to $2a^2/[\Phi^{-1}(1-q/2)]^2$, with $\Phi$ the standard normal CDF. In particular, $\Median(R_n)/n\to\lambda=2a^2/[\Phi^{-1}(3/4)]^2$. These constants are the same for every fixed Mat\'ern $\kappa>0$. Positivity of $\Lambda$ also gives $R_n\to\infty$ in probability. The tail of the limit law satisfies $\P(\Lambda>t)\asymp t^{-1/2}$. For each $M>0$, weak convergence gives $\liminf_n\E[R_n/n]\ge \E[\min(\Lambda,M)]$. Sending $M\to\infty$ gives $\E[R_n/n]\to\infty$ in the extended sense.
+
+\paragraph{Bounding the scale.}
+Keeping the first interval on each half-line gives
+\[
+a\ge a_0=\frac{15\sqrt\pi}{8\sqrt{105}}
+\left(\frac12+\frac{\operatorname{arsinh}\sqrt3}{4\sqrt3}\right).
+\]
+The contraction bound and Jensen's inequality give $a\le\sqrt{32/105}$ (\cref{app:levy}). Thus $2a_0^2/[\Phi^{-1}(3/4)]^2\le\lambda\le64/(105[\Phi^{-1}(3/4)]^2)$. Outward rounding gives $0.2238\le a\le0.5521$ and $0.220\le\lambda\le1.340$.
+
+\subsection{Numerical checks on the circle}
+\label{sec:circle-numerics}
+
+At $3200$ and $6400$ knots the four predicted percentiles and the predicted fraction of fits with $R_n>n$ all lie inside their pointwise $95\%$ bootstrap intervals (\cref{fig:mc,tab:mc,tab:cubic-ci}). We use $\hat a=0.299914$ (SE $0.000588$) from $200{,}000$ draws of the single-gap response, independently of the cubic fits. Twelve further streams gave $0.300733$ for $a$, with a pooled $95\%$ interval $[0.300399,0.301067]$ that excludes $0.299914$. Both median predictions, $\hat\lambda=0.39543$ and $0.397595$ respectively, fall inside the cubic median intervals at both sizes.
+
+At $6400$ knots, $0.327$ of fits exceeded $n$ times the noise variance (interval $[0.317,0.338]$, prediction $0.3285$). At $400$ knots, the predicted 10th, 25th and 75th percentiles fell below their respective bootstrap intervals (\cref{tab:cubic-ci}).
+
+Linear median growth predicts a slope of one for log median risk against $\log n$. For the circle Mat\'ern fit at $\nu=3/2$, $\kappa=3$, the slope over $n=100,200,400,800$ was $0.944$ (regression SE $0.081$), inside the preregistered window $[0.6,1.4]$. Its $95\%$ seed-bootstrap interval $[0.55,1.64]$ extends past both ends. The rank correlation of risk with inverse squared minimum gap, pooled within sizes, was $0.583$ (interval $[0.410,0.697]$, threshold $0.4$). The maxima at $400$ and $800$ knots were $32.2$ and $120.8$ times their medians. Both intervals, $[5.1,68.5]$ and $[5.0,260.3]$, extend below the tenfold threshold. The Laplace control missed its window $[0.6,0.75]$ around $2/3$ at $n=50$ (median $0.543$, interval $[0.48,0.85]$).
+
+Between the Laplace and smoother Mat\'ern fits, two predictions disagree. For $1/2<\nu<1$ a dipole heuristic gives an excursion of order $(L/h)^{2\nu-1}$ beside a short gap. Squaring and integrating over a flank of length $L\asymp n^{-1}$ with gap $h\asymp n^{-2}$ gives order $n^{4\nu-3}$. At $\nu=0.9$ the predicted slope is $0.6$, against a slope near zero for bounded medians. The slope at $\kappa=3$ over $n=50,100,200$ was $0.271$ (regression SE $0.058$, seed-bootstrap interval $[-0.07,0.65]$). The point estimate fell between the preregistered cutoffs of $0.15$ and $0.35$, leaving the test inconclusive (\cref{app:numerics}). The experiment index in the supplementary package links protocols, per-seed data and interval calculations.
+
+\section{Two and Three Dimensions}
+\label{sec:d2}
+
+How far a close pair spreads error depends on the dimension. \Cref{tab:phase} compares the tori at fixed Mat\'ern smoothness $\nu=3/2$ and inverse length scale $\kappa>0$, with a zero target, independent uniform knots and independent standard Gaussian labels.
+
+Weighting the inverse-square cost at separation $h$ by the radial volume element $h^{d-1}\,dh$ gives $dh/h$ in two dimensions and $dh$ in three. The first integral grows logarithmically as the lower cutoff decreases. The second is finite at zero. To bound risk we must also control the extent and overlap of the responses.
+
+For the two-dimensional lower bound, divide the torus into cells and count isolated pairs in disjoint balls. A competing fit through isolated pairs and singletons bounds the available Sobolev energy from above (\cref{lem:d2-L2}). If the interpolant put too little squared mass near those pairs, matching their jumps would exceed that energy bound by a local Gagliardo--Nirenberg inequality (\cref{lem:d2-L3}). Summing over balls gives the logarithmic bound (\cref{app:d2-lower}).
+
+\begin{theorem}[Logarithmic median growth on $\T^2$]
+\label{thm:d2}
+Fix $\kappa>0$. Let $X_1,\dots,X_n$ be i.i.d.\ uniform on $\T^2$, and let $y_i$ be i.i.d.\ $\mathcal N(0,1)$, independent of the $X$'s. Let $f_n$ be the ridgeless interpolant for the periodised Mat\'ern kernel with Fourier weights proportional to $(\kappa^2+|k|^2)^{-5/2}$, and write $R_n=(2\pi)^{-2}\int_{\T^2}f_n^2$. There exist constants $0<c_\kappa\le C_\kappa<\infty$ and an integer $N_0\ge 2$, depending only on $\kappa$, such that for every $n\ge N_0$,
+\begin{equation}
+c_\kappa\log n\ \le\ \Median(R_n)\ \le\ C_\kappa\log n.
+\end{equation}
+The upper bound holds for every $n\ge 2$, with a possibly larger constant.
+\end{theorem}
+For the upper bound, expand the fit in cardinal functions weighted by their labels. Each equals one at its knot and zero at the others. Independent unit-variance labels make the conditional mean risk the sum of their squared $L^2(\mu_2)$ norms. On the event $G$ of minimum separation at least $\delta/n$, a squared-cutoff energy identity bounds the mass far from each knot. For isolated pairs the inverse-square cost contributes an integral of $dh/h$ from $\delta/n$ to a constant times $n^{-1/2}$, giving the logarithmic factor. Choosing $\delta>0$ small controls $\P(G^c)$, and Markov's inequality on $R_n\mathbf 1_G$ gives the median bound (\cref{app:d2-upper}).
+
+\begin{table*}[t]
+\caption{At $\nu=3/2$, Mat\'ern median risk grows linearly on the circle, logarithmically in two dimensions and stays bounded in three. Knots are independent uniform, labels have unit variance and $\kappa>0$ is fixed ($\kappa=3$ for data). Against $\log n$, the circle slopes fit log median risk and the two-dimensional slopes fit median risk. Brackets give $95\%$ seed-bootstrap intervals. The three-dimensional stability tolerance is $2\%$ between mean risks at $2000$ knots (four seeds) and $4000$ (two).}
+\label{tab:phase}
+\vskip 0.1in
+\centering
+\small
+\begin{tabular}{@{}ll *{3}{>{\raggedright\arraybackslash}p{0.26\textwidth}}@{}}
+\toprule
+ & & $\nu=1/2$ & $\nu=3/2$ & $\nu=5/2$ \\
+\midrule
+$d=1$ & Theory & Mean tends to $2/3$ from below as the mesh shrinks & Linear median growth and L\'evy limit & Open \\
+& Data & Median $0.543$ at $n=50$ (eight seeds), below the control window around $2/3$ & Slope $0.944$ $[0.55,1.64]$ (linear growth gives one) & Descriptive slope $1.35$ $[-0.33,2.94]$, $n=50$ to $400$ \\
+\midrule
+$d=2$ & Theory & Open & Logarithmic median & Open \\
+& Data & Control slope $0.030$ $[0.028,0.039]$ (four seeds per size) & Preregistered test inconclusive. Post hoc slope $0.935$ with all fits, $0.337$ without $n=8000$ & Failed solves at $2000$ and $4000$ knots (two of four and two of two) \\
+\midrule
+$d=3$ & Theory & Open & Bounded mean and median & Open \\
+& Data & Means $0.1980$ and $0.2261$, outside stability tolerance & Means $0.7695$ and $0.8223$, outside stability tolerance & Means $1.837$ and $1.860$, within tolerance. At $n=4000$, mean/prediction $1.279$ (SE $0.042$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+In three dimensions the typical mesh is $n^{-1/3}$ and the closest pair is of order $n^{-2/3}$. At $\nu=3/2$ the Mat\'ern norm is equivalent to the periodic Sobolev norm of order three on $\T^3$. With this norm and these spacings, a close pair no longer forces a diverging $L^2$ mass.
+
+\begin{theorem}[Bounded mean and median on $\T^3$]
+\label{thm:d3}
+Fix $\kappa>0$. Let $X_1,\dots,X_n$ be i.i.d.\ uniform on $\T^3$, and let $y_i$ be i.i.d.\ $\mathcal N(0,1)$, independent of the $X$'s. Let $f_n$ be the ridgeless interpolant for the periodised Mat\'ern kernel with Fourier weights proportional to $(\kappa^2+|k|^2)^{-3}$, and write $R_n=(2\pi)^{-3}\int_{\T^3}f_n^2$. There exists a constant $C_\kappa<\infty$, depending only on $\kappa$, such that for every $n\ge 6$,
+\begin{equation}
+\E[R_n]\ \le\ C_\kappa
+\qquad\text{and}\qquad
+\Median(R_n)\ \le\ C_\kappa.
+\end{equation}
+\end{theorem}
+Zeros at other knots limit the extent of each three-dimensional cardinal function. A polynomial of degree at most two is determined by its values at ten suitably placed knots (\cref{lem:d3-s1}). On growing balls around a knot, \cref{lem:fill} bounds the greatest distance to the nearest background knot using a random parameter with an exponential tail. A local $H^3(\T^3)$ cutoff then controls the squared mass (\cref{thm:d3-cutoff}). Integrability at separation zero allows averaging over all designs, and Markov's inequality gives the median bound (\cref{app:d3-s3}).
+
+\subsection{Finite-sample tests on the tori}
+\label{sec:experiments}
+
+On $\T^2$ the numerical check of logarithmic median growth (\cref{thm:d2}) depends strongly on the four designs at $n=8000$. At $\nu=3/2$, $\kappa=3$, a post hoc analysis of all planned fits gave a slope of $0.935$ for median risk against $\log n$ (regression SE $0.349$, descriptive $95\%$ seed-bootstrap interval $[0.30,6.94]$). Omitting $n=8000$ gave $0.337$ (SE $0.078$, interval $[0.18,0.52]$). The four risks at that size ranged from $2.69$ to $34.77$.
+
+The preregistered test was inconclusive. Close knots make two kernel columns nearly equal. Only three of eight solves at $n=4000$ and none of four at $n=8000$ passed the $10^{-10}$ relative residual cutoff. All four Laplace controls at $n=8000$ passed. The surviving sizes gave a slope of $0.209$ (regression SE $0.118$). Refining the failed solves on the same seeds raised the $4000$-knot median from $2.11$ to $2.47$ (seed-bootstrap interval $[2.11,2.88]$). The post hoc slope and the median increase of $3.408$ from $1000$ to $8000$ knots met the respective thresholds of $0.15$ and $0.2$ (\cref{app:numerics}).
+
+On $\T^3$ at $\nu=3/2$, \cref{thm:d3} bounds the mean uniformly in $n$. At $1000$, $2000$ and $4000$ knots the means were $0.6780\pm0.0098$, $0.7695\pm0.014$ and $0.8223\pm0.0010$ (one SE), close to the Gaussian-equivalent predictions $0.671$, $0.774$ and $0.849$ (\cref{tab:d3}). The last two means differed by $6.9\%$, above the $2\%$ stability tolerance. With two seeds at $4000$ knots the comparison remains unresolved.
+
+At $\nu=5/2$ the joint test asked whether the Gaussian-equivalent formula overpredicts mean risk on both tori. On $\T^3$ the means exceeded the predictions by factors of $1.365$ and $1.279$ at $2000$ and $4000$ knots (ratio SEs $0.031$ and $0.042$). Both lie above the preregistered band $[0.9,1.1]$ for agreement to within ten per cent. The overprediction hypothesis required ratios of at most $0.6$, so it was not supported on $\T^3$. On $\T^2$ failed solves left the comparison unresolved (\cref{app:numerics}).
+
+\section{Discussion}
+\label{sec:conc}
+
+\paragraph{Evaluating random-knot fits.}
+At unit noise variance the estimated limiting quartiles for the cubic put the middle half of risks between about $0.1359\,n$ and $1.772\,n$, even though the mean is infinite for every $n\ge3$ (\cref{tab:mc}). These quantiles give a benchmark for comparing fits over fresh knots and labels. Discarding failed solves can lower the measured median, as on $\T^2$. Count those designs and retry them before estimating quantiles (\cref{sec:experiments}).
+
+\paragraph{Limitations and open questions.}
+All risk theorems assume a zero target. For the circle interpolants in \cref{thm:levy}, the limiting quantiles of risk per knot depend on $a$, for which we have analytic bounds and a simulation estimate. The dimension comparison assumes independent uniform knots, Mat\'ern smoothness $\nu=3/2$ and a fixed inverse length scale $\kappa>0$. Rates with $n$-dependent $\kappa$, repulsive or quasi-uniform knots, or dimension above three remain open. So do sharp constants on the two higher-dimensional tori, a limiting law on $\T^3$ and rates at other smoothnesses on $\T^3$. For $1/2<\nu<1$ on the circle, both the range of a short-gap response and the risk growth rate are unknown. A stable risk limit for minimum-norm ReLU fits is also open (\cref{app:related}).
+
+To vary repulsion, take gap fractions $W_i/\sum_jW_j$ with independent $W_i\sim\mathrm{Gamma}(c,1)$, $c>0$. A uniform rotation recovers the unordered uniform design at $c=1$. Increasing $c$ suppresses short gaps, and the cubic mean remains infinite for $0<c\le2$, $n\ge3$ (\cref{prop:dirichlet-mean}).
+
+The gamma density scales as $u^{c-1}$ near zero, giving a shortest gap of order $n^{-1-1/c}$ in probability. With an order-one jump and ordinary flanks, $L^3/h^2$ then scales as $n^{2/c-1}$. The tail exponent $c/2$ of $W_i^{-2}$ suggests a positive $c/2$-stable limit for $R_n/n^{2/c-1}$ when $0<c<2$. Beyond $c=1$ the conjecture is open. Overlap and contributions from the remaining gaps could change the risk law. A sweep over $c$ measuring both minimum gaps and rescaled risk quantiles would test the two predictions separately.
+
+\clearpage
+
+\section*{Impact Statement}
+This work studies how interpolation amplifies noise. A practical implication for evaluating interpolating methods is that discarding numerically difficult designs can conceal large prediction errors.
+
+\section*{AI Disclosure Statement}
+The author proposed the research direction and the core questions.
+Language-model tools assisted with derivations, code, and drafting.
+The author verified all of this work and takes full responsibility for the paper.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\onecolumn
+\appendix
+\section*{Overview of the Appendices}
+
+\Cref{app:numerics} gives experimental details and \cref{app:related} compares assumptions in prior work. \Cref{app:aliasing} proves the circle controls and grid results in \cref{sec:reference}. \Cref{app:median,app:levy} prove the circle quantile bounds and limit law. The higher-dimensional proofs in \cref{app:d2,app:d3} use unnormalised Lebesgue measure where indicated. The supplementary package includes alternative derivations, arithmetic checks and the recurrence used to estimate $a$.
+
+\input{appendix/extra_numerics}
+
+\section{Detailed Comparison with Related Work}
+\label{app:related}
+
+\paragraph{Overfitting regimes and spectral predictions.}
+\citet{mallinar2022} give a Gaussian-equivalent prediction of $\alpha\sigma^2$ for total test MSE in their noise-only power-law model. Laplace kernels on a $d$-dimensional manifold have $\alpha=(d+1)/d$, giving predicted excess risk of order $1/d$. Their footnote~19 asks whether the excess risk in a bandwidth-one Laplace experiment on the hypersphere approaches $1/d$ or $c/d$ with $c<1$. On the circle, their piecewise-linear comparison leads to the $d=1$ case of the simplex noise-variance identity of \citet[Appendix~A.2, arXiv v3, p.~18]{belkin2018}, whose factor $2/(d+2)$ gives $2/3$ (\cref{thm:twothirds}). The circle calculation leaves their hypersphere question open.
+
+\citet[Assumptions 3.1 and 3.3, Theorem 4.2]{cheng2024} work with finite feature dimension $M\ge\eta n$ for a suitable integer $\eta>1$ and independent features with uniformly bounded sub-Gaussian norms. For polynomial spectral decay they bound noise-averaged excess risk above and below by positive constants with high probability over the design. For exponential decay their appendix theorem (A.10 in arXiv v3) assumes Gaussian design (3.4) and gives a lower bound linear in $n$ with high probability over that design. Fourier features evaluated at one random knot need not be independent. \citet{barzilai2024} derive nearly tempered upper bounds in fixed dimension from self-regularisation. \citet{tomasini2022} identify failures of spectral-bias predictions for Laplace kernel ridge regression on low-dimensional data in the ridgeless limit.
+
+\paragraph{Inconsistency in fixed dimension.}
+Inconsistency of Laplace interpolation in fixed dimension, including for data-dependent bandwidth, is due to \citet{rakhlin2019}. \citet{buchholz2022} extended it to Sobolev kernels in a smoothness window $d/2<s<3d/4$ (Remarks~3 and~13 note that for $s>d$ the interpolant RKHS norm is governed by the closest pair, a regime that theorem does not cover). \citet{beaglehole2022} prove grid inconsistency for any fixed nonzero target with a convergent Fourier series and with both the target and its first derivative square-integrable, for real translation-invariant kernels satisfying their monotonic boundedness condition on Fourier coefficients, even with adaptive bandwidth (Theorem~4.3 in the v3 PDF). For bandwidth parameter $M\le n$, their Theorem~4.5 gives inconsistency for every target with a convergent Fourier series under its kernel Assumptions~1 and~2. Their separate formula for the noise term is independent of the target and underlies \cref{thm:aliasing} (Lemma~5.2(c) in the v3 PDF, Lemma~14(c) in the HTML version). They observed that a Laplace interpolant with a wide kernel resembles piecewise-linear interpolation, and left open whether interpolation is a bounded inconsistency. \citet{haas2023} generalised inconsistency results and showed that designed spiky-smooth kernels can overfit benignly in fixed dimension. \citet{karhadkar2026} show that, under the assumptions of their \S3, approximately norm-minimizing interpolators ($\gamma$-ANM) in the Sobolev space $W^{k,p}(\mathbb R^d)$ with $d/p<k<1.5d/p$ have excess risk at least $C\gamma^{-pd/(kp-d)}$ with high probability (Theorem 3.7), a lower bound independent of $n$ at fixed $\gamma$. At $d=1$, $p=2$ that window is $(1/2,3/4)$, which excludes the order-$2$ one-dimensional interpolants studied here (design and domain also differ). For $kp>2d$, their Theorems~6.2 and~6.3 show that the class of approximate norm minimisers can contain both benign and harmful interpolators. These existence results leave open the risk growth rate for the periodic cubic spline. Recent Mat\'ern regression bounds on periodic domains also emphasise lengthscale resolution, but assume quasi-uniform designs \citep{sanzalonso2026}, which exclude random close pairs.
+
+\paragraph{Piecewise-linear interpolation and close knots.}
+Piecewise-linear interpolation as kernel interpolation in the Sobolev space $W^1_2(0,1)$ is studied by \citet{karvonen2026}, who obtain approximation rates for smooth targets via Green kernels. For splines, \citet{deboor1975} shows that, for order $k>2$, the interpolation-operator norm can be made arbitrarily large at fixed $n$ merely by letting two consecutive knots (and interpolation points) approach each other, and records that, as shown by \citet{marsden1974}, the cubic case is not boundable in terms of the local mesh ratio. For minimum-norm two-layer ReLU networks on uniform interval data, \citet{joshi2024} show that for a zero target and Gaussian noise, the $p$th-power loss is tempered with high probability for $1\le p<2$, even though its training-set expectation is infinite. For $p\ge2$ the risk diverges in probability. On their equispaced design they obtain a high-probability upper bound for every fixed $p\ge1$. Their random-design result leaves the squared-loss divergence rate open. The spline proof identifies the rate through a linear recurrence for knot slopes.
+
+\section{Fixed-Knot Controls and the Grid Mean}
+\label{app:aliasing}
+
+\subsection{Piecewise-linear and Laplace fits}
+\label{sec:twothirds}
+
+The piecewise-linear fit minimises the periodic $\dot H^1$ seminorm with constants unpenalised.
+
+\begin{proposition}[{One-dimensional simplex identity, \citealp[Appendix~A.2]{belkin2018}}]
+\label{thm:twothirds}
+Let $n\ge 2$ and let $x_1,\dots,x_n$ be any distinct points on $\T$, labelled cyclically. Let $f$ be the periodic piecewise-linear interpolant of values $y_i$ at $x_i$, and assume $\E y_i=0$, $\E y_i^2=\sigma^2$, and $\E[y_i y_j]=0$ for $i\neq j$. Then
+\begin{equation}
+\E\Bigl[\tfrac1{2\pi}\int_{\T} f(x)^2\,dx\Bigr]\ =\ \tfrac23\sigma^2.
+\end{equation}
+The same identity holds on an interval, for a piecewise-linear spline that meets the data at the endpoints, with $\tfrac1{2\pi}\int_{\T}$ replaced by integration over the interval divided by its length.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:twothirds}]
+The noise-variance equality in \citet[Appendix~A.2, arXiv v3, p.~18]{belkin2018}
+for a simplex is $\frac{2}{d+2}$ times the average vertex variance.
+Applying its $d=1$ case on each interpolation interval gives
+$(2/3)\sigma^2$ per unit length. Weighting by interval lengths and
+normalising by total length gives the asserted circle and interval
+identities. Only zero means, equal variances and uncorrelated vertex
+values are needed for this specialisation.
+\end{proof}
+
+\begin{proposition}[Laplace risk at fixed inverse length scale]
+\label{prop:laplace}
+Let $f$ be the periodised Mat\'ern interpolant of order $\nu=1/2$ and fixed inverse length scale $\kappa>0$ on $n\ge2$ distinct points of $\T$ with gaps $h_i>0$, and assume the second-moment hypotheses of \cref{thm:twothirds}. Then
+\begin{equation}
+\label{eq:laplace}
+\begin{aligned}
+\E\bigl[R_n\mid (h_i)\bigr]
+&\ =\ \frac{\sigma^2}{2\pi}\sum_i h_i\, r(\kappa h_i),\\
+r(t)&\ =\ \frac{\sinh(2t)-2t}{2t\sinh^2(t)}\qquad(t>0),
+\end{aligned}
+\end{equation}
+with $r(0^+)=2/3$. Moreover $r(t)<2/3$ for every $t>0$, so if $\sigma^2>0$ the expected risk is strictly less than $(2/3)\sigma^2$, and tends to $(2/3)\sigma^2$ as $\max_i h_i\to 0$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{prop:laplace}]
+The Euler--Lagrange equation $f''=\kappa^2 f$ on each interval, with the two endpoint values, yields $f(x)=\bigl(\sinh(\kappa(L-x))y_0+\sinh(\kappa x)y_1\bigr)/\sinh(\kappa L)$ on an interval of length $L$. Taking $\E(y_0^2)=\E(y_1^2)=\sigma^2$ and $\E(y_0 y_1)=0$ and integrating gives the displayed density $r(\kappa L)$. The numerator $3\sinh(2t)-6t-4t\sinh^2(t)$ of $r(t)-2/3$ has Taylor series starting at order $t^5$ with all coefficients negative, hence $r(t)<2/3$. The small-gap limit is $r(t)=2/3-(4/45)t^2+O(t^4)$.
+\end{proof}
+
+\subsection{Aliasing on an equispaced grid}
+
+Rotate the grid so that one knot is at zero. Frequencies that differ by a multiple of $n$ then agree at all sample points. Their Fourier weights therefore enter the risk through sums over each residue class. Write $S_\beta(t)=\zeta(\beta,t)+\zeta(\beta,1-t)$ for $0<t<1$, where $\zeta(\beta,t)=\sum_{m\ge0}(m+t)^{-\beta}$ for $\beta>1$.
+
+\begin{theorem}[Aliasing integral and the Gaussian-equivalent prediction]
+\label{thm:aliasing}
+On $n$ equispaced circle knots with independent centred labels of variance $\sigma^2$, take $G[k]=|k|^{-\alpha}$ for $k\ne0$, $G[0]=+\infty$ (constants unpenalised), and $\alpha>1$. Then
+\begin{equation}
+\label{eq:Ealpha}
+\lim_{n\to\infty}\E R_n=\sigma^2 I_\alpha,\qquad
+I_\alpha=\int_0^1\frac{S_{2\alpha}(t)}{S_\alpha(t)^2}\,dt .
+\end{equation}
+At $\alpha=2$ the integrand equals $1-(2/3)\sin^2(\pi t)$, so $I_2=2/3$. For every $\alpha>1$, $0<I_\alpha<1$, and $I_\alpha\to1$ as $\alpha\to\infty$. The unit-variance Gaussian-equivalent prediction $\alpha-1$ equals $1$ at $\alpha=2$, exceeds $1$ for $\alpha>2$, and diverges as $\alpha\to\infty$. Thus $I_\alpha<\alpha-1$ for every $\alpha\ge2$.
+\end{theorem}
+
+\begin{proposition}[A closed form at $\alpha=4$]
+\label{prop:Efour}
+With $I_\alpha$ as in \cref{thm:aliasing},
+\[
+I_4=\frac{56+3\sqrt{3}}{70}=\frac45+\frac{3\sqrt{3}}{70}.
+\]
+\end{proposition}
+
+At slow spectral decay, the grid mean can exceed the Gaussian-equivalent prediction (\cref{tab:Ealpha}).
+
+\begin{table}[htbp]
+\caption{Limiting grid mean $I_\alpha$ at unit noise variance alongside the Gaussian-equivalent prediction $\alpha-1$. For $\alpha\ge2$ the grid limit is smaller. The grid mean exceeds the prediction at $\alpha=1.25$ and lies below it at $\alpha=1.5$.}
+\label{tab:Ealpha}
+\vskip 0.1in
+\centering
+\begin{tabular}{rcc}
+\toprule
+$\alpha$ & Grid $I_\alpha$ & Prediction $\alpha-1$ \\
+\midrule
+$1.25$ & $0.267910$ & $0.25$ \\
+$1.5$  & $0.458423$ & $0.5$ \\
+$2$    & $2/3$      & $1$ \\
+$3$    & $0.819993$ & $2$ \\
+$4$    & $0.874231$ & $3$ \\
+$8$    & $0.938233$ & $7$ \\
+$16$   & $0.968850$ & $15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quadrature at 30 and 40 digits of working precision agrees at the precision shown in \cref{tab:Ealpha}. For $1<\alpha<2$, both coefficients lie in $(0,1)$.
+
+\begin{proof}[Proof of \cref{thm:aliasing}]
+Equivalently, $S_\beta(t)=\sum_{m\in\mathbb Z}|t+m|^{-\beta}$. Specialising the grid noise formula of \citet[Lemma~5.2(c), arXiv v3 PDF]{beaglehole2022} (Lemma~14(c) in the HTML version) to the symbol $|k|^{-\alpha}$ gives
+\[
+\mathbb E R_n=\frac{\sigma^2}{n}\Biggl(\rho_0+\sum_{r=1}^{n-1}\frac{S_{2\alpha}(r/n)}{S_\alpha(r/n)^2}\Biggr),
+\]
+with $0\le\rho_0\le 1$ for any constant-mode weight $G[0]\in[0,\infty]$ (including the unpenalised convention $G[0]=+\infty$). The grid formula uses only the label covariance $\sigma^2 I$. Each discrete Fourier coefficient, normalised by $1/n$, has mean squared modulus $\sigma^2/n$. With $G[0]=+\infty$, the constant alone fits the zero residue class at zero penalty, so $\rho_0=1$. The integrand $t\mapsto S_{2\alpha}(t)/S_\alpha(t)^2$ extends continuously to $[0,1]$ with endpoint values $1$, so the sum is a Riemann sum and $\mathbb E R_n\to\sigma^2 I_\alpha$.
+From the classical expansion $S_2(t)=\pi^2/\sin^2(\pi t)$ and the second-derivative recurrence $S_{s+2}(t)=S_s''(t)/(s(s+1))$ (since $\partial_a\zeta(s,a)=-s\zeta(s+1,a)$), we get $S_4(t)=\frac{\pi^4}{3}\frac{2+\cos(2\pi t)}{\sin^4(\pi t)}$, hence
+\[
+\frac{S_4(t)}{S_2(t)^2}=\frac{2+\cos(2\pi t)}{3}=1-\frac23\sin^2(\pi t),
+\qquad
+I_2=\int_0^1\Bigl(1-\frac23\sin^2(\pi t)\Bigr)\,dt=\frac23.
+\]
+For any $\alpha>1$ and $t\in(0,1)$, positivity of the terms gives $S_\alpha(t)^2-S_{2\alpha}(t)=\sum_{m\ne m'}|t+m|^{-\alpha}|t+m'|^{-\alpha}>0$, so $0<S_{2\alpha}(t)/S_\alpha(t)^2<1$ and $I_\alpha\in(0,1)$. As $\alpha\to\infty$, the single closest term dominates for $t\in(0,1)\setminus\{1/2\}$ ($m=0$ on $(0,1/2)$, $m=-1$ on $(1/2,1)$), so the integrand tends to $1$ a.e.\ (and to $1/2$ at $t=1/2$); dominated convergence with majorant $1$ yields $I_\alpha\to 1$. Since $\alpha-1\ge1$ exactly when $\alpha\ge2$, strict inequality $I_\alpha<\alpha-1$ follows throughout that range, including $I_2=2/3<1$. For $1<\alpha<2$ the bound $I_\alpha<1$ alone gives no ordering.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:Efour}]
+Two further applications of $S_{s+2}=S_s''/(s(s+1))$ to $S_4$ yield
+\[
+S_8(t)=\pi^8\frac{p(\cos(2\pi t))}{\sin^8(\pi t)},\qquad
+p(c)=\frac{136}{315}+\frac{33}{70}c+\frac{2}{21}c^2+\frac{1}{630}c^3,
+\qquad
+I_4=\frac9\pi\int_0^\pi\frac{p(\cos\theta)}{(2+\cos\theta)^2}\,d\theta.
+\]
+Setting $u=2+\cos\theta$ gives $p(u-2)=e_3u^3+e_2u^2+e_1u+e_0$ with $e_3=\frac{1}{630}$, $e_2=\frac{3}{35}$, $e_1=\frac{23}{210}$, $e_0=-\frac{1}{7}$, so $\frac{p(\cos\theta)}{(2+\cos\theta)^2}=e_3u+e_2+e_1/u+e_0/u^2$. Using $\int_0^\pi(2+\cos\theta)\,d\theta=2\pi$, $\int_0^\pi\frac{d\theta}{2+\cos\theta}=\frac{\pi}{\sqrt3}$, and $\int_0^\pi\frac{d\theta}{(2+\cos\theta)^2}=\frac{2\pi}{3\sqrt3}$ gives
+\[
+I_4=9\Bigl(2e_3+e_2+\frac{e_1}{\sqrt3}+\frac{2e_0}{3\sqrt3}\Bigr)=\frac45+\frac{3\sqrt3}{70}=\frac{56+3\sqrt3}{70}. \qedhere
+\]
+\end{proof}
+
+\section{Proof of the Circle Quantile Bounds (\cref{thm:median})}
+\label{app:median}
+\input{appendix/proof_d1}
+
+\section{Proof of the L\'evy Limit (\cref{thm:levy})}
+\label{app:levy}
+\input{appendix/proof_limit_d1}
+
+\section{Proofs in Two Dimensions (\cref{thm:d2})}
+\label{app:d2}
+\input{appendix/proof_d2}
+
+\section{Proofs in Three Dimensions (\cref{thm:d3})}
+\label{app:d3}
+\subsection{A Unisolvent Array}
+\label{app:d3-s1}
+\input{appendix/proof_d3_stage1}
+
+\subsection{A Cutoff Identity in $H^3$}
+\label{app:d3-s2}
+\input{appendix/proof_d3_stage2}
+
+\subsection{Localisation, Competitors, and the Mean Bound}
+\label{app:d3-s3}
+\input{appendix/proof_d3_stage3}
+
+\end{document}

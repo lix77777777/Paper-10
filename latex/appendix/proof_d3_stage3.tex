@@ -1,0 +1,34 @@
+\begin{proof}[Proof of \cref{thm:d3}]
+Fix $\kappa>0$ and $n\ge6$. Spatial norms use unnormalised Lebesgue measure; put $D_{\T}=\pi\sqrt3$ and $L=n^{-1/3}$. Take $\rho_\star\in(0,1/8)$ from \cref{lem:d3-s1} (e.g.\ $\rho_\star=1/128$), and let $\Theta=\rho_\star^{-1}$, $\gamma_0=2\sqrt3\,\Theta$, $r_0=(16\Theta)^{-1}$.
+
+\paragraph{Local $L^2$ zeros bound and localisation.}
+If $0<r<r_0$, $u|_Z=0$, and $Z$ fills $V_{\gamma_0r}$ at radius $r$, partitioning $\T^3$ into cubes of side $\ell=2\pi/\lfloor 2\pi/(\Theta r)\rfloor\in[\Theta r,2\Theta r]$ and applying \cref{lem:d3-zeros} on every cube meeting $V$ (all lying in $V_{\gamma_0r}$, with $r\le\rho_\star\ell$) gives
+\begin{equation}\label{eq:d3-L2zeros}
+\|u\|_{L^2(V)}^2\le C r^6\|D^3 u\|_{L^2(V_{\gamma_0r})}^2.
+\end{equation}
+Let $u=\psi_i$ at $z=X_i$, and let $M=M(z,Z)\ge1$ be the fill parameter of \cref{lem:fill} ($d=3$) built from any retained background $Z\subset X\setminus\{X_i\}$ of size $N\ge n/2$, with $\rho_k=2^k L$ and $r_j=a_{\mathrm{fill}}L(j+M)^{1/3}$. Fix $\varepsilon\in(0,\min(\rho_\star/4,1/(4\gamma_0),r_0/(2D_{\T})))$ and choose $K_0$ large so that $K=K_0+\lceil 2\log_2(2+M)\rceil$ obeys $r_j\le\varepsilon\rho_j$ ($j\ge K$) and $K+M\le CM$. We prove
+\begin{equation}\label{eq:d3-loc}
+\|\psi_i\|_2^2\le C_\kappa L^6 M^{8/3} \mathcal E(\psi_i).
+\end{equation}
+On the inner ball $B(z,\rho_{K+3})$: if $r_{K+3}<r_0$, then $(B(z,\rho_{K+3}))_{\gamma_0r_{K+3}}\subset\overline B(z,2\rho_{K+3})$ and~\eqref{eq:d3-L2zeros} gives $\|u\|_{L^2(B(z,\rho_{K+3}))}^2\le Cr_{K+3}^6 \mathcal E(u)$; if $r_{K+3}\ge r_0$, $\|u\|_2^2\le\kappa^{-6}\mathcal E(u)\le\kappa^{-6}r_0^{-6}r_{K+3}^6 \mathcal E(u)$. In both cases $\|u\|_{L^2(B(z,\rho_{K+3}))}^2\le C_\kappa L^6 M^2 \mathcal E(u)$.
+For each nonempty annulus $\mathcal A_j=\{\rho_j\le d(x,z)<2\rho_j\}$ with $j\ge K+3$ ($\rho_j<D_{\T}$), set $U_j=\{\rho_j/2\le d(x,z)\le 3\rho_j\}$; then $(\mathcal A_j)_{\gamma_0r_j}\subset U_j\subset\overline B(z,8\rho_j)$, so~\eqref{eq:d3-L2zeros} gives $\|u\|_{L^2(\mathcal A_j)}^2\le Cr_j^6\|D^3 u\|_{L^2(U_j)}^2$. Applying \cref{thm:d3-cutoff} at $k=j-3$ (radius $\rho_k=\rho_j/8<D_{\T}/8<1$, shell $\Sigma_k\subset\overline B(z,8\rho_k)$ filled by $Z\subset X\setminus\{X_i\}$ at radius $r_k\le\rho_\star\rho_k/4$, and hypotheses (V),(O) on the full set $X$, with $\eta_k\equiv1$ on $U_j$) yields
+\[
+\|u\|_{L^2(\mathcal A_j)}^2\le Cr_j^6 \mathcal E(\eta_k u)\le C_\kappa r_j^6(r_k/\rho_k)^2 \mathcal E(u)\le C_\kappa L^6 4^{-j}(j+M)^{8/3}\mathcal E(u).
+\]
+Summing over $j\ge0$ ($\sum_{j\ge0}4^{-j}(j+M)^{8/3}\le CM^{8/3}$) proves~\eqref{eq:d3-loc}.
+
+\paragraph{Energy competitors and mean/median bound.}
+For $t\le1$, a smooth unit-ball bump $\phi(x/t)$ has $\|D^m[\phi(\cdot/t)]\|_2^2=t^{3-2m}\|D^m\phi\|_2^2$ ($m\le3$), hence $\mathcal E(\phi(\cdot/t))\le C_\kappa t^{-3}$; similarly, for $2h\le t\le1$, the dipole $g(x)=\phi(x/t)(1-e\cdot x/h)$ obeys $\mathcal E(g)\le C_\kappa t^{-3}(1+t^2/h^2)\le C_\kappa h^{-2}t^{-1}$. Partition indices by nearest/second-nearest distances $(h_i,d_i)$ into Class~I ($h_i\ge L/8$), Class~II ($h_i<L/8,\,d_i<4h_i$), and Class~III ($h_i<L/8,\,d_i\ge 4h_i$). By \cref{lem:d3-energy}(c) minimality, $\mathcal E(\psi_i)\le C_\kappa L^{-3}$ (Class~I), $C_\kappa h_i^{-3}$ (Class~II), and $C_\kappa h_i^{-2}t_i^{-1}$ with $t_i=\min(L,d_i/2)$ (Class~III).
+
+No minimum-separation truncation is needed because the Class~III pair integral converges at $h=0$:
+\begin{itemize}
+\item \emph{Class I} (exclude $i$): \eqref{eq:d3-loc} and $\E[M^{8/3}\mid X_i]\le C$ give $\E\sum_{i\in\mathrm{I}}\|\psi_i\|_2^2\le C_\kappa nL^6 L^{-3}=C_\kappa$.
+\item \emph{Class II} (exclude $i,b,b'$): summing over ordered triples with radial measure $Ch^2\,dh$ and $\P(d(X_i,X_{b'})<4h\mid X_i,X_b)\le Ch^3$ gives $\E\sum_{i\in\mathrm{II}}\|\psi_i\|_2^2\le C_\kappa L^6 n^3\int_0^{L/8}h^{-3}h^2 h^3\,dh\le C_\kappa n^3 L^9=C_\kappa$.
+\item \emph{Class III} (exclude $i,b$): with $s_{ib}=\min_{j\ne i,b}d(X_i,X_j)$ and $t_{ib}=\min(L,s_{ib}/2)$, $\P(t_{ib}<t\mid X_i,X_b)\le Cnt^3$ ($0<t<L$), so $\E[t_{ib}^{-2}\mid X_i,X_b]=L^{-2}+2\int_0^L t^{-3}\P(t_{ib}<t\mid X_i,X_b)\,dt\le Cn^{2/3}$. By Cauchy--Schwarz and $\E[M^{16/3}\mid X_i,X_b]\le C$, $\E[M^{8/3}t_{ib}^{-1}\mid X_i,X_b]\le Cn^{1/3}$. Expanding over ordered pairs yields
+\[
+\E\sum_{i\in\mathrm{III}}\|\psi_i\|_2^2\le C_\kappa L^6 n^2 n^{1/3}\int_0^{L/8}h^{-2}h^2\,dh\le C_\kappa L^6 n^{7/3}L=C_\kappa,
+\]
+using $L^6=n^{-2}$ and $L=n^{-1/3}$.
+\end{itemize}
+Combining Classes I--III gives $\E_X\sum_i\|\psi_i\|_2^2\le A_\kappa<\infty$. Since $f_n=\sum_i y_i\psi_i$ implies $\E_y[R_n\mid X]=(2\pi)^{-3}\sum_i\|\psi_i\|_2^2$, Tonelli's theorem gives $\E[R_n]\le(2\pi)^{-3}A_\kappa$, and Markov's inequality yields $\Median(R_n)\le 2(2\pi)^{-3}A_\kappa=:C_\kappa$ for every $n\ge6$.
+\end{proof}

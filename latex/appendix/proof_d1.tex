@@ -1,0 +1,65 @@
+\begin{proof}[Proof of \cref{thm:median}]
+There are two classes of interpolants in \cref{thm:median}. Case (A) is periodised Mat\'ern $\nu=3/2$ at fixed $\kappa>0$. Case (B) has nonzero Fourier weights $|k|^{-4}$, with (B1) a positive constant-mode weight $G[0]>0$, (B2) the mean-zero constraint $G[0]=0$, or (B3) constants unpenalised (the periodic cubic spline). Isolating one pair gives the explicit cubic lower bound ($c_{\rm lo}\approx 2.58\cdot10^{-13}$ for $n\ge1600$), and controlling the slopes gives the upper bound ($C_{\rm up}=3196$ for $n\ge32$). For (A), (B1) and (B3), the general quantile bounds follow from the independent limit proof in \cref{app:levy}. For (B2) we obtain both median and quantile bounds directly here. A direct Mat\'ern proof in the supplementary package uses the differential equation on gaps in $(0,2\pi]$. The package also contains alternative lower bounds and arithmetic checks of the cubic constants.
+
+\paragraph{Variational characterisation and spacing coupling.}
+Cyclically order the knots (starting at a uniformly chosen sample point, e.g.\ $X_1$) as $x_1,\dots,x_n$ on $\T$ with gaps $h_i=(x_{i+1}-x_i)\bmod 2\pi$, intervals $I_i=(x_i,x_{i+1})$, slopes $s_i=f'(x_i)$, label differences $D_i=y_{i+1}-y_i$, and divided differences $\Delta_i=D_i/h_i$. By \cref{lem:levy-slopes}, $(h_1,\dots,h_n)\stackrel{d}{=}(2\pi/S_n)(E_1,\dots,E_n)$ with $E_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Exp}(1)$, $S_n=\sum_i E_i$, independent of $y_i\stackrel{\text{i.i.d.}}{\sim}\mathcal N(0,1)$. In Case (B), the interpolant minimises $J_\tau(g)=\int_0^{2\pi}|g''|^2+\tau(\int_0^{2\pi}g)^2$ over interpolants in $H^2(\T)$ (here $G[0]$ and $G[1]$ are the Fourier weights at frequencies $0$ and $1$, so $\tau=G[1]/(2\pi G[0])\in(0,\infty)$ in (B1), $\tau=\infty$ in (B2), $\tau=0$ in (B3)). Write $f_\tau$ for the minimiser, so $f_0$ is the periodic cubic spline of (B3) and $f_\infty$ the mean-zero interpolant of (B2). Standard Euler--Lagrange testing against variations vanishing at the knots shows $f\in C^2(\T)$, with $f_0^{(4)}=0$ on each $I_i$ in (B3) (periodic cubic spline) and $f^{(4)}=\mathrm{const}$ (degree $\le4$ piecewise polynomial) in (B1)--(B2); uniqueness follows from strict convexity of $J_\tau$ on the affine set of admissible interpolants, since a periodic $v$ with $v''=0$ that vanishes at the knots is zero. In (B3) it also follows from invertibility of the cubic slope system in \cref{lem:levy-slopes}; that system uses cubic Hermite pieces and does not apply to the quartic pieces of (B1)--(B2).
+
+\paragraph{Explicit cubic lower bound ($c_{\rm lo}\approx 2.58\cdot10^{-13}$, $n\ge1600$).}
+On any interval $[a,b]$ of length $h$, write $s_a=f'(a)$ and $s_b=f'(b)$. Checking the monomials $1,x,x^2,x^3,x^4$ gives the exact polynomial jet identity
+\begin{equation}\label{eq:d1-jet}
+f(b)-f(a)=\frac h2(s_a+s_b)-\frac{h^2}{12}(f''(b)-f''(a))\qquad(\deg f\le 4).
+\end{equation}
+On an interval of length $L$, scaling to $[0,1]$ and inverting the Hilbert Gram matrices $G_{ij}=(i+j+1)^{-1}$ over $\mathbb Q$ gives $(G_4^{-1})_{11}=1200$, $(G_4^{-1})_{22}=6480$, $(G_5^{-1})_{11}=4800$, $(G_5^{-1})_{22}=79380$, whence every polynomial of degree $\le d$ satisfies the endpoint inverse inequalities
+\[
+|f'(0)|\le C_1^{(d)}L^{-3/2}\|f\|_{L^2},\qquad |f''(0)|\le C_2^{(d)}L^{-5/2}\|f\|_{L^2},
+\]
+with $C_1^{(3)}=20\sqrt3$, $C_2^{(3)}=72\sqrt5$, $C_1^{(4)}=40\sqrt3$, and $C_2^{(4)}=252\sqrt5$.
+Now suppose consecutive knots $a,b$ have gap $h$ and adjacent gaps at least $L\ge h$ (with disjoint interiors for $n\ge3$). Applying these inverse bounds on the abutting length-$L$ subintervals in the two adjacent gaps and using $C^2$ continuity and Cauchy--Schwarz gives $|s_a|+|s_b|\le C_1\sqrt2\,L^{-3/2}\|f\|_2$ and $|f''(a)|+|f''(b)|\le C_2\sqrt2\,L^{-5/2}\|f\|_2$. Substituting into~\eqref{eq:d1-jet} with $h\le L$ gives $|f(b)-f(a)|\le C'hL^{-3/2}\|f\|_2$, i.e.
+\begin{equation}\label{eq:d1-detlb}
+\int_{\T}f^2\,dx\ge\frac{|f(b)-f(a)|^2L^3}{(C')^2h^2},\qquad C'=\sqrt2\Bigl(\frac12 C_1+\frac1{12}C_2\Bigr).
+\end{equation}
+The two inverse estimates use only the abutting subintervals, so the same bound holds with the integral restricted to their union. Here $(C')^2=240(4+\sqrt{15})$ for $d=3$ (and $C'=\sqrt2(20\sqrt3+21\sqrt5)$ for $d=4$).
+
+Let $i^*=\arg\min_i E_i$ (uniform on $\{1,\dots,n\}$). By the memoryless exponential race, $E_{i^*}\sim\mathrm{Exp}(n)$ and the residuals $E_j-E_{i^*}$ ($j\ne i^*$) are i.i.d.\ $\mathrm{Exp}(1)$, all mutually independent. Define the pruned isolation event
+\[
+\mathcal E_{\mathrm{low}}^0=\bigl\{S_n\in[n/2,2n],\;E_{i^*}\le 4/n,\;E_{i^*\pm 1}\ge 0.01,\;|y_{i^*+1}-y_{i^*}|\ge 1/2\bigr\}.
+\]
+By Chebyshev ($\P(|S_n-n|>n/2)\le 4/n$), $\P(E_{i^*}>4/n)=e^{-4}$, $\P(E_{i^*\pm 1}<0.01)\le 2(1-e^{-0.01})$, and $y_{i^*+1}-y_{i^*}\sim\mathcal N(0,2)$ ($\P(|D_{i^*}|<1/2)=\mathrm{erf}(1/4)$), a union bound gives $\P((\mathcal E_{\mathrm{low}}^0)^c)\le 4/n+e^{-4}+2(1-e^{-0.01})+\mathrm{erf}(1/4)\le 0.3146+4/n$, so $\P(\mathcal E_{\mathrm{low}}^0)\ge 0.68>1/2$ for every $n\ge1600$. Relabelling $i^*=1$, on $\mathcal E_{\mathrm{low}}^0$ we have $h_1\le 16\pi/n^2\le L:=\pi/(100n)\le h_2\wedge h_n$ (for $n\ge1600$) and $|y_2-y_1|\ge1/2$. Applying~\eqref{eq:d1-detlb} yields
+\[
+R_n=\frac1{2\pi}\int_{\T}f^2\ge\frac{(1/4)\,L^3}{2\pi(C')^2h_1^2}\ge\frac{n}{2.048\cdot 10^9\,(C')^2}.
+\]
+For Case (B3) this gives $\Median(R_n(f_0))\ge c_{\rm lo}n$ with $c_{\rm lo}=1/\bigl(2.048\cdot 10^9\cdot 240(4+\sqrt{15})\bigr)\approx 2.58\cdot 10^{-13}$ for all $n\ge1600$, and with $C'$ for $d=4$ it likewise yields a positive linear lower bound directly for (B1) and (B2).
+
+\paragraph{Explicit cubic upper bound ($C_{\rm up}=3196$, $n\ge32$).}
+Let $\mathcal E'=\{S_n\ge n/2,\,E_{\min}\ge 1/(8n)\}$. Since $\P(|S_n-n|>n/2)\le 4/n$ and $\P(E_{\min}<1/(8n))=1-e^{-1/8}\le 1/8$, we have $\P((\mathcal E')^c)\le 1/4$ for all $n\ge32$.
+By \cref{lem:levy-slopes} (equivalently in torus coordinates $h_i$), the periodic cubic slopes solve $(I+F)s=w$ with $F_{i,i-1}=\theta_i/2$, $F_{i,i+1}=(1-\theta_i)/2$, $\theta_i=h_i/(h_{i-1}+h_i)$, $w_i=\frac32(\theta_i\Delta_{i-1}+(1-\theta_i)\Delta_i)$, and $\|F\|_\infty=1/2$. Writing $K_{ij}=\sum_{r\ge0}(F^r)_{ij}$ and $d(i,j)$ for cyclic distance, $K_{ij}\le 2^{1-d(i,j)}$ and $\sum_j K_{ij}\le 2$, so Cauchy--Schwarz gives $s_i^2\le 4\sum_j 2^{-d(i,j)}w_j^2$. Splitting the Hermite cubic on $I_i$ into value and slope parts $A_i+B_i$ via \cref{lem:levy-energy} gives $\int_0^1 A_i^2\le y_i^2+y_{i+1}^2$, $\int_0^1 B_i^2\le \frac{2}{105}h_i^2(s_i^2+s_{i+1}^2)$, and hence $\int_{I_i}f_0^2\le 2h_i(y_i^2+y_{i+1}^2)+\frac{4}{105}h_i^3(s_i^2+s_{i+1}^2)$.
+By convexity of $t\mapsto t^2$ and $\E[\Delta_k^2\mid X]=2/h_k^2$, $\E[w_j^2\mid X]\le\frac92(h_{j-1}^{-2}+h_j^{-2})$. Pairing $2^{-d(i,j)}$ with $a\in\{i-1,i\}$ and $b\in\{j-1,j\}$ costs at most a factor $6$ ($2^{-d(i,j)}\le 2\cdot 2^{-d(a,b)}$ when one index shifts, $=2^{-d(a,b)}$ otherwise), so
+\[
+\E[R_n(f_0)\mid X]\le 4+\frac1{2\pi}\cdot\frac4{105}\cdot 18\cdot 6\sum_{a,b}2^{-d(a,b)}\frac{h_a^3}{h_b^2}
+=4+\frac{72}{35\pi}\sum_{a,b}2^{-d(a,b)}\frac{h_a^3}{h_b^2}.
+\]
+The diagonal $a=b$ sums to $\sum_a h_a=2\pi$. For $a\ne b$, on $\mathcal E'$, $\mathbf 1_{\mathcal E'}h_a^3/h_b^2\le\frac{4\pi}{n}\mathbf 1_{\{E_b\ge 1/(8n)\}}E_a^3/E_b^2$; by independence of $E_a,E_b$, $\E[E_a^3]=6$, and $\int_{1/(8n)}^\infty t^{-2}e^{-t}\,dt\le 8n$, its expectation is at most $192\pi$. Since $\sum_{a\ne b}2^{-d(a,b)}\le 2n$,
+\[
+\E[\mathbf 1_{\mathcal E'}R_n(f_0)]\le 4+\frac{72}{35\pi}(2\pi+384\pi n)=\frac{284}{35}+\frac{27648}{35}n\le 799n\qquad(n\ge1).
+\]
+By Markov's inequality, for every $n\ge32$, $\P(R_n(f_0)>3196n)\le\frac14+\frac{799n}{3196n}=\frac12$, so $\Median(R_n(f_0))\le 3196n$.
+
+\paragraph{Cases (A), (B1), and quantiles via \cref{thm:levy}.}
+In \cref{app:levy} (which does not depend on this appendix), \cref{thm:levy} proves $R_n/n\Rightarrow\Lambda=2a^2/Z^2$ for Case (B3), Case (A) (periodised Mat\'ern $\nu=3/2$ at every fixed $\kappa>0$), and Case (B1) (positive constant-mode penalty). Because $\Lambda$ has continuous, strictly increasing distribution function $F_\Lambda(x)=\operatorname{erfc}(a/\sqrt x)$ on $(0,\infty)$, for any $\delta\in(0,1/2)$ setting $x_-=F_\Lambda^{-1}(\delta/2)>0$ and $x_+=F_\Lambda^{-1}(1-\delta/2)<\infty$ gives $\P(R_n/n\le x_-)\to\delta/2<\delta$ and $\P(R_n/n\le x_+)\to 1-\delta/2>1-\delta$. Thus there exists $N_0(\delta,\kappa)$ such that $x_-n\le\operatorname{Quantile}_q(R_n)\le x_+n$ for all $n\ge N_0(\delta,\kappa)$ and every $q\in[\delta,1-\delta]$.
+
+\paragraph{Mean-zero constraint (Case (B2)).}
+For completeness we also establish the upper bound in Case (B2) ($\int_0^{2\pi}f_\infty=0$; the lower bound is already proved above with $d=4$). Let $m_0=\int_0^{2\pi}f_0$ and let $\psi\in H_0:=\{h\in H^2(\T):h(x_i)=0\}$ minimise $C_\psi=\int|\psi''|^2$ subject to $\int\psi=1$; orthogonality $\int f_0''h''=0$ ($h\in H_0$) gives $f_\infty=f_0-m_0\psi$. On each $I_i$, the sine-Poincar\'e bound $\|h\|_{L^2(I_i)}^2\le h_i^4\pi^{-4}\|h''\|_{L^2(I_i)}^2$ and the admissible bubble $h(x)=\frac{30}{\sum_j h_j^5}(x-x_i)^2(x_{i+1}-x)^2$ ($\int_{I_i}(x-x_i)^2(x_{i+1}-x)^2=h_i^5/30$) yield $C_\psi\le 720/\sum_i h_i^5$, hence $\|\psi\|_2^2\le(720/\pi^4)h_{\max}^4/\sum_i h_i^5$.
+On $\mathcal E_{\mathrm{up}}=\{S_n\in[n/2,2n],\,E_{\min}\ge 1/(8n),\,E_{\max}\le 2\log n,\,\sum E_j^5\ge 60n\}\subset\mathcal E'$, union and Chebyshev bounds give $\P(\mathcal E_{\mathrm{up}}^c)\le 1/8+1009/n$ (using $\mathrm{Var}(E^5)=10!-120^2$), and deterministically $\|\psi\|_2=O((\log n)^2)$. Integrating the Hermite cubic on each interval gives $m_0=A_1+A_2$ with $A_1=\sum_i\frac{h_{i-1}+h_i}{2}y_i$ ($\E[A_1^2\mid X]\le 4\pi^2$) and $A_2=\frac1{12}\sum_i(h_i^2-h_{i-1}^2)s_i=\frac1{12}\sum_j c_j w_j$. Writing $T_j=\sum_i 2^{-d(i,j)}h_i^2$, $|c_j|\le\sum_i(h_i^2+h_{i-1}^2)K_{ij}\le 6T_j$, so $A_2=\sum_k\beta_k(y_{k+1}-y_k)$ with $|\beta_k|\le\frac34(T_k+T_{k+1})/h_k\le\frac94 T_k/h_k$ and $\E[A_2^2\mid X]\le\frac{81}{4}\sum_k T_k^2/h_k^2\le\frac{243}{4}\sum_{i,k}2^{-d(i,k)}h_i^4/h_k^2$. Dropping $\mathbf 1_{\mathcal E_{\mathrm{up}}}$ to $\mathbf 1_{\{S_n\ge n/2,E_k\ge 1/(8n)\}}$ gives $\E[\mathbf 1_{\mathcal E_{\mathrm{up}}}h_i^4/h_k^2]\le 3072\pi^2/n$ for $i\ne k$ and hence $\E[\mathbf 1_{\mathcal E_{\mathrm{up}}}m_0^2]\le M_0^2<\infty$ (universal $M_0$). Intersecting $\mathcal E_{\mathrm{up}}$ with $\{|m_0|\le 10M_0\}$ (costing $\le0.01$ by Markov) gives $R_n(f_\infty)\le 2R_n(f_0)+O((\log n)^4)$, and raising the Markov threshold for $R_n(f_0)$ to $6392n$ bounds $\Median(R_n(f_\infty))$ by a constant multiple of $n$ for all large $n$. Re-budgeting the thresholds of $\mathcal E_{\mathrm{low}}^0$, $\mathcal E_{\mathrm{up}}$, $|m_0|$, and Markov to sum to $<1-q$ (or $<\delta$) extends Case (B2) to every quantile $q\in[\delta,1-\delta]$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:dirichlet-mean}]
+Write $h_i=2\pi W_i/S$ with independent $W_i\sim\mathrm{Gamma}(c,1)$ and $S=\sum_i W_i$.
+The event $B=\{1\le W_j\le2,\ 2\le j\le n\}$ has positive probability and is independent of $W_1$.
+On $B$ with $W_1=u<1$, set $L=2\pi/S$. Then $h_1=uL\le L$, and the two distinct flanking gaps $h_n,h_2$ both have length at least $L$, including when $n=3$.
+By \eqref{eq:d1-detlb} and $S\le2n-1$,
+\[
+R_n\ge\frac{(y_2-y_1)^2}{(C')^2 S u^2}
+     \ge\frac{(y_2-y_1)^2}{(C')^2(2n-1)u^2}.
+\]
+The label difference has second moment two independently of the spacings. Integrating the bound over $B$ and $0<u<1$ gives a positive multiple of $\int_0^1 u^{c-3}e^{-u}\,du$, which diverges for $0<c\le2$, logarithmically at $c=2$.
+\end{proof}

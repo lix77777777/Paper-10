@@ -1,0 +1,10 @@
+cb9500879fdbc12b6a105b9374955ed74cfdda1d9ba36bbaad69e1f308b59daf  summary.py
+9ef511125f1ebf689cc5d7aeea417f0438163d4f571b134990fa5a030c0cb398  summary.json
+fb967a6a2a02b14d33d01821cd89f1b1d848aacc14dd54b87bf6a990306ac9c2  ../seed-summaries/summarise.py
+5e72bde056c26b996028c2924b988c9b270edfcf6d42443d3a251f6eefe25a3f  ../../experiments/y5x/d2.jsonl
+f4d25900912897ed5a3af27939d600384b3f2aeafe8d99a1d9ae67c83699ab8f  ../../experiments/y5x/d2clean_parta.jsonl
+9f2c8e74dc4c55fc3c34692bc5a5d880922bdcf5987935f324900c25a7574264  ../../experiments/y5x/FROZEN_Y5X_D2.md
+e14546d3414749474bbfb5a696996f5c020d14d4b7c891ea35f56f670329261c  ../../experiments/y5x/FROZEN_Y5X_D2CLEAN.md
+858f6798ccc6a4a067b09bc919f3aa900b60d6b2f770d5855394b3725b6b5267  ../../experiments/d2_hp_rerun/score.py
+c3a72d05f4007f99a67de746d7aebce4095ea109564616d9c2f83e742ac6443d  ../../experiments/d2_hp_rerun/rerun.jsonl
+1551ca989fa726d3297bd001e64c774e149932b40a09129bd06ac1408e557314  ../../experiments/d2_hp_rerun/score.json

@@ -1,0 +1,6 @@
+python 3.13.5
+numpy 2.5.5
+scipy 1.18.1
+platform Linux-6.18.67+-x86_64-with-glibc2.41
+machine x86_64
+run_date_utc 2026-12-10T02:14:35Z

@@ -1,0 +1,47 @@
+On $\T^3$, write $\hat u_k=(2\pi)^{-3}\int u e^{-ik\cdot x}\,dx$, $D^m u=(\partial_I u)_{I\in\{1,2,3\}^m}$, $c_m=\binom 3m\kappa^{6-2m}$, and
+\[
+\mathcal E(u,v):=(2\pi)^3\sum_{k\in\mathbb Z^3}(\kappa^2+|k|^2)^3\hat u_k\overline{\hat v_k},\qquad \mathcal E(u):=\mathcal E(u,u).
+\]
+
+\begin{lemma}[Energy, reproducing property, and orthogonality]\label{lem:d3-energy}
+For $u,v\in H^3(\T^3)$: (a)~$\mathcal E(u,v)=\sum_{m=0}^3 c_m\int_{\T^3}D^m u\cdot D^m v\,dx$, so $\|D^3 u\|_2^2\le \mathcal E(u)$; (b)~$H^3(\T^3)\subset C(\T^3)$ and for $K(x,y)=b_K\sum_k(\kappa^2+|k|^2)^{-3}e^{ik\cdot(x-y)}$ with kernel normalisation $b_K>0$, $\mathcal E(K(\cdot,y),v)=(2\pi)^3 b_K v(y)$; (c)~if $u\in\operatorname{span}\{K(\cdot,x):x\in X\}$ (e.g.\ $u=\psi_i$), then $\mathcal E(u,v)=0$ for every $v\in H^3(\T^3)$ with $v|_X=0$.
+\end{lemma}
+\begin{proof}
+(a) Parseval with $\widehat{\partial_I u}_k=i^m k^I\hat u_k$ and $\sum_I(k^I)^2=|k|^{2m}$. (b) $\sum_k|\hat v_k|<\infty$ by Cauchy--Schwarz since $\sum_k(\kappa^2+|k|^2)^{-3}<\infty$, and $\mathcal E(K(\cdot,y),v)=(2\pi)^3 b_K\sum_k e^{-ik\cdot y}\overline{\hat v_k}=(2\pi)^3 b_K v(y)$. (c) Linearity from (b).
+\end{proof}
+
+\begin{lemma}[Squared-cutoff identity]\label{lem:d3-cutoff-id}
+For $\eta\in C^\infty(\T^3)$ and $u\in H^3(\T^3)$, define $(R_m u)_I=\sum_{\emptyset\ne P\subseteq[m]}\partial_{I_P}\eta\,\partial_{I_{[m]\setminus P}}u$ and $(T_m u)_I=\sum_{P\subseteq[m]}\sum_{\emptyset\ne K\subsetneq P}\partial_{I_K}\eta\,\partial_{I_{P\setminus K}}\eta\,\partial_{I_{[m]\setminus P}}u$ (so $R_0=T_0=T_1=0$). Then a.e.\ for $m\le3$, $|D^m(\eta u)|^2-D^m u\cdot D^m(\eta^2 u)=|R_m u|^2-D^m u\cdot T_m u$, and therefore
+\begin{equation}\label{eq:d3-Q}
+\mathcal E(\eta u)=\mathcal E(u,\eta^2 u)+Q_\eta(u),\qquad Q_\eta(u):=\sum_{m=1}^3 c_m\int_{\operatorname{supp}\nabla\eta}\bigl(|R_m u|^2-D^m u\cdot T_m u\bigr)\,dx.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Leibniz, $\partial_I(\eta u)=\eta\partial_I u+(R_m u)_I$ and $\partial_I(\eta^2 u)=\eta^2\partial_I u+2\eta(R_m u)_I+(T_m u)_I$; the $\eta^2(\partial_I u)^2$ and $2\eta\partial_I u(R_m u)_I$ terms cancel, leaving $(R_m u)_I^2-\partial_I u(T_m u)_I$, which vanishes off $\operatorname{supp}\nabla\eta$. Summing over $I$, weighting by $c_m$, and integrating gives~\eqref{eq:d3-Q}.
+\end{proof}
+
+\begin{lemma}[Local zeros estimate on a cube]\label{lem:d3-zeros}
+There is an absolute constant $C_Z\ge1$ such that if $Q=a+hQ_1$ ($h>0$) and $u\in H^3(Q)$ vanishes at ten points $x_1,\dots,x_{10}$ with $|x_\ell-(a+h\xi_\ell)|\le\rho_\star h$, then $\|D^j u\|_{L^2(Q)}\le C_Z h^{3-j}\|D^3 u\|_{L^2(Q)}$ for $j=0,1,2$.
+\end{lemma}
+\begin{proof}
+By scaling take $a=0,h=1$, so $|\xi'_\ell-\xi_\ell|\le\rho_\star$ for $\xi'_\ell=x_\ell$. Choose $p\in P_2$ with $\int_{Q_1}\partial^\alpha(u-p)=0$ for $|\alpha|\le2$, and set $w=u-p$. Iterated Poincar\'e--Wirtinger on $Q_1$ (constant $1/\pi$) gives $\|w\|_{H^2(Q_1)}\le\|D^3 u\|_{L^2(Q_1)}$, and $H^2(Q_1)\hookrightarrow C(\overline{Q_1})$ gives $\sup|w|\le C_S\|w\|_{H^2}$. Since $p(\xi'_\ell)=-w(\xi'_\ell)$, \cref{lem:d3-s1}(iii) yields $\|p\|_{H^2(Q_1)}\le C_*L_{\rm pol} C_S\|w\|_{H^2}$, hence $\|D^j u\|\le(1+C_*L_{\rm pol} C_S)\|D^3 u\|$.
+\end{proof}
+
+\begin{theorem}[Local $H^3$ cutoff energy bound]\label{thm:d3-cutoff}
+Fix $\chi\in C^\infty([0,\infty))$ with $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. For $z\in\T^3$ and $0<\rho\le1$, put $\eta(x)=\chi(d(x,z)/\rho)$ (smooth on $\T^3$ with $\operatorname{supp}\nabla\eta\subset N:=\{\rho\le d(x,z)\le 2\rho\}$ and $|D^j\eta|\le a_j\rho^{-j}$ for $j\le3$). Let $\Sigma:=\{\rho/2\le d(x,z)\le 5\rho/2\}$, $0<r\le\rho_\star\rho/4$, and $h:=r/\rho_\star\le\rho/4$. Assume: \textbf{(F)} $X\cap\overline B(y,r)\ne\emptyset$ for all $y\in\Sigma$; \textbf{(V)} $u\in H^3(\T^3)$ vanishes on $X\setminus B(z,\rho/2)$; and \textbf{(O)} $\mathcal E(u,v)=0$ for all $v\in H^3(\T^3)$ vanishing on $X$. Then
+\[
+\mathcal E(\eta u)\le C_\kappa\Bigl(\frac r\rho\Bigr)^2\|D^3 u\|_{L^2(\Sigma)}^2\le C_\kappa\Bigl(\frac r\rho\Bigr)^2 \mathcal E(u).
+\]
+\end{theorem}
+\begin{proof}
+In the Euclidean chart centred at $z$, let $\mathcal Q$ be the disjoint-interior cubes $Q_m=h(m+Q_1)$ meeting $N$, and $U=\bigcup\mathcal Q$. Since $\operatorname{diam}Q_m=\sqrt3 h<\rho/2$, we have $N\subset U\subset\Sigma\subset(-\pi,\pi)^3$. For each $Q_m\in\mathcal Q$ and each $\ell$, (F) supplies $x_\ell\in X$ within $r=\rho_\star h$ of $h(m+\xi_\ell)$; since $\xi_\ell\in[\frac14,\frac34]^3$ and $\rho_\star<\frac14$, $x_\ell\in Q_m\subset\T^3\setminus B(z,\rho/2)$, so $u(x_\ell)=0$ by (V). Applying \cref{lem:d3-zeros} on each $Q_m$ and summing gives $\|D^j u\|_{L^2(N)}\le C_Z h^{3-j}S$ ($j=0,1,2,3$), where $S=\|D^3 u\|_{L^2(U)}\le\|D^3 u\|_{L^2(\Sigma)}$.
+Using $|D^j\eta|\le a_j\rho^{-j}$ in the definitions of $R_m,T_m$ gives pointwise $|R_m u|\le\sum_{a=1}^m\binom ma a_a\rho^{-a}|D^{m-a}u|$ and $|T_m u|\le\sum_{b=2}^m\binom mb\beta_b\rho^{-b}|D^{m-b}u|$ ($\beta_2=2a_1^2,\beta_3=6a_1a_2$). Setting $t=h/\rho\le 1/4$, Minkowski and Cauchy--Schwarz bound every term of $Q_\eta(u)$ in~\eqref{eq:d3-Q} by a constant multiple of $t^2(1+\kappa^2 h^2)^2 S^2$, i.e.\ $|Q_\eta(u)|\le C_\kappa(r/\rho)^2 S^2$. Finally, $\eta^2 u$ vanishes on $X$ (since $\eta=0$ on $\overline B(z,\rho)$ and $u=0$ on $X\setminus\overline B(z,\rho)$), so $\mathcal E(u,\eta^2 u)=0$ by (O), and \cref{lem:d3-cutoff-id} plus \cref{lem:d3-energy}(a) conclude.
+
+For an explicit constant, put $B_1=a_1^2$, $B_2=(2a_1+a_2)^2+2a_1^2$ and $B_3=(3a_1+3a_2+a_3)^2+6a_1^2+6a_1a_2$. The three derivative orders above give
+\[
+ |Q_\eta(u)|\le C_Z^2 t^2 S^2
+    (B_3+3\kappa^2h^2B_2+3\kappa^4h^4B_1).
+\]
+Since $h\le1/4$, one may take
+$C_\kappa=\rho_\star^{-2} C_Z^2(B_3+3B_2+3B_1)(1+\kappa^2/16)^2$.
+\end{proof}
